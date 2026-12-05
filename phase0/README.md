@@ -22,10 +22,40 @@ anything that writes to it.
 ## Build and run
 
 ```sh
+(cd web && npm ci)   # fetches the pinned Bolt driver and copies it to web/vendor/
 cargo build
-relateviz <store> <http-port> <bolt-port>
 ```
 
-The binary is written to `$CARGO_TARGET_DIR/debug/relateviz`. It currently
-opens the store read-write and serves HTTP and Bolt on loopback with the
-disposable credentials `phase0` / `phase0-test-only`.
+The binary is written to `$CARGO_TARGET_DIR/debug/relateviz` and contains the
+test page, so it runs from any directory.
+
+```sh
+relateviz phase0-work/copy.rl --ui 8080   # open an existing store read-write
+relateviz phase0-work/copy.rl --read-only
+relateviz :memory:
+relateviz phase0-work/new.rl --create
+relateviz phase0-work/copy.rl --ui 8080 --http 9090 --bolt 7688   # extra standard listeners
+relateviz                                  # no database: connection form only
+```
+
+Open the printed `RelateViz UI` URL. The page talks to the database through
+that same origin over HTTP or Bolt; choose the transport on the page. Database
+credentials default to the disposable `phase0` / `phase0-test-only` and can be
+changed with `--auth USER:PASS`. Remote URLs are not implemented yet.
+
+## Direct connection from a static page
+
+Serve `web/` with any static server and pass the database endpoints in the
+query string, for example
+`http://127.0.0.1:8000/?http=http://127.0.0.1:7474&bolt=bolt://127.0.0.1:7687`.
+Start the reference server with:
+
+```sh
+RELATE_PREVIEW=ontology relate serve --database phase0-work/serve-ref.rl \
+  --http 7474 --bolt 7687 --auth phase0:phase0-test-only
+```
+
+## Browser checks
+
+The **Run transport checks** button runs a scalar query, a graph query and a
+write with clean-up through the selected transport and shows the results.

@@ -10,24 +10,30 @@ In progress. Test IDs and pass criteria are defined in [PHASE0.md](PHASE0.md).
 | Reference Relate CLI | v1.5.0 `relate-linux-arm64`, release signature and SHA256 verified |
 | Rust toolchain | see `rust-toolchain.toml` |
 | Node.js (development only) | v26.14.0 |
-| Bolt client used for native checks | `neo4j-driver` 5.28.3 (Node build) |
+| Bolt driver | `neo4j-driver` 5.28.3 (browser build in `web/`; Node build for native checks) |
+| Browser | Chromium headless shell 159.0.8154.6, driven by Playwright 1.65.2 (throwaway install, not a project dependency) |
 | Platform | Linux aarch64, development container |
 
 ## Results
 
 ```text
-Test: N01 (partial: native build only; asset bundling not yet run)
+Test: N01
 Mode: embedded
-Status: NOT RUN (build half passes)
+Status: PASS (development platform only)
 Evidence: phase0/Cargo.toml depends on relate, relate-http, relate-bolt,
   relate-auth and relate-serve as Git dependencies pinned to one revision.
   The engine is on crates.io but the server crates are `publish = false`, so
   all five come from Git to keep a single `relate` crate in the graph. No
-  features, patches or link configuration were needed. The debug binary links
-  only libc, libm and libgcc_s. Run from an unrelated directory with PATH
-  reduced to /usr/bin:/bin and no `relate` executable available.
-Finding: the embedding half of N01 is viable with no upstream changes.
-Disposition: retain; bundle assets next.
+  features, patches or link configuration were needed. index.html, test.js
+  and the driver's browser build are compiled in with `include_bytes!`. The
+  binary was copied to an empty directory with only a fixture store and run
+  under `env -i PATH=/nonexistent` (no Node, no `relate`, no frontend files);
+  the page loaded and the HTTP and Bolt browser checks passed. Runtime
+  libraries: libc, libm, libgcc_s and the dynamic loader. Debug binary
+  543 MB; release size below.
+Finding: no upstream changes needed. Portability beyond glibc Linux aarch64
+  is untested.
+Disposition: retain.
 ```
 
 ```text
@@ -53,18 +59,84 @@ Finding: public Rust interfaces used: `relate::{Database, OpenOptions,
 Disposition: retain.
 ```
 
+```text
+Test: T01
+Mode: direct HTTP, page on a generic static server (127.0.0.1:8000),
+  reference `relate serve` on 127.0.0.1:7474
+Status: PASS
+Evidence: Chromium ran a parameterised scalar query, a graph query returning
+  nodes and a relationship, and a write plus cleanup with `fetch`, typed
+  request and response encoding (`application/vnd.neo4j.query`). CORS needs
+  no server configuration for loopback pages: the preflight from
+  http://127.0.0.1:8000 answers 204 with `access-control-allow-origin` echoed
+  and `Authorization, Content-Type` allowed; a POST from http://example.com
+  answers 403. Response sample (scalar, credentials removed):
+  {"data":{"fields":["value"],"values":[[{"$type":"String","_value":"phase0"}]]},
+   "bookmarks":[],...}. Graph values arrive as
+  {"$type":"Node","_value":{"_element_id":"4:rl-id:n1","_labels":[...],
+  "_properties":{...}}} and relationships carry `_start_node_element_id`
+  and `_end_node_element_id`. Writes return a `counters` object.
+Finding: direct browser HTTP works out of the box from loopback origins.
+  Other origins need the server's `--origin` setting.
+Disposition: retain.
+```
+
+```text
+Test: T02
+Mode: direct Bolt, same static page, reference server on bolt://127.0.0.1:7687
+Status: PASS
+Evidence: the driver's browser build ran the same three checks over
+  `ws://127.0.0.1:7687/`. No driver configuration beyond URL and basic
+  credentials. The upstream WebSocket upgrade accepts loopback origins and
+  answers 403 for http://example.com.
+Finding: no native Bolt client is needed in the browser. The driver always
+  opens the WebSocket at the root path of host:port and has no option for
+  another path.
+Disposition: retain.
+```
+
+```text
+Test: N04
+Mode: embedded, `relateviz fixture.rl --ui 8080`
+Status: PASS
+Evidence: the HTTP extension API cannot serve the frontend (see below), so a
+  small hyper/tokio front server owns the public port. It serves the bundled
+  assets and `/relateviz/session`, forwards `/db/...` to a private loopback
+  HTTP Query API listener, and forwards any WebSocket upgrade to a private
+  loopback Bolt listener, copying bytes after both sides switch protocols.
+  Browser network log: every request (assets, session, POST
+  /db/neo4j/query/v2, WS /) used http://127.0.0.1:8080. Repeated through a
+  plain TCP forward on 18080 opened as http://localhost:18080/: all requests
+  used that origin and both transports passed unchanged. An explicit HTTP
+  transaction (begin with a write, read inside it, DELETE rollback, read
+  after) worked through the forwarded origin. Cross-origin POST and WebSocket
+  upgrade through the front server answer 403.
+Finding: one public port carries UI, HTTP and Bolt. The page derives every
+  endpoint from `window.location`, never from the upstream discovery
+  document, so remapped ports need nothing extra. The front server checks
+  that `Origin`, when present, equals `Host`, then removes `Origin` before
+  forwarding: upstream treats requests without `Origin` as non-browser
+  clients. `Host` is passed through. The UI owns `GET /`, so the upstream
+  discovery document is not exposed on the public port. This also covers
+  the optional embedded Bolt-over-WebSocket routing experiment.
+Disposition: retain; session protection still to add under N09.
+```
+
 ## Early findings for later tests
 
 - N04: `relate_http::HttpExtension` lets a host add routes on the Query API
   listener, but its `Reply` body is always a JSON object, so it cannot serve
   HTML, JavaScript or other static assets. `GET /` is the upstream discovery
-  document. Single-port hosting therefore needs a small front server that
-  serves assets and forwards database routes to a private loopback listener,
-  or that hands database connections to `relate_http::serve_connection`.
-- N04: the discovery document advertises absolute URLs built from the
-  listener address (`http://127.0.0.1:7474/...`, `bolt://127.0.0.1:7687`).
-  The UI must derive endpoints from its own origin, not from this document,
-  when proxied.
-- T01: the reference server returns typed JSON with integers as strings
-  (`{"$type":"Integer","_value":"2"}`) and element IDs of the form
-  `4:rl-id:n1` / `5:rl-id:r4`.
+  document, whose URLs are built from the request's `Host` header.
+- T04: upstream CORS preflight answers allow only `GET, POST, OPTIONS`, while
+  rollback of an explicit HTTP transaction is `DELETE /db/{db}/query/v2/tx/{id}`.
+  A cross-origin page (direct mode) may be unable to roll back; to check in
+  T04. Same-origin through the front server is unaffected.
+- HTTP explicit transactions: begin returns 201 with the transaction id in the
+  body (`transaction.id`, e.g. `tx-0`); no `Location` header was seen.
+- Licences: every crate in the dependency graph uses a permissive licence
+  compatible with Apache-2.0 (`cargo metadata`). The bundled `neo4j-driver`
+  browser build is Apache-2.0 with a LICENSE file and no NOTICE, and the
+  minified file has no licence header. A distributed binary needs a
+  third-party licence file covering the embedded driver and the Rust crates;
+  upstream Relate generates one (`about.toml`, `THIRDPARTY-NOTICES.md`).

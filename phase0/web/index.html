@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RelateViz Phase 0</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; }
+    fieldset { margin-bottom: 1rem; }
+    label { margin-right: 1rem; }
+    textarea { width: 100%; font-family: monospace; }
+    pre { background: #f4f4f4; padding: 0.5rem; max-height: 30rem; overflow: auto; }
+    #status { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>RelateViz Phase 0</h1>
+  <p id="status">Loading…</p>
+
+  <fieldset>
+    <legend>Connection</legend>
+    <label>Transport
+      <select id="transport">
+        <option value="http">HTTP Query API</option>
+        <option value="bolt">Bolt (WebSocket)</option>
+      </select>
+    </label>
+    <label>URL <input id="url" size="40"></label>
+    <label>User <input id="user" size="10" autocomplete="username"></label>
+    <label>Password <input id="password" type="password" size="16" autocomplete="current-password"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Query</legend>
+    <textarea id="statement" rows="3">MATCH (a)-[r]->(b) RETURN a, r, b</textarea>
+    <label>Parameters (JSON) <input id="parameters" size="40" value="{}"></label>
+    <button id="run">Run query</button>
+    <button id="checks">Run transport checks</button>
+  </fieldset>
+
+  <pre id="output"></pre>
+
+  <script src="vendor/neo4j-web.min.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

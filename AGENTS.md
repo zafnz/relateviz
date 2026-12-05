@@ -10,7 +10,7 @@ The project is in Phase 0 (technical feasibility). No product code exists yet. P
 
 Build and test commands, run from `phase0/` (see `phase0/README.md`):
 
-- `cargo build`: build the prototype `relateviz` binary.
+- `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz` binary with the test page embedded.
 - `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `phase0/phase0-work/` with the reference CLI.
 
 ## Documentation to read

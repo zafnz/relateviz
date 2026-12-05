@@ -109,3 +109,6 @@ phase0-work/
 
 # rustc will dump stack traces when hitting an internal compiler error to PWD
 rustc-ice-*.txt
+
+# Phase 0 browser driver copied from node_modules by npm install
+phase0/web/vendor/

@@ -16,3 +16,10 @@ relate-http = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb0
 relate-bolt = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
 relate-auth = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
 relate-serve = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "signal"] }
+hyper = { version = "1", features = ["server", "client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+serde_json = "1"

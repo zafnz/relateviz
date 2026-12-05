@@ -8,7 +8,10 @@ RelateViz is a browser-based graph explorer and editor for the Relate graph data
 
 The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
-Build and test commands: none yet. When the first build or test command lands, add it here.
+Build and test commands, run from `phase0/` (see `phase0/README.md`):
+
+- `cargo build`: build the prototype `relateviz` binary.
+- `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `phase0/phase0-work/` with the reference CLI.
 
 ## Documentation to read
 

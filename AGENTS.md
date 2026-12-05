@@ -6,7 +6,7 @@ Instructions for AI agents developing RelateViz. This is the repository's agent 
 
 RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database or proxy a remote one. The same web application also runs as static files connecting directly to a Relate server.
 
-The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the developer has reviewed those findings and made a continuation decision.
+The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
 Build and test commands: none yet. When the first build or test command lands, add it here.
 
@@ -14,30 +14,54 @@ Build and test commands: none yet. When the first build or test command lands, a
 
 Read the documents that cover an area before changing it.
 
-- `PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
-- `PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria. Its "Clarification to PROJECT.md" section overrides `PROJECT.md` on the local database access default: existing databases open read-write.
-- `WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
+- `docs/PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
+- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria. Its "Clarification to PROJECT.md" section overrides `docs/PROJECT.md` on the local database access default: existing databases open read-write.
+- `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
 - `phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
+- `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
 - `docs/`: developer documentation.
 - `docs/adr/`: architecture decision records.
 
-Do not edit `PROJECT.md` to absorb findings or implementation choices. Propose specification changes to the developer instead. When code and documentation disagree, report the disagreement rather than silently changing either.
+Do not edit `docs/PROJECT.md` to absorb findings or implementation choices. Instead, raise specification changes with the developer as proposals for the maintainers. When code and documentation disagree, report the disagreement rather than silently changing either.
 
 ## Documentation rules
 
 `README.md` is the end-user instruction manual. It describes what RelateViz is and how to use it at a high level: installing, running, connecting to a database, and the main features. It does not cover edge-case usage, implementation, internal wiring, build internals or agent instructions. It is not a developer manual and not an agent manual.
 
-`AGENTS.md` (this file) holds what an AI agent needs to know when developing. It is written by AI. It does not document implementation detail; it points to the documents that hold it: `PROJECT.md`, `PHASE0.md`, ADRs, and files under `docs/`. Keep it current when a new document, convention or command is added.
+`AGENTS.md` (this file) holds what an AI agent needs to know when developing. It is written by AI. It does not document implementation detail; it points to the documents that hold it: `docs/PROJECT.md`, `phase0/PHASE0.md`, ADRs, and files under `docs/`. Keep it current when a new document, convention or command is added.
 
-Architecture decision records go in `docs/adr/NNNN-short-title.md`, one decision per file, with context, the decision and its consequences. Write one when the developer agrees a design choice or a Phase 0 finding settles one, such as the selected transport or the single-port hosting mechanism.
+## Architecture decisions
 
-Existing documents use British English spelling (visualisation, licence, behaviour). Follow it.
+Before changing architecture, public behaviour, persistence, or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and link them in the PR.
 
-Never name the developer in documentation, comments, ADRs, PR descriptions or other prose. Where a person must be referred to, write "the developer": "agreed with the developer", "the developer said". Commit author fields and copyright notices are exempt.
+If the task introduces or changes a durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
+
+Use `proposed` while the decision is open. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation. Until then, change the decision by editing the proposed ADR itself. To replace an accepted decision, write a new ADR, link it from the old one, and mark the old one `superseded`.
+
+Routine implementation and maintenance go directly in the PR.
+
+Write in British English (visualisation, licence, behaviour). Keep names from outside the project spelled as their owners spell them, such as `db.schema.visualization` or a library's API.
+
+Do not name individuals in documentation, comments, ADRs or PR descriptions. When recording who agreed to a decision, credit the maintainers, for example "agreed with the maintainers, December 2026". Elsewhere, describe people by whatever role fits, such as users, developers or contributors. Commit metadata and copyright notices are exempt.
+
+## Development environment
+
+`docs/development-environment.md` lists the required and optional development tools and describes the development container. Keep `.devcontainer/` generic: do not add a developer's home-directory mounts, credentials or workarounds for their host setup. Host-specific adjustments belong in the developer's gitignored `.devcontainer/post-attach.local.sh`; do not create or edit it unless the developer asks.
+
+Libraries come through the build: Cargo and npm fetch them, and a developer or CI installs nothing extra for them. Do not add a library that needs a system package (`apt`, `brew` or similar) to build or run; choose one that builds from source or bundles its native code, such as a `-sys` crate with a vendored or bundled feature. If a new required tool, meaning a toolchain or CLI that developers and CI must install, is unavoidable, raise it with the developer before adding it. Once agreed, add it to `.devcontainer/Dockerfile` with a pinned version and add it to the host tools in `docs/development-environment.md`, both in the same change, and tell the developer the container needs a rebuild.
+
+Throwaway installs, such as a tool for a one-off investigation, depend on where the agent runs:
+
+- Inside the development container, an agent may install a tool with `sudo apt-get`, `npm install -g` or similar. The install disappears on rebuild, so nothing in the project may depend on it. Anything the project needs goes in both `.devcontainer/Dockerfile` and `docs/development-environment.md`, as above.
+- Outside the development container, ask the developer for explicit permission before installing any system-wide package, even one listed in `docs/development-environment.md`.
+
+The agent is inside the development container when `/.dockerenv` exists and `CARGO_TARGET_DIR` is `/home/vscode/.cache/cargo-target`; the image sets that variable. Treat any other environment, including other containers, as outside.
+
+Follow [ADR-0001](docs/adr/0001-development-environment.md) for host and container builds. The standalone Relate CLI stays optional; only the Phase 0 reference checks need it. Use the release named in [Phase 0 store variants](phase0/PHASE0.md#32-store-variants), which must match the revision of the embedded Relate crates, and update both in the same change.
 
 ## Engineering rules
 
-These rules come from `PROJECT.md` and `PHASE0.md`; those files hold the full reasoning.
+These rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold the full reasoning.
 
 - Prefer simple implementations, existing libraries and small verifiable changes. Do not build a general database abstraction, transport framework, command-history or undo framework, or any framework for hypothetical requirements.
 - Phase 0 code is disposable. Do not build the production application inside the Phase 0 harness.
@@ -52,13 +76,29 @@ These rules come from `PROJECT.md` and `PHASE0.md`; those files hold the full re
 
 ## Branching and pull requests
 
-Work from a worktree on a fresh branch. Every task (feature, fix, docs, config) starts with:
+When working interactively with the developer, keep the work local by default. Push a branch or open a pull request (including a draft PR) only when the developer explicitly authorises that action. If completing a task requires either action and permission has not been given, ask first and wait for an answer. A request to draft, implement, test or commit a change grants no permission to publish it.
+
+Automated jobs, such as nightly cron jobs, may override this default through their own explicit instructions. Follow those instructions only within the scope of that job.
+
+During initial infrastructure and framework setup, which lasts until the developer says it has ended, work directly in the main checkout so the developer can reopen and test that same directory in the devcontainer.
+
+For subsequent tasks, work from a worktree on a fresh branch:
 
 ```sh
-git worktree add <dir> -b <branch> origin/main
+git worktree add .worktrees/<name> -b <branch> origin/main
 ```
 
-or the appropriate base branch for a stacked change. Make the changes, commit and open the PR from that worktree. The main checkout stays on `main` with no working diff and no task branch; use it only for reading and coordination.
+or the appropriate base branch for a stacked change. Make changes and commits in that worktree. Use it for any explicitly authorised push or PR. The main checkout stays on `main` with no working diff and no task branch; use it only for reading and coordination.
+
+Create worktrees under the gitignored `.worktrees/` directory so the container can see them. If the same linked worktree will be used on the host and in the container, see [Sharing a worktree](docs/development-environment.md#sharing-a-worktree).
+
+### Commit signing
+
+Every commit must be signed with the committing developer's GPG or SSH key, configured through `commit.gpgsign`, `user.signingkey` and, for SSH keys, `gpg.format=ssh`. GitHub rejects pushes of unsigned or unverified commits to any branch of this repository. Unsigned commits are rejected:
+
+- Never pass `--no-gpg-sign`, set `commit.gpgsign=false`, or bypass signing by any other means. If signing fails, for example because the signing agent is not forwarded into the container or the passphrase prompt is declined, stop and report the failure to the developer. Do not commit unsigned.
+- Before pushing, check every commit on the branch with `git log --format='%h %G? %s' origin/main..HEAD`. Every line must show `G` (good signature) or `U` (good signature from a key of unknown validity). Do not push a branch that contains a commit with any other status; re-sign it with `git rebase --force-rebase --gpg-sign origin/main` (substitute the branch's base) or report it. SSH signatures show `G` only when `gpg.ssh.allowedSignersFile` lists the key; `docs/development-environment.md` describes the setup.
+- Do not merge or approve a pull request that contains an unsigned commit.
 
 ## Agent process rules
 
@@ -66,6 +106,6 @@ These govern how an agent works, independent of the code it writes.
 
 **Permission blocks end the line of work.** When a permission classifier or guard (auto mode, a hook, a worktree git guard) denies a tool call, stop that line of work and report the block to the developer for a decision. Do not route the same action through another mechanism, such as a synthetic commit, a wrapper tool or a subagent, to get past the guard. The denial is a request for a human decision.
 
-**Keep progressing while work is unfinished.** Do not end a turn on a stated next step that was not taken ("merging next"), and do not leave a PR waiting between turns. Take the step: run the merge sequence, dispatch the rebase or fix worker, mark the PR ready when it meets the bar. When blocked on CI or a background worker, arm a wake-up before ending the turn (a scheduled check, or a watcher on `gh pr checks`) so the work resumes without a human prompt. Check for merge conflicts early, before the CI matrix finishes, with `gh pr view <PR> --json mergeable,mergeStateStatus` or a test merge against `origin/main`.
+**Keep progressing within the authorised scope.** Complete each authorised step and pause where the work needs the developer's permission. When a task includes managing a PR, check for merge conflicts early with `gh pr view <PR> --json mergeable,mergeStateStatus` or a test merge against `origin/main`. When waiting on CI or a background worker, arm a wake-up (or equivalent) so the authorised work resumes without a human prompt.
 
 **Run every long-running command in a timebox.** A gate, test suite, benchmark or watcher loop gets an explicit abort budget chosen before launch: `timeout <N>` around the command, or a deadline check inside the loop. A budget that fires (exit status 124, a cutoff stamp) is a failure to investigate as a deadlock, a hang or a wrongly sized run. Do not wait it out. A suite that can block indefinitely occupies a runner or a shared machine instead of failing; the timebox turns a deadlock into a reported failure.

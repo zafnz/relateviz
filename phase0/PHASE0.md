@@ -107,7 +107,9 @@ Use a separate typed-value fixture or temporary node for nontrivial property typ
 
 Create a baseline `.rl` file, a directory store containing the same graph, and an empty in-memory database. Create independent copies or recreate the baseline for mutation and ontology suites. Copy a single-file store only while it is closed; use complete directory-store copies or regenerate those fixtures. Do not copy an open store as a backup.
 
-Use a known reference server with HTTP and Bolt enabled on the **same** fixture database. Example (ports and credentials for disposable tests only):
+Use the stock Relate v1.5.0 CLI for the initial reference server and fixture comparisons. Use a matching executable on `PATH`, or download the binary for the OS and architecture where it will run, verify it against the release's signed checksums and place it under the checkout's ignored `bin/` directory. Keep binaries for a shared checkout separate, for example `bin/linux/relate` and `bin/macos/relate`. Run `relate --version` (or the local binary by path) and record the version with the results. When updating the embedded crates, update the reference release in the same change. [Relate v1.5.0 release assets](https://github.com/relatedb/relate/releases/tag/v1.5.0)
+
+Enable HTTP and Bolt on the **same** fixture database. The example uses a CLI on `PATH` and credentials for disposable tests only. Substitute the binary's path when using a checkout-local copy.
 
 ```sh
 RELATE_PREVIEW=ontology relate serve \

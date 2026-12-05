@@ -1,0 +1,49 @@
+{
+  "name": "relateviz",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "init": true,
+
+  "containerEnv": {
+    // Keeps .claude.json inside the ~/.claude volume too.
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+
+  // Agent session history and logins survive rebuilds. devcontainerId is
+  // stable for this project folder.
+  "mounts": [
+    "source=claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=codex-config-${devcontainerId},target=/home/vscode/.codex,type=volume"
+  ],
+
+  // Install the toolchain pinned in rust-toolchain.toml and make it the default,
+  // so Cargo also works outside the checkout.
+  "postCreateCommand": "rustup toolchain install && rustup default \"$(rustup show active-toolchain | cut -d' ' -f1)\"",
+
+  // Refresh skills for installed agents when the optional Linux CLI is available.
+  "postStartCommand": "if command -v relate >/dev/null 2>&1; then relate skill install; elif [ -x ./bin/linux/relate ]; then ./bin/linux/relate skill install; fi",
+
+  // Run your own gitignored attach script, if present, for host-specific
+  // adjustments that do not belong in this shared config.
+  "postAttachCommand": "if [ -x .devcontainer/post-attach.local.sh ]; then .devcontainer/post-attach.local.sh; fi",
+
+  "forwardPorts": [8080, 7474, 7687],
+  "portsAttributes": {
+    "8080": { "label": "relateviz UI" },
+    "7474": { "label": "Relate HTTP (reference)" },
+    "7687": { "label": "Relate Bolt (reference)" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "openai.chatgpt",
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  }
+}

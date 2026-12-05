@@ -40,7 +40,7 @@ No other platform was tested. No Windows or macOS native build was made.
 | N08 | no database argument; generic static server | PASS | retain |
 | N09 | embedded | PASS | retain; plan change proposed |
 | L01 | development container | PASS (Linux only) | retain |
-| L02 | VS Code | PARTIAL: Dev Containers launch and forwarding work; Remote SSH and explicit SSH tunnel BLOCKED | manual check outstanding |
+| L02 | VS Code Dev Containers | PASS for Dev Containers launch, forwarding, query and exit; port remapping, Remote SSH and explicit SSH tunnel not exercised | manual check outstanding for remapping |
 | L03 | embedded | PASS | retain |
 | D01–D13 | direct, embedded and proxied, both transports; empty store | PASS | retain |
 | G01–G04 | direct and embedded, both transports | PASS | retain |
@@ -371,20 +371,29 @@ Disposition: retain.
 ```text
 Test: L02
 Mode: VS Code Dev Containers (macOS host, Linux container)
-Status: PARTIAL. VS Code Remote SSH: BLOCKED (no Remote SSH environment).
-  Explicit SSH tunnel: BLOCKED (no SSH server available from the container).
-Evidence: inside the dev container, `relateviz fixture.rl --ui 8096` with
-  VS Code's `$BROWSER` helper opened a tab in the host browser. The tab
-  connected through VS Code's automatic port forwarding: six established
-  connections on 8096, and the process outlived its 20 s startup grace, which
-  it only does once a tab's heartbeat is connected. After Ctrl-C the tab
-  showed its disconnected state. Port remapping was shown with a TCP forward
-  inside the container (N04, L03), not with a VS Code remapped port.
-Finding: the `$BROWSER` workflow needs no application-specific integration
-  in Dev Containers. Remote SSH uses the same helper and forwarding
-  mechanism but is not verified.
-Disposition: manual check outstanding: Remote SSH with a remapped local
-  port, and an explicit `ssh -L` tunnel.
+Status: PASS for the Dev Containers `$BROWSER` workflow. Not exercised: a
+  VS Code remapped local port, VS Code Remote SSH (no Remote SSH host), and
+  an explicit `ssh -L` tunnel (no SSH server reachable from the container).
+Evidence: in the VS Code integrated terminal, `relateviz fixture.rl --ui
+  7000 --startup-grace 30` with VS Code's own `$BROWSER` helper opened a tab
+  in the browser on the macOS host. A packet capture on the container's
+  loopback showed the requests arriving through VS Code's automatic port
+  forwarding from that browser (`User-Agent: ... Macintosh ...`, `Host:
+  127.0.0.1:7000`): the page and every script, `/relateviz/session` and the
+  heartbeat with the session header, and a `POST /db/neo4j/query/v2` when the
+  developer ran the graph query in the tab, which rendered. Every response
+  was 200 apart from `/favicon.ico` (404). The process outlived its startup
+  grace while the tab was open and exited 15 s after the tab was closed. An
+  earlier run on port 8096 behaved the same, and after Ctrl-C the tab showed
+  its disconnected state. VS Code kept the same local port (7000), so no
+  remapping happened; remapping was shown only with a TCP forward inside the
+  container (N04, L03).
+Finding: the `$BROWSER` workflow needs no application-specific integration.
+  Remote SSH uses the same helper and forwarding mechanism but is not
+  verified.
+Disposition: retain. Manual check outstanding: a remapped local port (for
+  example with the local port already occupied), and Remote SSH or an
+  explicit `ssh -L` tunnel where available.
 ```
 
 ```text
@@ -857,8 +866,8 @@ editing.
   stored ontology. Until the upstream issue is fixed, an ontology with a
   relationship to a property-less node cannot be applied.
 
-**Outstanding.** VS Code Remote SSH with a remapped port and an explicit SSH
-tunnel (L02), other operating systems (N01, L01), TLS remote targets
+**Outstanding.** A VS Code remapped local port, Remote SSH and an explicit
+SSH tunnel (L02), other operating systems (N01, L01), TLS remote targets
 (N06, N07), and the release-build licence notice file.
 
 **Recommendation: proceed with V2**, on the architecture above, keeping both

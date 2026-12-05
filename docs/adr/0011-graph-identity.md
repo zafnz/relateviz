@@ -1,0 +1,93 @@
+---
+type: adr
+area: web
+date: 2026-12-05
+name: 0011-graph-identity
+status: accepted
+tags:
+  - identity
+  - graph
+title: Identify graph entities by element ID within a session
+---
+
+# ADR-0011 — Identify graph entities by element ID within a session
+
+## Context
+
+The application has to recognise the same node or relationship when it
+appears in several results, find the endpoints of a relationship, and
+address an entity when editing it. It must also keep the virtual nodes and
+relationships that schema procedures return apart from stored data.
+
+Phase 0 found that both transports return the same element ID strings, that
+`elementId()` lookups return the same entities, and that the legacy numeric
+`id()` is not unique across nodes and relationships. Element IDs survived
+closing and reopening a store, and a deleted node's ID was not reused in
+one experiment, but nothing documents either as a guarantee. Virtual
+entities use IDs in the same format that match no stored entity (G01, G02,
+G04 in [RESULTS.md](../../phase0/RESULTS.md)).
+
+## Decision
+
+The identity of a node or relationship is its element ID string, as
+returned by the server, on both transports. The application treats it as
+opaque: it does not parse it or derive meaning from its format.
+
+Nodes and relationships have separate identity spaces. An entity is known
+by its kind together with its element ID, and lookups by ID are separate
+queries for nodes and for relationships.
+
+Identity is scoped to one database and one session. Element IDs are not
+written to sidecar files, ontology metadata or any other storage that
+outlives the session, and no feature assumes that an ID seen earlier still
+names the same entity after a delete.
+
+Graph extraction is a generic walk over result values. It collects nodes,
+relationships and paths wherever they appear, including inside lists and
+maps, and merges them by element ID. When a relationship's endpoints are
+not in the result, they are fetched by ID; the application never invents a
+placeholder node. Paths are normalised to their nodes and relationships
+with start and end IDs.
+
+An entity is virtual if the query that produced it is a schema query. The
+application records this when it runs the query, and virtual entities are
+never offered for data editing or looked up by ID.
+
+## Alternatives
+
+- **The numeric `id()`.** Deprecated upstream, and the same number names
+  both a node and a relationship.
+- **Identity from a key property.** Arbitrary databases have no agreed key,
+  and relationships usually have none.
+- **Detect virtual entities from the ID format.** Negative-looking IDs were
+  observed, but the format is undocumented and could change.
+- **Persist element IDs to restore a view later.** Works in testing, but
+  rests on behaviour that is not guaranteed.
+
+## Consequences
+
+One identity scheme serves rendering, expansion and editing on both
+transports. Saved layouts or bookmarks that refer to specific entities
+cannot rely on element IDs and would need another design.
+
+An entity deleted by another client simply fails to resolve. Features must
+treat a failed lookup as "no longer exists", not as an error in the
+application.
+
+A future undo feature cannot restore an entity under its old identity; a
+recreated entity is a new one. See also
+[ADR-0012](0012-graph-mutation.md).
+
+## Verification
+
+Phase 0 G01, G02 and G04 passed. In V2, on both transports:
+
+1. The fixture queries yield the expected distinct nodes and relationships,
+   including parallel relationships, a self-loop and entities nested in
+   lists and maps.
+2. A relationship-only result resolves its endpoints with one lookup and
+   creates no placeholder.
+3. Each returned entity is found again by its element ID, and a
+   relationship's start and end IDs match the returned nodes.
+4. Entities from the schema visualisation and graph type queries are marked
+   virtual and expose no editing actions.

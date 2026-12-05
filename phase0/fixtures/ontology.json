@@ -1,0 +1,39 @@
+{
+  "schema": "https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json",
+  "id": "phase0",
+  "version": "1",
+  "description": "Phase 0 graph fixture",
+  "nodes": {
+    "component": {
+      "label": "Component",
+      "properties": {
+        "key": {"type": "STRING", "key": true},
+        "name": {"type": "STRING", "must_exist": true}
+      },
+      "extensions": {
+        "custom": {
+          "relateviz": {"shape": "rectangle", "caption": "{name}", "colour": "#8040C0"},
+          "other_tool": {"retain": true, "nested": [1, "two", {"three": false}]}
+        }
+      }
+    },
+    "location": {
+      "label": "Location",
+      "properties": {"key": {"type": "STRING", "key": true}}
+    }
+  },
+  "relationships": {
+    "located_at": {
+      "type": "LOCATED_AT",
+      "from": {"node": "component"},
+      "to": {"node": "location"},
+      "properties": {"mode": {"type": "STRING"}},
+      "extensions": {
+        "custom": {"relateviz": {"lineStyle": "dotted", "caption": "LOCATED_AT ({mode})"}}
+      }
+    }
+  },
+  "extensions": {
+    "custom": {"relateviz": {"formatVersion": 1, "layout": {"physics": true}}}
+  }
+}

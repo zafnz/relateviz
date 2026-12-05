@@ -12,6 +12,7 @@ Build and test commands, run from `phase0/` (see `phase0/README.md`):
 
 - `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz` binary with the test page embedded.
 - `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `phase0/phase0-work/` with the reference CLI.
+- `NODE_PATH=<playwright>/node_modules timeout 1200 node scripts/browser-checks.js [scenario ...]`: integration checks; write `evidence/`. Playwright is a throwaway install, not a dependency; see `phase0/README.md`.
 
 ## Documentation to read
 

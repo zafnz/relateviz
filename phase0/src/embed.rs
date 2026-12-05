@@ -38,6 +38,7 @@ pub fn host(
     store: &str,
     access: Access,
     auth: AuthConfig,
+    preview: Option<&str>,
     public_host: IpAddr,
     public_http: Option<u16>,
     public_bolt: Option<u16>,
@@ -46,7 +47,11 @@ pub fn host(
         Access::ReadOnly => OpenMode::ReadOnly,
         Access::ReadWrite | Access::Create => OpenMode::Writable,
     };
-    let db = Database::open_with(store, OpenOptions::with_mode(mode))
+    let mut options = OpenOptions::with_mode(mode);
+    if let Some(list) = preview {
+        options.preview = relate::PreviewFeatures::parse_named("--preview", list).map_err(|e| e.to_string())?;
+    }
+    let db = Database::open_with(store, options)
         .map_err(|e| format!("cannot open {store}: {e}"))?;
     let db = Arc::new(db);
     let cap = Arc::new(ConnectionCap::new(relate_serve::DEFAULT_MAX_CONNECTIONS));
@@ -56,11 +61,11 @@ pub fn host(
     let bolt = start_bolt(&db, &auth, &cap, bind(loopback, 0)?);
     if let Some(port) = public_http {
         let addr = start_http(&db, &auth, &cap, bind(public_host, port)?);
-        println!("HTTP Query API: http://{addr}/");
+        println!("HTTP Query API listener: http://{addr}/");
     }
     if let Some(port) = public_bolt {
         let addr = start_bolt(&db, &auth, &cap, bind(public_host, port)?);
-        println!("Bolt: bolt://{addr}");
+        println!("Bolt listener: bolt://{addr}");
     }
     Ok(Hosted { store: store.to_string(), read_only: db.is_read_only(), http, bolt })
 }

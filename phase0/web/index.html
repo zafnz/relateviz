@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <title>RelateViz Phase 0</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 1rem; }
-    fieldset { margin-bottom: 1rem; }
+    fieldset { margin-bottom: 0.75rem; }
     label { margin-right: 1rem; }
     textarea { width: 100%; font-family: monospace; }
     pre { background: #f4f4f4; padding: 0.5rem; max-height: 30rem; overflow: auto; }
     #status { font-weight: bold; }
+    #graph { width: 100%; height: 500px; border: 1px solid #ccc; touch-action: none; }
+    button { margin: 0.15rem; }
   </style>
 </head>
 <body>
@@ -18,12 +21,7 @@
 
   <fieldset>
     <legend>Connection</legend>
-    <label>Transport
-      <select id="transport">
-        <option value="http">HTTP Query API</option>
-        <option value="bolt">Bolt (WebSocket)</option>
-      </select>
-    </label>
+    <label>Transport <select id="transport"></select></label>
     <label>URL <input id="url" size="40"></label>
     <label>User <input id="user" size="10" autocomplete="username"></label>
     <label>Password <input id="password" type="password" size="16" autocomplete="current-password"></label>
@@ -31,16 +29,51 @@
 
   <fieldset>
     <legend>Query</legend>
-    <textarea id="statement" rows="3">MATCH (a)-[r]->(b) RETURN a, r, b</textarea>
+    <textarea id="statement" rows="3">MATCH (n) OPTIONAL MATCH (n)-[r]->(m) RETURN n, r, m</textarea>
     <label>Parameters (JSON) <input id="parameters" size="40" value="{}"></label>
-    <button id="run">Run query</button>
-    <button id="checks">Run transport checks</button>
+    <button id="run">Run query and add to graph</button>
+    <span>Double-click a node to add its neighbours.</span>
+  </fieldset>
+
+  <svg id="graph"></svg>
+
+  <fieldset>
+    <legend>Checks (writing suites need a disposable store)</legend>
+    <button data-suite="discovery">Discovery D01–D13</button>
+    <button data-suite="values">Values G01–G04</button>
     <button id="compare">Compare HTTP and Bolt (T03)</button>
+    <button data-suite="transactions">Transactions T04</button>
+    <button data-suite="mutations">Mutations M01–M10</button>
+    <button data-suite="ontologyMetadata">Ontology O01–O02</button>
+    <button data-suite="ontologyLifecycle">Ontology O03, O04, O07</button>
+    <button data-suite="graphTypes">Graph types O05–O06</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Visualisation configuration</legend>
+    <p id="config-source"></p>
+    <button id="config-load">Load native file</button>
+    <button id="config-save">Save to native file</button>
+    <button id="config-apply">Use edited text in memory</button>
+    <button id="config-export">Export JSON</button>
+    <label>Import JSON <input id="config-import" type="file" accept="application/json,.json"></label>
+    <textarea id="config-text" rows="6"></textarea>
   </fieldset>
 
   <pre id="output"></pre>
 
   <script src="vendor/neo4j-web.min.js"></script>
-  <script src="test.js"></script>
+  <script src="vendor/d3-dispatch.min.js"></script>
+  <script src="vendor/d3-quadtree.min.js"></script>
+  <script src="vendor/d3-timer.min.js"></script>
+  <script src="vendor/d3-force.min.js"></script>
+  <script src="lib.js"></script>
+  <script src="compare.js"></script>
+  <script src="graph.js"></script>
+  <script src="tests/discovery.js"></script>
+  <script src="tests/values.js"></script>
+  <script src="tests/mutations.js"></script>
+  <script src="tests/ontology.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

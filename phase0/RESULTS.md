@@ -30,7 +30,7 @@ Evidence: phase0/Cargo.toml depends on relate, relate-http, relate-bolt,
   under `env -i PATH=/nonexistent` (no Node, no `relate`, no frontend files);
   the page loaded and the HTTP and Bolt browser checks passed. Runtime
   libraries: libc, libm, libgcc_s and the dynamic loader. Debug binary
-  543 MB; release size below.
+  543 MB; release build 41.7 MB, 30.4 MB stripped.
 Finding: no upstream changes needed. Portability beyond glibc Linux aarch64
   is untested.
 Disposition: retain.

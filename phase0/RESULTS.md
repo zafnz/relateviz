@@ -96,6 +96,49 @@ Disposition: retain.
 ```
 
 ```text
+Test: T03
+Mode: direct HTTP and direct Bolt against the reference server (static page),
+  and both transports through the embedded single port
+Status: PASS for result values, identity and parameters. Transactions and
+  errors are compared under T04; the D, M and O suites run through both
+  transports as they are implemented.
+Evidence: the "Compare HTTP and Bolt" check runs ten statements through both
+  adapters and compares the shared representation (rows as a multiset): the
+  G01 queries, the G02 identity query, the G03 typed-value query plus a zoned
+  datetime, local types and a sub-second duration, and a parameter
+  round trip (BigInt above 2^53, Float, list and map). All ten match in both
+  modes. The first run found two differences, both fixed in the shared code
+  rather than per transport: the driver writes Time as
+  `03:04:05.123000000+01:00` where HTTP writes `03:04:05.123+01:00`, and the
+  HTTP encoder had sent the JavaScript number 1 as Integer while the driver
+  sends every Number as Float.
+Finding: one shared representation covers both transports.
+  - Values: Integer is BigInt everywhere and Number means Float, for results
+    and for parameters, so 9007199254740993 survives and Integer/Float stay
+    distinct. Temporal values are kept as typed text with trailing zeros of
+    fractional seconds removed. Durations are compared as months, days,
+    seconds and nanoseconds; points as SRID and coordinates.
+  - Identity: both transports return the same element ID strings
+    (`4:rl-id:n0`, `5:rl-id:r0`). `id()` returned 0 for both a node and a
+    relationship, so numeric IDs share values across entity kinds; use the
+    element ID and keep node and relationship lookups separate.
+  - Paths: HTTP sends an alternating node/relationship list, the driver sends
+    start plus segments; both normalise to nodes and relationships with
+    start/end IDs, which keep direction.
+  - Errors (documented upstream, not a discrepancy): HTTP `errors[].code`
+    holds a GQLSTATUS-style code (42N06 syntax, but 42000 for any other
+    engine error, including a constraint violation); Bolt reports
+    `Neo.ClientError...` codes, and the driver fills `gqlStatus` with 50N42
+    because Relate speaks Bolt 4.4 and 5.4 only. Over HTTP, a constraint
+    violation can only be recognised from the message text.
+  - Field names for an empty Bolt result come from `result.keys()`.
+  Transport-specific code in web/test.js: HTTP about 100 lines (adapter,
+  typed parameter encoder, value decoder with duration and point parsers),
+  Bolt about 60 lines (adapter, value decoder).
+Disposition: retain both transports.
+```
+
+```text
 Test: N04
 Mode: embedded, `relateviz fixture.rl --ui 8080`
 Status: PASS
@@ -146,7 +189,7 @@ session token in the fragment, for example `http://127.0.0.1:8080/#token=…`.
   logs and `Referer` headers. The token stays valid for the life of the
   process, so the printed URL can be reopened.
 
-Proposed browser-side handling, still to be confirmed by the developer and
+Browser-side handling, confirmed with the developer, December 2026, still to be
 proven in N09:
 
 - The page reads the token from the fragment, stores it in `localStorage`,

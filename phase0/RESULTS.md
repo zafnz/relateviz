@@ -122,6 +122,50 @@ Finding: one public port carries UI, HTTP and Bolt. The page derives every
 Disposition: retain; session protection still to add under N09.
 ```
 
+## Proposed changes to the plan
+
+### N09: session token in the printed URL
+
+Decided with the developer, December 2026, for review by the maintainers.
+
+PHASE0.md N09 says not to expose tokens in printed public URLs. Instead, the
+printed UI URL and the URL given to `$BROWSER` are the same and carry a
+session token in the fragment, for example `http://127.0.0.1:8080/#token=…`.
+
+- Reason: a token in printed output leaks only if the user shares that output
+  (CI logs, shared terminals, screen sharing, pasted transcripts). That is the
+  user's responsibility, as with other CLI tools that print credentials, and
+  not a problem this project can solve. Common local tools such as Jupyter
+  make the same trade-off.
+- The alternative considered, sending a single-use token only to `$BROWSER`
+  and printing a plain URL plus a separate login code, is not meaningfully
+  safer: the `$BROWSER` command line is briefly visible to other users of the
+  host through the process list either way, and it adds a second login path
+  for manual opening.
+- A fragment is never sent to the server, so the token stays out of request
+  logs and `Referer` headers. The token stays valid for the life of the
+  process, so the printed URL can be reopened.
+
+Proposed browser-side handling, still to be confirmed by the developer and
+proven in N09:
+
+- The page reads the token from the fragment, stores it in `localStorage`,
+  and removes it from the address bar. `localStorage` is scoped to the full
+  origin including the port, survives reloads and is shared by tabs on that
+  origin. A token from an earlier process is rejected and the page asks the
+  user to open the newly printed URL.
+- Cookies are not used: a cookie for a host is sent to every port on that
+  host, so separate instances would collide and the session would be sent to
+  unrelated local services.
+- Native endpoints require the token in a request header, which a
+  cross-origin page cannot send without a preflight that the front server
+  refuses.
+- Browsers cannot set headers on a WebSocket handshake, so Bolt does not use
+  the session token. For local stores the native host generates a random
+  database password per run and returns it only from the token-protected
+  session endpoint. The page uses it for Bolt authentication and for HTTP
+  Basic auth.
+
 ## Early findings for later tests
 
 - N04: `relate_http::HttpExtension` lets a host add routes on the Query API

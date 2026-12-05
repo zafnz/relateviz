@@ -685,10 +685,13 @@ Evidence: `ALTER CURRENT GRAPH TYPE` SET, ADD, ALTER and DROP of a node
   the PHASE0.md example, is refused ("single-label node type with empty
   property set"); the Relate documentation neither allows nor forbids it.
   An ALTER adding a required property that existing nodes lack is refused.
-  Direct changes leave the stored ontology unchanged.
+  Direct changes leave the stored ontology unchanged. Following this up with
+  the CLI: an ontology whose relationship ends at a node with no properties
+  passes `set` but fails `apply` with a syntax error in the generated graph
+  type (see [relate-bugs.md](relate-bugs.md)).
 Finding: direct graph type editing is available and independent of the
   stored ontology.
-Disposition: retain.
+Disposition: retain; upstream issue for the `apply` failure.
 ```
 
 ```text
@@ -712,18 +715,17 @@ Evidence: `db.ontology.drop()` removes the document; the applied graph type,
 Disposition: retain.
 ```
 
-## Upstream questions for the developer
+## Upstream issues
 
-None of these block V2. Each is reproduced without RelateViz.
+Neither blocks V2. Both are reproduced with the Relate CLI alone and written
+up as issues in [relate-bugs.md](relate-bugs.md).
 
 1. CORS preflight and HTTP rollback (T04): `Access-Control-Allow-Methods`
    lists `GET, POST, OPTIONS`, so a browser on another origin cannot send the
-   documented `DELETE` rollback. Matches the specification's preflight text
-   but not its intent for browser clients. Raise upstream?
-2. Empty node element type (O05): `ALTER CURRENT GRAPH TYPE ADD {
-   (:Location =>) }` is refused, while `SHOW CURRENT GRAPH TYPE` renders
-   that form as a relationship endpoint. Undocumented either way; ask
-   upstream whether it is intended.
+   documented `DELETE` rollback. The server accepts the `DELETE` itself.
+2. Ontology apply with a property-less endpoint node (O05): a document that
+   `set` accepts fails `apply` with a syntax error in the generated graph
+   type, where the documentation promises a named failure or a skip.
 
 Documented behaviour that the application must follow (no upstream action):
 typed temporal HTTP parameters fold to strings; byte arrays cannot be
@@ -776,8 +778,8 @@ shown to work in N09 and L03:
 
 ### N09: Host allowlist against DNS rebinding
 
-Found during N09, implemented in the prototype, for the developer's
-decision.
+Found during N09. Decided with the developer, December 2026, for review by
+the maintainers.
 
 A page served from an attacker's name that resolves to 127.0.0.1 is
 same-origin with itself, so the `Origin` check passes, and the WebSocket
@@ -800,7 +802,8 @@ host.
 
 PHASE0.md asks that a failed save keeps the original file. An atomic replace
 by rename would silently replace a file the user made read-only, so the
-prototype refuses to save over a read-only file. Proposed as V2 behaviour.
+prototype refuses to save over a read-only file. Decided with the developer,
+December 2026, as V2 behaviour, for review by the maintainers.
 
 ## Conclusions
 
@@ -851,7 +854,8 @@ editing.
 - V5: `apply` replaces the whole graph type, including separately created
   constraints, and has no dry run. A failed apply leaves the stored
   document different from enforcement. Graph type DDL is independent of the
-  stored ontology.
+  stored ontology. Until the upstream issue is fixed, an ontology with a
+  relationship to a property-less node cannot be applied.
 
 **Outstanding.** VS Code Remote SSH with a remapped port and an explicit SSH
 tunnel (L02), other operating systems (N01, L01), TLS remote targets
@@ -859,9 +863,8 @@ tunnel (L02), other operating systems (N01, L01), TLS remote targets
 
 **Recommendation: proceed with V2**, on the architecture above, keeping both
 transports. The limitations above restrict particular modes or later
-features, not the architecture. The decisions above (Host allowlist,
-read-only sidecar files) and the two upstream questions should be settled
-first; none blocks starting.
+features, not the architecture. The two upstream issues do not block
+starting.
 
 ## Other findings
 

@@ -19,7 +19,7 @@ Build and test commands, run from `phase0/` (see `phase0/README.md`):
 Read the documents that cover an area before changing it.
 
 - `docs/PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
-- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria. Its "Clarification to PROJECT.md" section overrides `docs/PROJECT.md` on the local database access default: existing databases open read-write.
+- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria.
 - `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
 - `phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.

@@ -190,9 +190,9 @@ browser connection. Authentication details may be provided through the connectio
 | `--bolt PORT` | Expose an additional standard Bolt database listener. |
 | `--host ADDRESS` | Override the default loopback listener binding. |
 | `--no-browser` | Suppress automatic browser launching. |
-| `--read-only` | Open a local database in read-only mode. This is the default. |
-| `--write` | Open a local database in read-write mode. |
-| `--create` | Explicitly create a new database, without overwriting an existing database. Creation requires writable access and implies `--write`. |
+| `--read-only` | Open a local database in read-only mode. |
+| `--write` | Open a local database in read-write mode. This is the default, so the option is redundant. |
+| `--create` | Explicitly create a new database, without overwriting an existing database. Creation requires writable access and cannot be combined with `--read-only`. |
 | `--keep-alive` | Keep the executable and its listeners running after the last browser tab disconnects. |
 | `--ui-format FILE` | Select a specific visualisation configuration file for loading and saving. |
 

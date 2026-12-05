@@ -6,6 +6,9 @@
   "remoteUser": "vscode",
   "init": true,
 
+  // Fixed hostname instead of Docker's random container ID.
+  "runArgs": ["--hostname=relateviz"],
+
   "containerEnv": {
     // Keeps .claude.json inside the ~/.claude volume too.
     "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"

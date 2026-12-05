@@ -19,30 +19,50 @@ Read the documents that cover an area before changing it.
 - `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
 - `phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
-- `docs/`: developer documentation.
+- `docs/`: end-user and developer documentation.
 - `docs/adr/`: architecture decision records.
 
 Do not edit `docs/PROJECT.md` to absorb findings or implementation choices. Instead, raise specification changes with the developer as proposals for the maintainers. When code and documentation disagree, report the disagreement rather than silently changing either.
 
 ## Documentation rules
 
-`README.md` is the end-user instruction manual. It describes what RelateViz is and how to use it at a high level: installing, running, connecting to a database, and the main features. It does not cover edge-case usage, implementation, internal wiring, build internals or agent instructions. It is not a developer manual and not an agent manual.
+Each kind of information has one home, chosen by who reads it:
 
-`AGENTS.md` (this file) holds what an AI agent needs to know when developing. It is written by AI. It does not document implementation detail; it points to the documents that hold it: `docs/PROJECT.md`, `phase0/PHASE0.md`, ADRs, and files under `docs/`. Keep it current when a new document, convention or command is added.
+| Location | Reader | Holds |
+| --- | --- | --- |
+| `README.md` | End users | What RelateViz is and how to install, run and use it, at a high level. |
+| `docs/` | End users or developers; one audience per document | How to use RelateViz, or how to build and work on it. States what to do, not why. |
+| `docs/adr/` | Anyone asking why | Decisions with their context, alternatives, reasoning and history. |
+| `AGENTS.md` (this file) | AI agents | What most agents need on most tasks, such as layout, commands, conventions and rules, and where to find everything else. |
+| Code and script comments | Someone changing that code | What the code does. A reason only when the code would otherwise look wrong; link the ADR if there is one. |
+
+`docs/PROJECT.md`, `docs/WISHLIST.md` and `phase0/` hold the specification and plans; see [Documentation to read](#documentation-to-read).
+
+Before adding to a document, decide who reads it and what they need. Write to that reader's level, not to the deepest passage already there. An existing passage of implementation detail is not a pattern to follow: one justified exception does not make the document a place for more. If something you want to add does not fit the reader, put it where it does.
+
+Keep reasoning, justification, alternatives and history in ADRs. Other documents state the outcome and, where a reader may want the reason, link the ADR. Keep library names, version numbers and internal wiring out of end-user documents unless the user has to act on them.
+
+State each fact in one place and link to it from elsewhere. Pinned versions live in the files that pin them, such as `rust-toolchain.toml` and `.devcontainer/Dockerfile`; documents name the file rather than repeat the number. Repeat a fact only when nearly every reader of the second place needs it, such as the repository layout in this file, and update every copy in the same change.
+
+When a document already contains material that belongs elsewhere, do not extend it. Mention it to the developer as a candidate to move.
+
+`AGENTS.md` is written by AI. Keep it current when a document, convention or command is added, and keep it short: what most tasks need, plus pointers.
+
+Write in British English (visualisation, licence, behaviour). Keep names from outside the project spelled as their owners spell them, such as `db.schema.visualization` or a library's API.
+
+Do not name individuals in documentation, comments, ADRs or PR descriptions. When recording who agreed to a decision, credit the maintainers, for example "agreed with the maintainers, December 2026". Elsewhere, describe people by whatever role fits, such as users, developers or contributors. Commit metadata and copyright notices are exempt.
 
 ## Architecture decisions
 
 Before changing architecture, public behaviour, persistence, or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and link them in the PR.
 
-If the task introduces or changes a durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
+If the task introduces a new durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
 
-Use `proposed` while the decision is open. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation. Until then, change the decision by editing the proposed ADR itself. To replace an accepted decision, write a new ADR, link it from the old one, and mark the old one `superseded`.
+Use `proposed` while the decision is open; until it is accepted, change the decision by editing the ADR itself. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation.
+
+An accepted ADR is a historical record. Do not edit it, even when the decision it records later changes. The one exception is superseding it: set its status to `superseded` and link the ADR that replaces it. If a task changes or conflicts with an accepted decision, tell the developer that a new ADR may be needed. Do not write one without their permission.
 
 Routine implementation and maintenance go directly in the PR.
-
-Write in British English (visualisation, licence, behaviour). Keep names from outside the project spelled as their owners spell them, such as `db.schema.visualization` or a library's API.
-
-Do not name individuals in documentation, comments, ADRs or PR descriptions. When recording who agreed to a decision, credit the maintainers, for example "agreed with the maintainers, December 2026". Elsewhere, describe people by whatever role fits, such as users, developers or contributors. Commit metadata and copyright notices are exempt.
 
 ## Development environment
 

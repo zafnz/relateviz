@@ -79,14 +79,13 @@ agents. With the CLI absent, startup skips this step.
 
 ### Build output and ports
 
-The container sets `CARGO_TARGET_DIR` to `/home/vscode/.cache/cargo-target`.
-Linux builds write there, off the bind mount, while native macOS builds use
-the workspace's usual `target/`. Container worktrees share the Cargo cache
-and concurrent builds may wait on its lock. A rebuild discards this cache.
+The container sets `CARGO_TARGET_DIR` to `/home/vscode/.cache/cargo-target`,
+so container builds write there and host builds use the workspace's usual
+`target/`. Container worktrees share this cache, so concurrent builds may wait
+on its lock. A rebuild discards it.
 
 VS Code forwards ports 8080 (RelateViz UI), 7474 (reference HTTP) and 7687
-(reference Bolt) from container loopback. Phase 0 check L02 separately
-exercises port remapping on a real Remote SSH host.
+(reference Bolt) from container loopback.
 
 ### Signing in the container
 

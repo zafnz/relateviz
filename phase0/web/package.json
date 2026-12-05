@@ -1,0 +1,16 @@
+{
+  "name": "relateviz-phase0-web",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Phase 0 browser test page dependencies; files are bundled into the native binary",
+  "dependencies": {
+    "neo4j-driver": "5.28.3",
+    "d3-force": "3.0.0",
+    "d3-dispatch": "3.0.1",
+    "d3-quadtree": "3.0.1",
+    "d3-timer": "3.0.1"
+  },
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');fs.mkdirSync('vendor',{recursive:true});for(const [s,d] of [['neo4j-driver/lib/browser/neo4j-web.min.js','neo4j-web.min.js'],['d3-dispatch/dist/d3-dispatch.min.js','d3-dispatch.min.js'],['d3-quadtree/dist/d3-quadtree.min.js','d3-quadtree.min.js'],['d3-timer/dist/d3-timer.min.js','d3-timer.min.js'],['d3-force/dist/d3-force.min.js','d3-force.min.js']])fs.copyFileSync('node_modules/'+s,'vendor/'+d)\""
+  }
+}

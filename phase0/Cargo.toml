@@ -1,0 +1,26 @@
+[package]
+name = "relateviz"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "RelateViz Phase 0 disposable prototype"
+
+# The Relate engine and server crates must come from one upstream revision.
+# The server crates are not published, so all of them are pinned Git
+# dependencies on the v1.5.0 release commit. Keep this revision in step with
+# the reference CLI release named in PHASE0.md section 3.2.
+[dependencies]
+relate = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+relate-http = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+relate-bolt = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+relate-auth = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+relate-serve = { git = "https://github.com/relatedb/relate", rev = "2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68" }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "signal", "time", "fs"] }
+hyper = { version = "1", features = ["server", "client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+serde_json = "1"
+getrandom = "0.3"

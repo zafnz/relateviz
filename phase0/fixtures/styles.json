@@ -1,0 +1,9 @@
+{
+  "relatevizStyles": 1,
+  "nodes": [
+    {"match": {"label": "Component"}, "shape": "circle", "colour": "#20A060", "caption": "{name}"}
+  ],
+  "relationships": [
+    {"match": {"type": "CONNECTS_TO"}, "lineStyle": "solid", "colour": "#2060C0", "caption": "{channel}"}
+  ]
+}

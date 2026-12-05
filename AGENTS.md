@@ -8,7 +8,11 @@ RelateViz is a browser-based graph explorer and editor for the Relate graph data
 
 The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
-Build and test commands: none yet. When the first build or test command lands, add it here.
+Build and test commands, run from `phase0/` (see `phase0/README.md`):
+
+- `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz` binary with the test page embedded.
+- `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `phase0/phase0-work/` with the reference CLI.
+- `NODE_PATH=<playwright>/node_modules timeout 1200 node scripts/browser-checks.js [scenario ...]`: integration checks; write `evidence/`. Playwright is a throwaway install, not a dependency; see `phase0/README.md`.
 
 ## Documentation to read
 

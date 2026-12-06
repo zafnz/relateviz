@@ -3,7 +3,7 @@ type: adr
 area: web
 date: 2026-12-05
 name: 0009-dual-transport
-status: accepted
+status: proposed
 tags:
   - transport
   - http

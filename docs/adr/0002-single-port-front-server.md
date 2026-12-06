@@ -3,7 +3,7 @@ type: adr
 area: native
 date: 2026-12-05
 name: 0002-single-port-front-server
-status: accepted
+status: proposed
 tags:
   - hosting
   - networking

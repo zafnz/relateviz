@@ -3,7 +3,7 @@ type: adr
 area: security
 date: 2026-12-05
 name: 0008-host-allowlist
-status: accepted
+status: proposed
 tags:
   - security
   - networking

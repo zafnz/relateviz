@@ -3,7 +3,7 @@ type: adr
 area: security
 date: 2026-12-05
 name: 0007-session-authentication
-status: accepted
+status: proposed
 tags:
   - security
   - session

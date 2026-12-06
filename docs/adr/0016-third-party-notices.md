@@ -3,7 +3,7 @@ type: adr
 area: release
 date: 2026-12-05
 name: 0016-third-party-notices
-status: accepted
+status: proposed
 tags:
   - licensing
   - release

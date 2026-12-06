@@ -3,7 +3,7 @@ type: adr
 area: persistence
 date: 2026-12-05
 name: 0013-visualisation-persistence
-status: accepted
+status: proposed
 tags:
   - visualisation
   - ontology
@@ -12,6 +12,8 @@ title: Persist visualisation settings only to a destination the user chose
 ---
 
 # ADR-0013 — Persist visualisation settings only to a destination the user chose
+
+> **Deferred to V4.** This design is not needed for V2 and is being further investigated in [issue #18](https://github.com/zafnz/relateviz/issues/18).
 
 ## Context
 

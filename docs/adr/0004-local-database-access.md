@@ -3,7 +3,7 @@ type: adr
 area: native
 date: 2026-12-05
 name: 0004-local-database-access
-status: accepted
+status: proposed
 tags:
   - cli
   - storage

@@ -3,7 +3,7 @@ type: adr
 area: web
 date: 2026-12-05
 name: 0015-schema-sources
-status: accepted
+status: proposed
 tags:
   - schema
   - ontology
@@ -12,6 +12,8 @@ title: Treat observed structure, enforced graph type and stored ontology as inde
 ---
 
 # ADR-0015 — Treat observed structure, enforced graph type and stored ontology as independent
+
+> **Partly deferred to V5.** Reading the three sources is part of V2. The design for editing the ontology and the enforced schema is not needed for V2 and is being further investigated in [issue #19](https://github.com/zafnz/relateviz/issues/19).
 
 ## Context
 

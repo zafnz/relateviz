@@ -3,7 +3,7 @@ type: adr
 area: web
 date: 2026-12-05
 name: 0012-graph-mutation
-status: accepted
+status: proposed
 tags:
   - editing
   - transactions
@@ -11,6 +11,8 @@ title: Edit the graph with parameterised Cypher addressed by element ID
 ---
 
 # ADR-0012 — Edit the graph with parameterised Cypher addressed by element ID
+
+> **Deferred to V3.** This design is not needed for V2 and is being further investigated in [issue #17](https://github.com/zafnz/relateviz/issues/17).
 
 ## Context
 

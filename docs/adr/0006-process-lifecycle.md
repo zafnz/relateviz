@@ -3,7 +3,7 @@ type: adr
 area: native
 date: 2026-12-05
 name: 0006-process-lifecycle
-status: accepted
+status: proposed
 tags:
   - lifecycle
   - cli

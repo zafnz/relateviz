@@ -37,24 +37,27 @@ The production application has to meet these constraints:
   graph canvas.
 
 A throwaway comparison in December 2026 wrote the same small application
-six ways, starting from the official Vite templates: with no framework, and
-with React, Preact, Svelte, Solid and Vue. Each had a canvas graph view
-driven by a force layout, a filterable node list, an editable property
+seven ways, starting from the official Vite templates: with no framework,
+and with React, Preact, Svelte, Solid, Vue and Lit. Each had a canvas graph
+view driven by a force layout, a filterable node list, an editable property
 inspector and a Bolt driver loaded on demand. The graph view, the data
-model and the driver code were shared, unchanged, by all six. The versions
-were Vite 8.4, TypeScript 7.0, React 19.3, Preact 11.3, Svelte 5.60, Solid
-2.0 and Vue 3.5, on Node.js 26. The code was disposable and is not kept.
+model and the driver code were shared, unchanged, by all seven. The
+versions were Vite 8.4, TypeScript 7.0, React 19.3, Preact 11.3, Svelte
+5.60, Solid 2.0, Vue 3.5 and Lit 3.3, on Node.js 26. The code was
+disposable and is not kept.
 
-All six type-checked under strict settings, built, and passed the same
+All seven type-checked under strict settings, built, and passed the same
 Chromium run: served from a subdirectory of a plain static server, under a
 content security policy that allows scripts only from the page's own
-origin. Each type checker caught the same three errors placed deliberately
-in component markup. What separated the candidates was this:
+origin. In every version except Lit's, the type checker caught the same
+three errors placed deliberately in component markup. What separated the
+candidates was this:
 
 | | Runtime added to the bundle, gzipped | Type checker |
 | --- | --- | --- |
 | No framework | none | TypeScript 7 compiler |
 | Preact | 5 kB | TypeScript 7 compiler |
+| Lit | 7 kB | TypeScript 7 compiler, which does not check template bindings |
 | Solid | 14 kB | TypeScript 7 compiler |
 | Svelte | 17 kB | `svelte-check`, on TypeScript 6 |
 | Vue | 25 kB | `vue-tsc`, on TypeScript 6 |
@@ -65,12 +68,26 @@ in component markup. What separated the candidates was this:
   templates pin TypeScript 6, and both tools failed when run with
   TypeScript 7 in its place. `svelte-check` documents an opt-in mode that
   needs both compilers installed; it was not tried.
+- Lit templates are strings that the compiler does not read. It checks
+  the TypeScript expressions placed in them, but not what each is bound
+  to. Of five errors placed in the Lit version, it caught the two in
+  ordinary expressions and missed the three in bindings between
+  components: a property given the wrong type, a misspelled property name
+  and a misspelled event name. A separate tool, `lit-analyzer`, caught the
+  first two of those three in its strict mode. Its last release was in
+  January 2024.
+- An edit to a Lit component made the development server reload the whole
+  page and lose the page's state. An edit to a React component was applied
+  in place.
+- Lit renders each component into its own shadow tree. Two of the browser
+  checks, which query the page as a whole, did not see inside the
+  components and had to be rewritten.
 - The version with no framework needed hand-written update code to avoid
   losing input focus while typing.
 - Solid 2.0 was three weeks old and changed the API of Solid 1. Preact 11
   was two months old.
 - The React version was no longer than the others: 73 lines of component
-  code, against 75 for Svelte and 85 for Vue.
+  code, against 75 for Svelte, 85 for Vue and 136 for Lit.
 - Vite bundled the Bolt driver from its npm package into a separate file
   of 113 kB gzipped, at the driver version Phase 0 tested. That is larger
   than any framework's runtime.
@@ -150,6 +167,12 @@ linter, the test runner and any component library are not decided here.
   Preact through a compatibility layer, and version 11 was two months old.
 - **Solid.** Version 2.0 was three weeks old, and its API differs from the
   version 1 that most existing examples and libraries are written for.
+- **Lit.** A mature library with the second smallest runtime, and no
+  build step beyond the TypeScript compiler. The compiler does not check
+  the bindings between components, which is where a strictly typed
+  application most needs checking, and the tool that does is a second
+  checker with no release in almost three years. It also needed the most
+  component code, and gives up in-place updates during development.
 - **Another bundler.** None was compared. Vite met every need in the
   comparison, so nothing prompted a wider search.
 - **Run the web build from Cargo's build script.** One command would

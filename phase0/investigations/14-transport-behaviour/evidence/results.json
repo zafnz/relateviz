@@ -1,0 +1,1811 @@
+{
+  "environment": {
+    "relate": "Relate v1.5.1, main at 682272563ce1a125d546cf79f102530ffff7ea70",
+    "driver": "5.28.3",
+    "node": "v26.14.0"
+  },
+  "browser": {
+    "direct": {
+      "target": "direct",
+      "http": {
+        "reset": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 2
+        },
+        "constraint": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 1
+        },
+        "timeoutRequest": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 1s",
+          "tx": null,
+          "values": null,
+          "ms": 1002
+        },
+        "timeoutDefault": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 2s",
+          "tx": null,
+          "values": null,
+          "ms": 2004
+        },
+        "conflict": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-0",
+              "expires": "2026-12-06T04:51:16.418Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 2
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-1",
+              "expires": "2026-12-06T04:51:16.419Z"
+            },
+            "values": [
+              [
+                2
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "valueAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueConcurrent": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-2",
+              "expires": "2026-12-06T04:51:16.423Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-3",
+              "expires": "2026-12-06T04:51:16.424Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueAutoCommit": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "failedInTx": {
+          "begin": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:16.429Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:16.430Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "next": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:16.430Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "commit": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": null,
+            "fetchError": {
+              "name": "TypeError",
+              "code": null,
+              "message": "Failed to fetch"
+            },
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              0
+            ]
+          ]
+        },
+        "failedThenRollback": {
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-5",
+              "expires": "2026-12-06T04:51:16.435Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": null,
+            "fetchError": {
+              "name": "TypeError",
+              "code": null,
+              "message": "Failed to fetch"
+            },
+            "ms": 1
+          }
+        },
+        "invalidCypher": {
+          "status": 400,
+          "code": "42N06",
+          "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "badCredentials": {
+          "status": 401,
+          "code": "42NFF",
+          "message": "authentication required",
+          "tx": null,
+          "values": null,
+          "ms": 1004
+        },
+        "emptyResult": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 3
+        }
+      },
+      "bolt": {
+        "serverInfo": {
+          "agent": "Relate/1.5.1",
+          "protocolVersion": 5.4
+        },
+        "reset": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 5
+        },
+        "identity": {
+          "nodeElementId": "4:rl-id:n7",
+          "nodeIdentity": 7,
+          "relElementId": "5:rl-id:r0",
+          "relStartElementId": "4:rl-id:n7",
+          "serverElementId": "4:rl-id:n7",
+          "summaryProtocol": 5.4
+        },
+        "timeoutRequest": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration",
+            "message": "query timed out after 1s",
+            "retriable": false
+          },
+          "ms": 1009
+        },
+        "timeoutDefault": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOut",
+            "message": "query timed out after 2s",
+            "retriable": false
+          },
+          "ms": 2003
+        },
+        "conflict": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "valueAfter": [
+            {
+              "v": 1
+            }
+          ]
+        },
+        "uniqueConcurrent": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "countAfter": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        "uniqueAutoCommit": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Schema.ConstraintValidationFailed",
+            "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+            "retriable": false
+          },
+          "ms": 1
+        },
+        "failedInTx": {
+          "failed": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.ClientError.Statement.ArithmeticError",
+              "message": "type error: / by zero",
+              "retriable": false
+            }
+          },
+          "next": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot run query in this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "commit": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot commit this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "rollback": {
+            "ok": true,
+            "value": "ok"
+          },
+          "countAfter": [
+            {
+              "n": 0
+            }
+          ]
+        },
+        "managedDefault": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "managedNoRetry": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "invalidCypher": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Statement.SyntaxError",
+            "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+            "retriable": false
+          },
+          "ms": 1
+        },
+        "badCredentials": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Security.Unauthorized",
+            "message": "The client is unauthorized due to authentication failure.",
+            "retriable": false
+          }
+        },
+        "emptyResult": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 1
+        }
+      }
+    },
+    "embedded-private-listeners": {
+      "target": "embedded-private-listeners",
+      "http": {
+        "reset": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 2
+        },
+        "constraint": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 2
+        },
+        "timeoutRequest": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 1s",
+          "tx": null,
+          "values": null,
+          "ms": 1003
+        },
+        "timeoutDefault": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 2s",
+          "tx": null,
+          "values": null,
+          "ms": 2012
+        },
+        "conflict": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-0",
+              "expires": "2026-12-06T04:51:26.905Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 2
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-1",
+              "expires": "2026-12-06T04:51:26.906Z"
+            },
+            "values": [
+              [
+                2
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "valueAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueConcurrent": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-2",
+              "expires": "2026-12-06T04:51:26.911Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-3",
+              "expires": "2026-12-06T04:51:26.912Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueAutoCommit": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "failedInTx": {
+          "begin": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:26.916Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:26.917Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "next": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:26.918Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "commit": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": 404,
+            "code": "42000",
+            "message": "transaction tx-4 not found",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              0
+            ]
+          ]
+        },
+        "failedThenRollback": {
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-5",
+              "expires": "2026-12-06T04:51:26.923Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": 202,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          }
+        },
+        "invalidCypher": {
+          "status": 400,
+          "code": "42N06",
+          "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "badCredentials": {
+          "status": 401,
+          "code": "42NFF",
+          "message": "authentication required",
+          "tx": null,
+          "values": null,
+          "ms": 1015
+        },
+        "emptyResult": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 6
+        }
+      },
+      "bolt": {
+        "serverInfo": {
+          "agent": "Relate/1.5.1",
+          "protocolVersion": 5.4
+        },
+        "reset": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 5
+        },
+        "identity": {
+          "nodeElementId": "4:rl-id:n7",
+          "nodeIdentity": 7,
+          "relElementId": "5:rl-id:r0",
+          "relStartElementId": "4:rl-id:n7",
+          "serverElementId": "4:rl-id:n7",
+          "summaryProtocol": 5.4
+        },
+        "timeoutRequest": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration",
+            "message": "query timed out after 1s",
+            "retriable": false
+          },
+          "ms": 1008
+        },
+        "timeoutDefault": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOut",
+            "message": "query timed out after 2s",
+            "retriable": false
+          },
+          "ms": 2013
+        },
+        "conflict": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "valueAfter": [
+            {
+              "v": 1
+            }
+          ]
+        },
+        "uniqueConcurrent": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "countAfter": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        "uniqueAutoCommit": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Schema.ConstraintValidationFailed",
+            "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+            "retriable": false
+          },
+          "ms": 1
+        },
+        "failedInTx": {
+          "failed": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.ClientError.Statement.ArithmeticError",
+              "message": "type error: / by zero",
+              "retriable": false
+            }
+          },
+          "next": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot run query in this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "commit": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot commit this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "rollback": {
+            "ok": true,
+            "value": "ok"
+          },
+          "countAfter": [
+            {
+              "n": 0
+            }
+          ]
+        },
+        "managedDefault": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "managedNoRetry": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "invalidCypher": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Statement.SyntaxError",
+            "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+            "retriable": false
+          },
+          "ms": 2
+        },
+        "badCredentials": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Security.Unauthorized",
+            "message": "The client is unauthorized due to authentication failure.",
+            "retriable": false
+          }
+        },
+        "emptyResult": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 4
+        }
+      }
+    },
+    "embedded-in-process": {
+      "target": "embedded-in-process",
+      "http": {
+        "reset": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 2
+        },
+        "constraint": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 1
+        },
+        "timeoutRequest": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 1s",
+          "tx": null,
+          "values": null,
+          "ms": 1005
+        },
+        "timeoutDefault": {
+          "status": 408,
+          "code": "42000",
+          "message": "query timed out after 2s",
+          "tx": null,
+          "values": null,
+          "ms": 2004
+        },
+        "conflict": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-0",
+              "expires": "2026-12-06T04:51:37.225Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 2
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-1",
+              "expires": "2026-12-06T04:51:37.226Z"
+            },
+            "values": [
+              [
+                2
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "valueAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueConcurrent": {
+          "beginA": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-2",
+              "expires": "2026-12-06T04:51:37.231Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "beginB": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-3",
+              "expires": "2026-12-06T04:51:37.232Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "commitA": {
+            "status": 200,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "commitB": {
+            "status": 400,
+            "code": "42000",
+            "message": "write-write conflict",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              1
+            ]
+          ]
+        },
+        "uniqueAutoCommit": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "failedInTx": {
+          "begin": {
+            "status": 201,
+            "code": null,
+            "message": null,
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:37.237Z"
+            },
+            "values": [
+              [
+                1
+              ]
+            ],
+            "ms": 1
+          },
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:37.238Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "next": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": {
+              "id": "tx-4",
+              "expires": "2026-12-06T04:51:37.238Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "commit": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: transaction failed; rollback required",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": 404,
+            "code": "42000",
+            "message": "transaction tx-4 not found",
+            "tx": null,
+            "values": null,
+            "ms": 1
+          },
+          "countAfter": [
+            [
+              0
+            ]
+          ]
+        },
+        "failedThenRollback": {
+          "failed": {
+            "status": 400,
+            "code": "22G03",
+            "message": "type error: / by zero",
+            "tx": {
+              "id": "tx-5",
+              "expires": "2026-12-06T04:51:37.243Z"
+            },
+            "values": null,
+            "ms": 1
+          },
+          "rollback": {
+            "status": 202,
+            "code": null,
+            "message": null,
+            "tx": null,
+            "values": null,
+            "ms": 1
+          }
+        },
+        "invalidCypher": {
+          "status": 400,
+          "code": "42N06",
+          "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+          "tx": null,
+          "values": null,
+          "ms": 1
+        },
+        "badCredentials": {
+          "status": 401,
+          "code": "42NFF",
+          "message": "authentication required",
+          "tx": null,
+          "values": null,
+          "ms": 1013
+        },
+        "emptyResult": {
+          "status": 200,
+          "code": null,
+          "message": null,
+          "tx": null,
+          "values": [],
+          "ms": 6
+        }
+      },
+      "bolt": {
+        "serverInfo": {
+          "agent": "Relate/1.5.1",
+          "protocolVersion": 5.4
+        },
+        "reset": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 5
+        },
+        "identity": {
+          "nodeElementId": "4:rl-id:n7",
+          "nodeIdentity": 7,
+          "relElementId": "5:rl-id:r0",
+          "relStartElementId": "4:rl-id:n7",
+          "serverElementId": "4:rl-id:n7",
+          "summaryProtocol": 5.4
+        },
+        "timeoutRequest": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration",
+            "message": "query timed out after 1s",
+            "retriable": false
+          },
+          "ms": 1004
+        },
+        "timeoutDefault": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Transaction.TransactionTimedOut",
+            "message": "query timed out after 2s",
+            "retriable": false
+          },
+          "ms": 2006
+        },
+        "conflict": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "valueAfter": [
+            {
+              "v": 1
+            }
+          ]
+        },
+        "uniqueConcurrent": {
+          "runA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "runB": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitA": {
+            "ok": true,
+            "value": "ok"
+          },
+          "commitB": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.TransientError.Transaction.Outdated",
+              "message": "write-write conflict",
+              "retriable": true
+            }
+          },
+          "countAfter": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        "uniqueAutoCommit": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Schema.ConstraintValidationFailed",
+            "message": "semantic error: ConstraintValidationFailed: `u_k` uniqueness",
+            "retriable": false
+          },
+          "ms": 1
+        },
+        "failedInTx": {
+          "failed": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "Neo.ClientError.Statement.ArithmeticError",
+              "message": "type error: / by zero",
+              "retriable": false
+            }
+          },
+          "next": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot run query in this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "commit": {
+            "ok": false,
+            "error": {
+              "name": "Neo4jError",
+              "code": "N/A",
+              "message": "Cannot commit this transaction, because it has been rolled back either because of an error or explicit termination.",
+              "retriable": false
+            }
+          },
+          "rollback": {
+            "ok": true,
+            "value": "ok"
+          },
+          "countAfter": [
+            {
+              "n": 0
+            }
+          ]
+        },
+        "managedDefault": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "managedNoRetry": {
+          "attempts": 2,
+          "result": {
+            "ok": true,
+            "value": 2
+          },
+          "valueAfter": [
+            {
+              "v": 102
+            }
+          ]
+        },
+        "invalidCypher": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Statement.SyntaxError",
+            "message": "syntax error: parse error: unexpected token \"MATC\"\n  MATC (n) RETURN n\n  ^",
+            "retriable": false
+          },
+          "ms": 2
+        },
+        "badCredentials": {
+          "ok": false,
+          "error": {
+            "name": "Neo4jError",
+            "code": "Neo.ClientError.Security.Unauthorized",
+            "message": "The client is unauthorized due to authentication failure.",
+            "retriable": false
+          }
+        },
+        "emptyResult": {
+          "ok": true,
+          "records": [],
+          "keys": [],
+          "ms": 4
+        }
+      }
+    }
+  },
+  "retry408": {
+    "keep-alive, upstream Connection: close dropped": {
+      "client": [
+        [
+          200,
+          2
+        ],
+        [
+          408,
+          3008
+        ],
+        [
+          408,
+          2005
+        ],
+        [
+          200,
+          1
+        ]
+      ],
+      "serverSaw": [
+        "TRACE /db/neo4j/query/v2 200 OK 0ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1001ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1003ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1001ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1002ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1000ms",
+        "TRACE /db/neo4j/query/v2 200 OK 0ms"
+      ]
+    },
+    "keep-alive, upstream Connection: close passed on": {
+      "client": [
+        [
+          200,
+          2
+        ],
+        [
+          408,
+          2007
+        ],
+        [
+          408,
+          1006
+        ],
+        [
+          200,
+          2
+        ]
+      ],
+      "serverSaw": [
+        "TRACE /db/neo4j/query/v2 200 OK 0ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1001ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1003ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1004ms",
+        "TRACE /db/neo4j/query/v2 200 OK 0ms"
+      ]
+    },
+    "no keep-alive": {
+      "client": [
+        [
+          200,
+          2
+        ],
+        [
+          408,
+          1004
+        ],
+        [
+          408,
+          1006
+        ],
+        [
+          200,
+          1
+        ]
+      ],
+      "serverSaw": [
+        "TRACE /db/neo4j/query/v2 200 OK 0ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1003ms",
+        "TRACE /db/neo4j/query/v2 408 Request Timeout 1004ms",
+        "TRACE /db/neo4j/query/v2 200 OK 0ms"
+      ]
+    }
+  },
+  "origin": {
+    "loopback-page-default-server": {
+      "httpQuery": {
+        "status": 200,
+        "code": null,
+        "message": null,
+        "tx": null,
+        "values": [
+          [
+            1
+          ]
+        ],
+        "ms": 2
+      },
+      "httpBegin": {
+        "status": 201,
+        "code": null,
+        "message": null,
+        "tx": {
+          "id": "tx-0",
+          "expires": "2026-12-06T04:51:55.889Z"
+        },
+        "values": [
+          [
+            1
+          ]
+        ],
+        "ms": 1
+      },
+      "httpRollback": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 1
+      },
+      "httpCommitAfter": {
+        "status": 200,
+        "code": null,
+        "message": null,
+        "tx": null,
+        "values": null,
+        "ms": 1
+      },
+      "bolt": {
+        "ok": true,
+        "protocolVersion": 5.4
+      },
+      "console": [
+        "error: Access to fetch at 'http://127.0.0.1:7575/db/neo4j/query/v2/tx/tx-0' from origin 'http://127.0.0.1:8000' has been blocked by CORS policy: Method DELETE is not allowed by Access-Control-Allow-Methods in preflight response."
+      ]
+    },
+    "non-loopback-page-default-server": {
+      "httpQuery": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 1
+      },
+      "httpBegin": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 1
+      },
+      "bolt": {
+        "ok": false,
+        "error": {
+          "name": "Neo4jError",
+          "code": "ServiceUnavailable",
+          "message": "WebSocket connection failure. Due to security constraints in your web browser, the reason for the failure is not available to this Neo4j Driver. Please use your browsers development console to determine the root cause of the failure. Common reasons include the database being unavailable, using the w",
+          "retriable": true
+        }
+      },
+      "console": [
+        "error: Access to fetch at 'http://127.0.0.1:7575/db/neo4j/query/v2' from origin 'http://static.test:8000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "error: Access to fetch at 'http://127.0.0.1:7575/db/neo4j/query/v2/tx' from origin 'http://static.test:8000' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "error: WebSocket connection to 'ws://127.0.0.1:7788/' failed: Error during WebSocket handshake: Unexpected response code: 403"
+      ]
+    },
+    "non-loopback-page-allowlisted": {
+      "httpQuery": {
+        "status": 200,
+        "code": null,
+        "message": null,
+        "tx": null,
+        "values": [
+          [
+            1
+          ]
+        ],
+        "ms": 2
+      },
+      "httpBegin": {
+        "status": 201,
+        "code": null,
+        "message": null,
+        "tx": {
+          "id": "tx-0",
+          "expires": "2026-12-06T04:51:56.010Z"
+        },
+        "values": [
+          [
+            1
+          ]
+        ],
+        "ms": 1
+      },
+      "httpRollback": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 1
+      },
+      "httpCommitAfter": {
+        "status": 200,
+        "code": null,
+        "message": null,
+        "tx": null,
+        "values": null,
+        "ms": 1
+      },
+      "bolt": {
+        "ok": true,
+        "protocolVersion": 5.4
+      },
+      "console": [
+        "error: Access to fetch at 'http://127.0.0.1:7576/db/neo4j/query/v2/tx/tx-0' from origin 'http://static.test:8000' has been blocked by CORS policy: Method DELETE is not allowed by Access-Control-Allow-Methods in preflight response."
+      ]
+    },
+    "public-page-allowlisted-loopback-server": {
+      "httpQuery": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 2
+      },
+      "httpBegin": {
+        "status": null,
+        "fetchError": {
+          "name": "TypeError",
+          "code": null,
+          "message": "Failed to fetch"
+        },
+        "ms": 1
+      },
+      "bolt": {
+        "ok": false,
+        "error": {
+          "name": "Neo4jError",
+          "code": "ServiceUnavailable",
+          "message": "WebSocket connection failure. Due to security constraints in your web browser, the reason for the failure is not available to this Neo4j Driver. Please use your browsers development console to determine the root cause of the failure. Common reasons include the database being unavailable, using the w",
+          "retriable": true
+        }
+      },
+      "console": [
+        "error: Access to fetch at 'http://127.0.0.1:7576/db/neo4j/query/v2' from origin 'http://static.test:8000' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `loopback`.",
+        "error: Access to fetch at 'http://127.0.0.1:7576/db/neo4j/query/v2/tx' from origin 'http://static.test:8000' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `loopback`.",
+        "error: WebSocket connection to 'ws://127.0.0.1:7789/' failed: Error in connection establishment: net::ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS"
+      ]
+    },
+    "preflight": {
+      "deleteFromLoopback": {
+        "status": 204,
+        "headers": {
+          "access-control-allow-origin": "http://127.0.0.1:8000",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "Authorization, Content-Type, sentry-trace, baggage"
+        },
+        "body": ""
+      },
+      "deleteFromAllowlisted": {
+        "status": 204,
+        "headers": {
+          "access-control-allow-origin": "http://static.test:8000",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "Authorization, Content-Type, sentry-trace, baggage"
+        },
+        "body": ""
+      },
+      "postFromNonAllowlisted": {
+        "status": 403,
+        "headers": {},
+        "body": "{\"errors\":[{\"code\":\"42000\",\"message\":\"origin is not allowed\"}]}"
+      }
+    }
+  },
+  "bolt44": {
+    "collisionAt44": {
+      "nodeIds": [
+        0,
+        1
+      ],
+      "nodeElementIds": [
+        "0",
+        "1"
+      ],
+      "relId": 0,
+      "relElementId": "0"
+    },
+    "negotiated": {
+      "serverInfo": {
+        "address": "127.0.0.1:7787",
+        "agent": "Relate/1.5.1",
+        "protocolVersion": 5.4
+      },
+      "requireBolt5": {
+        "ok": true,
+        "version": 5.4
+      },
+      "entities": {
+        "nodeIdentity": 2,
+        "nodeElementId": "4:rl-id:n2",
+        "relIdentity": 1,
+        "relElementId": "5:rl-id:r1",
+        "relStartNodeElementId": "4:rl-id:n2",
+        "serverNodeElementId": "4:rl-id:n2",
+        "serverRelElementId": "5:rl-id:r1"
+      },
+      "lookupByDriverElementId": [
+        "a"
+      ],
+      "relLookupByDriverElementId": [
+        "LINK"
+      ]
+    },
+    "limited-to-4.4": {
+      "serverInfo": {
+        "address": "127.0.0.1:45923",
+        "agent": "Relate/1.5.1",
+        "protocolVersion": 4.4
+      },
+      "requireBolt5": {
+        "ok": false,
+        "message": "The server negotiated Bolt 4.4; RelateViz needs Bolt 5 or later for element IDs."
+      },
+      "entities": {
+        "nodeIdentity": 4,
+        "nodeElementId": "4",
+        "relIdentity": 2,
+        "relElementId": "2",
+        "relStartNodeElementId": "4",
+        "serverNodeElementId": "4:rl-id:n4",
+        "serverRelElementId": "5:rl-id:r2"
+      },
+      "lookupByDriverElementId": [],
+      "relLookupByDriverElementId": []
+    }
+  },
+  "idle": {
+    "waitedSeconds": 65,
+    "direct": {
+      "begin": {
+        "status": 201,
+        "transaction": {
+          "id": "tx-0",
+          "expires": "2026-12-06T04:53:11.428Z"
+        },
+        "values": [
+          [
+            1
+          ]
+        ]
+      },
+      "runAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42N90",
+            "message": "transaction tx-0 expired after 60s idle"
+          }
+        ]
+      },
+      "commitAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "transaction tx-0 not found"
+          }
+        ]
+      },
+      "rollbackAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "transaction tx-0 not found"
+          }
+        ]
+      },
+      "writeVisible": {
+        "status": 200,
+        "values": [
+          [
+            0
+          ]
+        ]
+      }
+    },
+    "embedded-private-listeners": {
+      "begin": {
+        "status": 201,
+        "transaction": {
+          "id": "tx-0",
+          "expires": "2026-12-06T04:53:11.431Z"
+        },
+        "values": [
+          [
+            1
+          ]
+        ]
+      },
+      "runAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42N90",
+            "message": "transaction tx-0 expired after 60s idle"
+          }
+        ]
+      },
+      "commitAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "transaction tx-0 not found"
+          }
+        ]
+      },
+      "rollbackAfterIdle": {
+        "status": 404,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "transaction tx-0 not found"
+          }
+        ]
+      },
+      "writeVisible": {
+        "status": 200,
+        "values": [
+          [
+            0
+          ]
+        ]
+      }
+    },
+    "bolt": {
+      "runAfterIdle": "ok",
+      "commitAfterIdle": "ok",
+      "writeVisible": 1
+    }
+  }
+}

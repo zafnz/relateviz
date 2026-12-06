@@ -27,6 +27,13 @@ one experiment, but nothing documents either as a guarantee. Virtual
 entities use IDs in the same format that match no stored entity (G01, G02,
 G04 in [RESULTS.md](../../phase0/RESULTS.md)).
 
+Element IDs exist on Bolt only from protocol version 5.0. Relate also
+speaks Bolt 4.4, where the driver substitutes the numeric ID for the element
+ID: the first node and the first relationship of a store both get `"0"`, and
+a lookup by that value finds nothing
+([issue #14](https://github.com/zafnz/relateviz/issues/14)).
+[ADR-0009](0009-dual-transport.md) therefore requires Bolt 5.
+
 ## Decision
 
 The identity of a node or relationship is its element ID string, as
@@ -91,3 +98,5 @@ Phase 0 G01, G02 and G04 passed. In V2, on both transports:
    relationship's start and end IDs match the returned nodes.
 4. Entities from the schema visualisation and graph type queries are marked
    virtual and expose no editing actions.
+5. A Bolt connection limited to protocol 4.4 is refused before any result
+   reaches graph extraction, so no numeric ID is ever used as an element ID.

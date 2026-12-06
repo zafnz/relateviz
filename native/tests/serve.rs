@@ -8,7 +8,7 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The longest a test waits for the executable to do something. Only an
 /// upper bound: tests wait for the condition itself, never a fixed time, so a
@@ -156,6 +156,7 @@ fn serves_the_embedded_web_application() {
 #[test]
 fn opens_the_url_with_the_browser_variable() {
     use std::os::unix::fs::PermissionsExt;
+    use std::time::Instant;
 
     let dir = empty_dir("browser");
     let received = dir.join("received-url");

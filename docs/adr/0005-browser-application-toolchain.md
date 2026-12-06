@@ -2,7 +2,7 @@
 type: adr
 area: web
 date: 2026-12-06
-name: 0018-browser-application-toolchain
+name: 0005-browser-application-toolchain
 status: proposed
 tags:
   - frontend
@@ -11,7 +11,7 @@ tags:
 title: Build the browser application with strict TypeScript, Vite and React
 ---
 
-# ADR-0018 — Build the browser application with strict TypeScript, Vite and React
+# ADR-0005 — Build the browser application with strict TypeScript, Vite and React
 
 ## Context
 
@@ -22,16 +22,17 @@ copied prebuilt library files into place. That suited a disposable page.
 
 The production application has to meet these constraints:
 
-- The same build runs embedded in the native executable
-  ([ADR-0002](0002-single-port-front-server.md)) and as static files from
-  an ordinary web server, at whatever path it is served from.
+- The same build runs embedded in the native executable and as static
+  files from an ordinary web server (`docs/PROJECT.md` section 3.4), at
+  whatever path it is served from.
 - It works offline. Every asset is bundled and nothing comes from a CDN.
 - Libraries come through npm and need no system packages.
-- Every bundled library is compatible with Apache-2.0 and listed in the
-  notices file. [ADR-0016](0016-third-party-notices.md) left open how the
-  JavaScript part of that file is generated.
+- Every bundled library is compatible with Apache-2.0. A distributed
+  executable needs a third-party notices file that covers the bundled
+  JavaScript, and Phase 0 produced none ("Other findings" in
+  [RESULTS.md](../../phase0/RESULTS.md)).
 - It handles values that plain JavaScript gets wrong silently, such as
-  64-bit integers ([ADR-0010](0010-graph-value-representation.md)).
+  64-bit integers (T03 and G03 in RESULTS.md).
 - It grows from an explorer in V2 into editors for graph data, styling and
   ontologies in V3 to V5, which are mostly forms and panels around one
   graph canvas.
@@ -96,9 +97,8 @@ candidates was this:
 - Vite's development server forwarded the native endpoints, a streaming
   response and a WebSocket at the root path to a stand-in for the native
   host, while its own hot reload kept working. It rewrote `Host` and
-  `Origin` to the native host's own, which the checks in
-  [ADR-0007](0007-session-authentication.md) and
-  [ADR-0008](0008-host-allowlist.md) require.
+  `Origin` to the native host's own, which the request checks that Phase 0
+  added to the native host require (N09 in RESULTS.md).
 
 ## Decision
 
@@ -122,19 +122,19 @@ application is a client-side application only: it uses no server rendering
 and no framework layered on React.
 
 **Boundary.** Product logic is plain TypeScript that does not import
-React: the transport adapters and the shared value and identity
-representation ([ADR-0009](0009-dual-transport.md),
-[ADR-0010](0010-graph-value-representation.md),
-[ADR-0011](0011-graph-identity.md)), discovery, and the graph model.
-Components call these modules and hold only what the screen needs.
+React: the transport adapters, the shared representation of values and
+graph entities that Phase 0 arrived at (T03 and G01 to G04 in RESULTS.md),
+discovery, and the graph model. Components call these modules and hold
+only what the screen needs.
 
 **Embedding.** The native build embeds the web build's output directory
 at compile time. `cargo build` does not run npm. When the output directory
 is missing it fails with a message that names the command to run. CI and
 release builds run the web build and then the native build.
 
-**Notices.** The JavaScript part of `THIRDPARTY-NOTICES.md` is generated
-from Vite's licence report of the bundled packages.
+**Notices.** The third-party notices for the bundled JavaScript libraries
+are generated from Vite's licence report of the bundled packages. The form
+of the notices file as a whole is a separate decision.
 
 The directory layout and the embedding mechanism are decided in
 [issue #7](https://github.com/zafnz/relateviz/issues/7), the graph renderer
@@ -207,15 +207,16 @@ narrows the choice of linter.
 
 The Bolt driver is bundled from its npm package instead of a copied
 prebuilt file. It can be loaded only when a Bolt connection is first
-made, so a session that uses only HTTP need not load it. Driver upgrades
-remain subject to [ADR-0009](0009-dual-transport.md).
+made, so a session that uses only HTTP need not load it. Relate speaks
+only certain Bolt versions (T03 in RESULTS.md), so a driver upgrade has to
+be checked against them.
 
-File names carry a content hash, so the front server can let browsers
+File names carry a content hash, so the native host can let browsers
 cache them indefinitely, and must not let them cache the page that names
 them.
 
-[ADR-0016](0016-third-party-notices.md)'s interim hand-maintained list of
-JavaScript libraries is not needed: its generator reads Vite's report.
+The notices for the bundled JavaScript libraries need no hand-maintained
+list.
 
 ## Verification
 
@@ -236,5 +237,5 @@ development server, against a stand-in for the native host. In V2:
    endpoint, the heartbeat, an HTTP query and a Bolt query all work while
    hot reload is active, with the native host's checks unchanged.
 6. No product-logic module imports React.
-7. Every package in Vite's licence report appears in
-   `THIRDPARTY-NOTICES.md`.
+7. Every package in Vite's licence report appears in the third-party
+   notices that ship with the executable.

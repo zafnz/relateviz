@@ -3,7 +3,7 @@ type: adr
 area: web
 date: 2026-12-05
 name: 0010-graph-value-representation
-status: proposed
+status: accepted
 tags:
   - values
   - transport

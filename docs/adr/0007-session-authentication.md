@@ -50,7 +50,9 @@ authentication on every listener, including the private ones. Only the
 token-protected session endpoint returns these credentials. The page uses
 them for Bolt authentication and HTTP Basic authentication. When additional
 `--http` or `--bolt` listeners are requested, the credentials are printed
-with the listener addresses so other clients can use them.
+with the listener addresses so other clients can use them. The native host
+generates the credentials itself and writes no credential file beside the
+store.
 
 ## Alternatives
 
@@ -67,6 +69,13 @@ with the listener addresses so other clients can use them.
   appear in request logs and `Referer` headers. A fragment is never sent.
 - **Session token for Bolt in a WebSocket subprotocol or the URL.** The
   browser driver controls the handshake and offers neither.
+- **Upstream's generated token.** Upstream's credential resolver, which
+  `relate serve` uses when no `--auth` is given, generates a token and keeps
+  it in a `<store>.auth-token` file beside the store for reuse on restart.
+  That is a file the user did not ask for beside their store, and a new
+  credential for each run is enough
+  ([issue #11](https://github.com/zafnz/relateviz/issues/11),
+  [evidence](../../phase0/investigations/11-session-auth/README.md)).
 
 ## Consequences
 
@@ -103,3 +112,5 @@ Phase 0 N09 and L03 passed. In V2:
    from an earlier process is told to use the new URL.
 5. Bolt and HTTP logins with wrong database credentials are refused on the
    public port and on any additional listener.
+6. Opening a directory store and a `.rl` file, with and without additional
+   listeners, leaves no credential file beside the store.

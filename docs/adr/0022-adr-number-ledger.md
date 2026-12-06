@@ -3,7 +3,7 @@ type: adr
 area: infra
 date: 2026-12-06
 name: 0022-adr-number-ledger
-status: proposed
+status: accepted
 claim: 2e1d3370966857262279e24b723f51e266b62f61
 tags:
   - adr-process

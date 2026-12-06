@@ -390,3 +390,22 @@ fn keeps_committed_data_after_a_kill_and_refuses_writes_read_only() {
     assert_ne!(status, "HTTP/1.1 200 OK", "{body}");
     assert!(body.contains("read-only"), "{body}");
 }
+
+#[test]
+fn a_failed_start_leaves_no_new_database_behind() {
+    let occupied = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+    let port = occupied.local_addr().expect("address").port().to_string();
+    let store = store_path("unstarted");
+    let output = Command::new(env!("CARGO_BIN_EXE_relateviz"))
+        .args([&store, "--create", "--no-browser", "--ui", &port])
+        .stdin(Stdio::null())
+        .output()
+        .expect("run relateviz");
+    assert!(!output.status.success());
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains("Could not listen"),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(!Path::new(&store).exists());
+}

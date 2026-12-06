@@ -62,19 +62,6 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    // Open the database before listening, so a refusal leaves nothing behind.
-    let (db, url) = match target {
-        Target::None => (None, None),
-        Target::Url(url) => (None, Some(url)),
-        Target::Local(path, access) => match database::open(&path, access) {
-            Ok(db) => (Some((path, db)), None),
-            Err(e) => {
-                eprintln!("{e}");
-                return ExitCode::FAILURE;
-            }
-        },
-    };
-
     let listener = match TcpListener::bind(SocketAddr::new(cli.host, cli.ui_port)).await {
         Ok(listener) => listener,
         Err(e) => {
@@ -89,6 +76,20 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    // Open the database only once listening has succeeded, so that a failed
+    // start never leaves a newly created database behind.
+    let (db, url) = match target {
+        Target::None => (None, None),
+        Target::Url(url) => (None, Some(url)),
+        Target::Local(path, access) => match database::open(&path, access) {
+            Ok(db) => (Some((path, db)), None),
+            Err(e) => {
+                eprintln!("{e}");
+                return ExitCode::FAILURE;
+            }
+        },
+    };
+
     let hosted = db.map(|(path, db)| (path, Hosted::new(db, address)));
     let session = session_json(
         hosted

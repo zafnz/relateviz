@@ -48,6 +48,8 @@ Keep reasoning, justification, alternatives and history in ADRs. Other documents
 
 State each fact in one place and link to it from elsewhere. Pinned versions live in the files that pin them, such as `rust-toolchain.toml` and `.devcontainer/Dockerfile`; documents name the file rather than repeat the number. Repeat a fact only when nearly every reader of the second place needs it, such as the repository layout in this file, and update every copy in the same change.
 
+Keep `README.md` short. Document only the environment variables users set semi-regularly or use to override preferences globally, not every one. Do not list every missing feature, edge case or sharp edge there; an ADR, a code comment or another document may be the only record of one.
+
 When a document already contains material that belongs elsewhere, do not extend it. Mention it to the developer as a candidate to move.
 
 `AGENTS.md` is written by AI. Keep it current when a document, convention or command is added, and keep it short: what most tasks need, plus pointers.
@@ -92,9 +94,11 @@ Follow [ADR-0001](docs/adr/0001-development-environment.md) for host and contain
 
 ## Engineering rules
 
-These rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold the full reasoning.
+Most of these rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold the full reasoning.
 
 - Prefer simple implementations, existing libraries and small verifiable changes. Do not build a general database abstraction, transport framework, command-history or undo framework, or any framework for hypothetical requirements.
+- RelateViz does not aim to be feature complete or to handle every case, especially in early versions. Leave a gap or a suboptimal behaviour rather than expanding scope to close it, and tell the developer about it. The maintainers decide whether it becomes a code comment noting the bug, an issue, or later work.
+- Not every setting needs to be configurable. A configurable setting does not need both an environment variable and a CLI flag. Hardcode a setting as a named constant when it has not been decided to expose it to users.
 - Phase 0 code is disposable. Do not build the production application inside the Phase 0 harness.
 - The native executable is Rust. Product logic (queries, result handling, rendering, editing, schema and ontology operations, visualisation configuration) lives in the browser application.
 - Reuse upstream Relate server implementations. Do not fork or modify Relate, implement a database wire protocol, or launch `relate serve` as a subprocess for embedded hosting. Pin the Relate engine and server crates to the same upstream revision.
@@ -136,6 +140,8 @@ Every commit must be signed with the committing developer's GPG or SSH key, conf
 These govern how an agent works, independent of the code it writes.
 
 **Permission blocks end the line of work.** When a permission classifier or guard (auto mode, a hook, a worktree git guard) denies a tool call, stop that line of work and report the block to the developer for a decision. Do not route the same action through another mechanism, such as a synthetic commit, a wrapper tool or a subagent, to get past the guard. The denial is a request for a human decision.
+
+**Never open issues in other repositories.** Do not create an issue in another repository, such as upstream Relate, even when one seems warranted. Advise the developer instead, with the evidence, and let them decide whether to file it.
 
 **Keep progressing within the authorised scope.** Complete each authorised step and pause where the work needs the developer's permission. When a task includes managing a PR, check for merge conflicts early with `gh pr view <PR> --json mergeable,mergeStateStatus` or a test merge against `origin/main`. When waiting on CI or a background worker, arm a wake-up (or equivalent) so the authorised work resumes without a human prompt.
 

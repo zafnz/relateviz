@@ -292,3 +292,101 @@ fn refuses_to_open_a_missing_database_or_overwrite_one() {
     assert!(!ok);
     assert!(stderr.contains("apply to local databases"), "{stderr}");
 }
+
+impl Relateviz {
+    /// Runs one statement through the UI port's `/db/` path and returns the
+    /// status line and the body.
+    fn query(&self, statement: &str) -> (String, String) {
+        let body = format!(r#"{{"statement":{statement:?}}}"#);
+        let (status, _, body) = self.request("POST", "/db/neo4j/query/v2", QUERY_HEADERS, &body);
+        (status, String::from_utf8(body).expect("UTF-8"))
+    }
+}
+
+/// An absolute path for a store under a new empty directory.
+fn store_path(name: &str) -> String {
+    empty_dir(name)
+        .join(format!("{name}.rl"))
+        .to_str()
+        .expect("UTF-8 path")
+        .to_string()
+}
+
+#[test]
+fn hands_a_websocket_upgrade_to_bolt() {
+    let app = Relateviz::start(&[":memory:", "--no-browser"], &[]);
+    let authority = app.url.trim_start_matches("http://").trim_end_matches('/');
+    let mut stream = TcpStream::connect(authority).expect("connect");
+    stream
+        .set_read_timeout(Some(DEADLINE))
+        .expect("set timeout");
+    // The browser driver opens its WebSocket at the root path (ADR-0002).
+    write!(
+        stream,
+        "GET / HTTP/1.1\r\nHost: {authority}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\
+         Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n"
+    )
+    .expect("send upgrade");
+    let mut head = Vec::new();
+    let mut byte = [0u8];
+    while !head.ends_with(b"\r\n\r\n") {
+        stream.read_exact(&mut byte).expect("read upgrade response");
+        head.push(byte[0]);
+    }
+    let head = String::from_utf8(head).expect("ASCII headers");
+    assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+
+    // The Bolt handshake, offering 5.4 then 4.4, in one masked binary frame.
+    let handshake: [u8; 20] = [
+        0x60, 0x60, 0xB0, 0x17, 0, 0, 4, 5, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0,
+    ];
+    let mask = [1u8, 2, 3, 4];
+    let mut frame = vec![0x82, 0x80 | 20];
+    frame.extend_from_slice(&mask);
+    frame.extend(handshake.iter().enumerate().map(|(i, b)| b ^ mask[i % 4]));
+    stream.write_all(&frame).expect("send handshake");
+
+    let mut reply = [0u8; 6];
+    stream.read_exact(&mut reply).expect("read handshake reply");
+    assert_eq!(reply, [0x82, 4, 0, 0, 4, 5], "Bolt 5.4 in a binary frame");
+}
+
+#[test]
+fn refuses_a_store_another_process_holds() {
+    let store = store_path("held");
+    let _holder = Relateviz::start(&[&store, "--create", "--no-browser"], &[]);
+    let dir = empty_dir("held-cwd");
+    for args in [vec![store.as_str()], vec![store.as_str(), "--read-only"]] {
+        let (ok, stderr) = run_to_exit(&args, &dir);
+        assert!(!ok, "{args:?}");
+        assert!(stderr.contains("locked"), "{args:?}: {stderr}");
+    }
+}
+
+#[test]
+fn keeps_committed_data_after_a_kill_and_refuses_writes_read_only() {
+    let store = store_path("kept");
+    {
+        let app = Relateviz::start(&[&store, "--create", "--no-browser"], &[]);
+        let (status, body) = app.query("CREATE (:Kept {n: 1})");
+        assert_eq!(status, "HTTP/1.1 200 OK", "{body}");
+        // Dropping kills the process without a clean shutdown.
+    }
+
+    let app = Relateviz::start(&[&store, "--read-only", "--no-browser"], &[]);
+    let (_, _, session) = app.get("/relateviz/session");
+    assert!(
+        String::from_utf8(session)
+            .expect("UTF-8")
+            .contains(r#""readOnly":true"#)
+    );
+    let (status, body) = app.query("MATCH (n:Kept) RETURN count(n) AS c");
+    assert_eq!(status, "HTTP/1.1 200 OK", "{body}");
+    assert!(
+        body.contains(r#"{"$type":"Integer","_value":"1"}"#),
+        "{body}"
+    );
+    let (status, body) = app.query("CREATE (:Refused)");
+    assert_ne!(status, "HTTP/1.1 200 OK", "{body}");
+    assert!(body.contains("read-only"), "{body}");
+}

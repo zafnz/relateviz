@@ -1,10 +1,11 @@
-// Claims the next ADR number from the ledger branch (ADR-0022). Run it once
-// the ADR's text is written:
+// Claims the next ADR number from the ledger branch (ADR-0022). Run it only
+// when a drafted ADR (docs/adr/DRAFT-<slug>.md) is ready for review and goes
+// into a pull request:
 //
 //   node scripts/adr-mint.mjs [--remote <name or URL>]
 //
-// Prints the number, then the claim commit to record as `claim:` in the
-// ADR's frontmatter. Name the file docs/adr/<number>-<slug>.md.
+// Prints the number, then the claim commit. Record the commit as `claim:` in
+// the ADR's frontmatter and rename the file docs/adr/<number>-<slug>.md.
 //
 // The claim is a signed commit pushed to the ledger without force. Git
 // updates a branch atomically, so if someone else claimed first the push is

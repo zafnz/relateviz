@@ -5,7 +5,7 @@
 // Always: no two ADRs in docs/adr share a number.
 // With --base: every ADR added or renamed since <revision>, numbered from
 // FIRST_MINTED up, names in its frontmatter `claim:` a commit on the ledger
-// branch whose subject is `claim <its number>`.
+// branch whose subject is `claim <its number>`; and none is a DRAFT- file.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'
@@ -43,6 +43,10 @@ if (base !== undefined) {
   for (const path of added) {
     const name = basename(path)
     const number = adrNumber(name)
+    if (name.startsWith('DRAFT-')) {
+      problems.push(`${path} is a draft; claim a number with \`node scripts/adr-mint.mjs\` and rename it before it merges`)
+      continue
+    }
     if (number === null) {
       problems.push(`${path} is not named <four-digit number>-<slug>.md`)
       continue

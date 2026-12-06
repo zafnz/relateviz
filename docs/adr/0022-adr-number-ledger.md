@@ -52,15 +52,19 @@ first, the push is rejected and the script fetches and tries again. It
 prints the claimed number and the claim commit. The script touches no
 working tree or index.
 
-An author claims a number once the ADR's text is written, names the file
-`docs/adr/<number>-<slug>.md`, and records the claim commit in the
-frontmatter as `claim:`.
+An ADR is drafted without a number, as `docs/adr/DRAFT-<slug>.md`. Its
+author claims a number only when the ADR is ready for review and goes into
+a pull request, renames the file `docs/adr/<number>-<slug>.md`, and records
+the claim commit in the frontmatter as `claim:`. Claiming late keeps
+numbers in the order ADRs reach review, and spends none on drafts that are
+abandoned.
 
 **Checking.** `node scripts/check-adr-numbers.mjs` fails when two files
 in `docs/adr/` share a number. Given a base revision, it also fails for
 an ADR added or renamed since then, numbered 0022 or above, whose
 `claim:` is missing, is not a commit on the ledger, or claimed a
-different number. CI runs it on every pull request, against the pull
+different number, and for an added `DRAFT-` file, so a draft cannot
+merge. CI runs it on every pull request, against the pull
 request's base, and on every push to `main`.
 
 A claim on the ledger stays valid whatever merges later, so a check that
@@ -115,8 +119,8 @@ maintainer.
 1. Five concurrent runs of the mint script against one repository each
    claim a different number, and the ledger records five signed claims.
 2. The check fails for a new ADR with no claim, with a commit that is not
-   on the ledger, and with a claim for a different number, and passes for
-   a valid claim.
+   on the ledger, with a claim for a different number, and for a new
+   `DRAFT-` file, and passes for a valid claim.
 3. The check fails when two ADRs share a number, with or without a base
    revision.
 4. This ADR's own `claim:` passes the check in CI.

@@ -24,7 +24,7 @@ const WORK = path.join(ROOT, 'phase0-work', 'checks');
 const EVIDENCE = path.join(ROOT, 'evidence');
 const COMMON = spawnSync('git', ['-C', ROOT, 'rev-parse', '--path-format=absolute', '--git-common-dir']).stdout.toString().trim();
 const RELATE = process.env.RELATE || path.join(COMMON, '..', 'bin', 'linux', 'relate');
-const RELATEVIZ = process.env.RELATEVIZ || path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'debug', 'relateviz');
+const RELATEVIZ = process.env.RELATEVIZ || path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'debug', 'relateviz-phase0');
 const AUTH = { user: 'phase0', password: 'phase0-test-only' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

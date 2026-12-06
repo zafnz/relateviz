@@ -1,0 +1,6 @@
+# Workspace manifest (ADR-0018). Run Cargo commands from the repository root.
+[workspace]
+members = ["native"]
+# Worktrees live inside the checkout; their packages are not members.
+exclude = [".worktrees"]
+resolver = "3"

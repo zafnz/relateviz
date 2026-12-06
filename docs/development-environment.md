@@ -46,6 +46,12 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
+`npm --prefix web test` also runs the transport checks in
+`web/src/core/transports.test.ts`, which start the built executable and query
+it over HTTP and Bolt. They use Cargo's debug build, so run `cargo build` first
+for them to test current code; without a build they are skipped. Set
+`RELATEVIZ_BIN` to the path of another executable to use that instead.
+
 For live reloading of the web application, run `npm --prefix web run dev`.
 
 ### Third-party notices

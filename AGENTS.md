@@ -49,6 +49,7 @@ Each kind of information has one home, chosen by who reads it:
 | Location | Reader | Holds |
 | --- | --- | --- |
 | `README.md` | End users | What RelateViz is and how to install, run and use it, at a high level. |
+| `CHANGELOG.md` | End users | New features and bug fixes, per release. |
 | `docs/` | End users or developers; one audience per document | How to use RelateViz, or how to build and work on it. States what to do, not why. |
 | `docs/adr/` | Anyone asking why | Decisions with their context, alternatives, reasoning and history. |
 | `investigations/` | Anyone checking the evidence behind a decision | Experiment plans, harness code, evidence and findings. Decisions arising from them go in ADRs. |
@@ -64,6 +65,8 @@ Keep reasoning, justification, alternatives and history in ADRs. Other documents
 State each fact in one place and link to it from elsewhere. Pinned versions live in the files that pin them, such as `rust-toolchain.toml` and `.devcontainer/Dockerfile`; documents name the file rather than repeat the number. Repeat a fact only when nearly every reader of the second place needs it, such as the repository layout in this file, and update every copy in the same change.
 
 Keep `README.md` short. Document only the environment variables users set semi-regularly or use to override preferences globally, not every one. Do not list every missing feature, edge case or sharp edge there; an ADR, a code comment or another document may be the only record of one.
+
+`CHANGELOG.md` records new features and bug fixes that users will notice, not ongoing work. Do not add to it during pre-release, until V2 is finished.
 
 When a document already contains material that belongs elsewhere, do not extend it. Mention it to the developer as a candidate to move.
 

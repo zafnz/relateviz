@@ -1,17 +1,40 @@
-import { describeHost } from '../core/host.ts'
+import { useEffect, useState } from 'react'
+import type { Connection } from '../core/connection.ts'
+import { detectHost, type Host } from '../core/host.ts'
+import { ConnectScreen } from './ConnectScreen.tsx'
+import { QueryScreen } from './QueryScreen.tsx'
+
+/** A live connection and what the status bar shows about it. */
+export interface Session {
+  connection: Connection
+  /** The local database's access mode; unknown for a direct connection. */
+  readOnly: boolean | undefined
+}
 
 export function App() {
-  const host = describeHost(window.location)
+  const [host, setHost] = useState<Host | undefined>()
+  const [session, setSession] = useState<Session | undefined>()
+  // A local database is connected automatically once, not after a disconnect.
+  const [autoConnect, setAutoConnect] = useState(true)
+
+  useEffect(() => {
+    void detectHost().then(setHost)
+  }, [])
+
+  if (host === undefined) {
+    return <main className="shell">Starting…</main>
+  }
+  if (session === undefined) {
+    return <ConnectScreen host={host} autoConnect={autoConnect} onConnected={setSession} />
+  }
   return (
-    <main className="shell">
-      <h1>RelateViz</h1>
-      <p>The application shell is running. Database connections are not available yet.</p>
-      <dl>
-        <dt>Served from</dt>
-        <dd>
-          <code>{host.url}</code>
-        </dd>
-      </dl>
-    </main>
+    <QueryScreen
+      session={session}
+      onDisconnect={() => {
+        void session.connection.close()
+        setAutoConnect(false)
+        setSession(undefined)
+      }}
+    />
   )
 }

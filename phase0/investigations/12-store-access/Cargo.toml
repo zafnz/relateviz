@@ -1,0 +1,20 @@
+[package]
+name = "store-access"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Issue #12 experiment: local store access modes and the side effects of opening"
+
+# Standalone experiment, not part of the prototype's build.
+[workspace]
+
+# Every Relate crate at one upstream revision (Relate main, version 1.5.1,
+# not yet tagged when this ran).
+[dependencies]
+relate = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-http = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-bolt = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-auth = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-serve = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+serde_json = "1"

@@ -148,6 +148,12 @@ export function fromBolt(v: unknown): Value {
   // A Cypher map is a plain object. It is checked before the driver's type
   // tests, which look for marker keys such as `__isNode__` that a map may
   // also have.
+  //
+  // Known gap: the driver builds maps by assignment, so a map key named
+  // `__proto__` is lost before it gets here: `RETURN {`__proto__`: 1, a: 2}`
+  // gives `{a: 2}` over Bolt and both keys over HTTP. A map value under that
+  // key becomes the object's prototype, so the map is not plain and is
+  // refused below. Not worked around: it would mean patching the driver.
   if (typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
     return Object.fromEntries(Object.entries(v).map(([k, item]) => [k, fromBolt(item)]))
   }

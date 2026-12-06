@@ -1,0 +1,50 @@
+Issue #13: checks run by hand, outside scripts/run-checks.js.
+Relate main 682272563ce1a125d546cf79f102530ffff7ea70 (workspace version 1.5.1),
+Linux 6.12.54-linuxkit, 12 CPUs. `server-limits` is this package's binary;
+`relate` is the CLI built from the same revision.
+
+== Fixtures (server-limits gen)
+gen STORE 1000000   -> 1,000,000 nodes, 3,880,000 relationships, 91 s,
+                       directory store 84,260,705 bytes; .rl bundle 202,797,056 bytes
+gen STORE 3000000   -> 3,000,000 nodes, 11,640,000 relationships, 314 s,
+                       directory store 253,354,480 bytes
+
+== Long write session, no final checkpoint (directory store, 1M fixture)
+serve --store long-dir --write-load 100000, then SIGTERM
+  WRITE_LOAD commits=100000 seconds=34.4 wal_bytes=2425701 store_bytes=88561421
+  EXIT checkpoint=none ms=0
+reopen long-dir (first, after exit)
+  REOPEN open_ms=4129 first_query_ms=0 count=[[Int(1100000)]] wal_bytes_before=47787
+reopen long-dir (second)
+  REOPEN open_ms=4206 first_query_ms=0 count=[[Int(1100000)]] wal_bytes_before=27
+The log stays small during the session: commits that cross upstream's log
+rotation threshold schedule a checkpoint (Relate ADR-0020), and a timed
+checkpoint runs every 300 s while the log has work (Relate ADR-0041).
+
+== Durability mode from the environment, no final checkpoint (1M fixture, 10,000 commits)
+RELATE_DURABILITY_MODE=snapshot    WRITE_LOAD seconds=0.8 -> reopen count 1,010,000
+RELATE_DURABILITY_MODE=everysecond WRITE_LOAD seconds=0.8 -> reopen count 1,010,000
+(default `full`: WRITE_LOAD seconds=2.3-3.1, reopen count 1,010,000; results.json "exit")
+The embedded open reads upstream's RELATE_* variables for every OpenOptions
+field RelateViz leaves unset. A process exit loses nothing in any mode; the
+mode only matters for an operating-system crash or power loss.
+
+== Expression memory limit (256 MiB, Relate docs/limitations.md, ADR-0463)
+relate query "MATCH (n) UNWIND labels(n) AS label RETURN label, count(*) AS count" --database big3m --read-only
+  This statement tried to build a single value of 256 MB. This is a safety limit ...
+  (the same statement succeeds on the 1M fixture in 0.8 s; through RelateViz's
+  listeners it is HTTP 507 / 42000 and Bolt Neo.ClientError.General.TransactionOutOfMemoryError,
+  see results.json "queries3m")
+relate query "MATCH (n) WITH count(n) AS n MATCH ()-[r]->() RETURN n, count(r) AS r" --database <1M copy>
+  This statement tried to build a single value of 256 MB. This is a safety limit ...
+relate query "WITH 1 AS n MATCH ()-[r]->() RETURN n, count(r) AS r" --database <1M copy>
+  succeeds, execute_ms 1925
+relate query "MATCH ()-[r]->() RETURN count(r) AS r" --database <1M copy>
+  succeeds, execute_ms 0.07
+The second statement builds no large value in its text; the documented cap is
+per value built. Recorded for an upstream report; not a V2 discovery query.
+
+== Per-label counts on the 3M fixture (relate query --read-only, execute_ms)
+MATCH (n:Person) RETURN count(n)           0.10
+MATCH (n:Employee) RETURN count(n)         0.07
+MATCH ()-[r:KNOWS]->() RETURN count(r)     0.07

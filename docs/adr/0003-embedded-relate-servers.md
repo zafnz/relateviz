@@ -44,8 +44,29 @@ Open the store once and share that one database instance between every
 enabled listener, using the same public entry points that `relate serve`
 uses. Each upstream server runs on its own thread.
 
-Shut down by exiting the process. Process exit releases the store lock; the
-executable does not try to stop the upstream servers individually.
+Keep upstream's served limits on every listener, except the connection
+caps:
+
+- **Statement timeout:** upstream's default budget of 30 seconds with no
+  ceiling. A request may set its own budget (HTTP `maxExecutionTime`, Bolt
+  `tx_timeout`).
+- **Connection caps:** the UI's database connections and the optional
+  `--http` and `--bolt` listeners have separate caps of 128 each, upstream's
+  default, so external clients cannot use up the UI's connections. With
+  private listeners ([ADR-0002](0002-single-port-front-server.md)) the two
+  private listeners share one cap and the optional listeners share the
+  other. Upstream applies caps in its accept loops, so connections that
+  RelateViz hands to upstream itself need RelateViz to apply the UI cap.
+- **Idle and transaction limits:** upstream's defaults. A Bolt connection
+  closes after 300 seconds idle; an HTTP explicit transaction expires after
+  60 seconds idle, with at most 128 open. A Bolt WebSocket session counts
+  against its listener's connection cap and has no cap of its own.
+
+Shut down by exiting the process, without a final checkpoint. Process exit
+releases the store lock; the executable does not try to stop the upstream
+servers individually. Every commit is written to the write-ahead log, so
+process exit loses nothing, and upstream's log-rotation and timed
+checkpoints keep the log short, so the next open replays it quickly.
 
 An upgrade moves all five crates to one new release commit in a single
 change. The same change updates the reference CLI release used for
@@ -62,6 +83,20 @@ match.
 - **Ask upstream for a shutdown handle before proceeding.** Not needed:
   Phase 0 showed the store reopens immediately after the process exits on a
   signal or on its own.
+- **One connection cap shared by every listener,** as the Phase 0
+  prototype had. With 128 idle connections held on `--http` or `--bolt`,
+  every UI request failed with a proxy error until the external client let
+  go: 10 seconds for idle HTTP connections, 300 seconds for Bolt
+  ([issue #13](https://github.com/zafnz/relateviz/issues/13)).
+- **A final checkpoint on planned exit,** as `relate serve` takes with
+  `checkpoint_if_pending`. On a store of 1,000,000 nodes it delayed exit by
+  about 2 seconds after writes and made the next open no faster: reopening
+  took 3.9 to 4.1 seconds either way, and after 100,000 commits the log held
+  2.4 MB ([issue #13](https://github.com/zafnz/relateviz/issues/13)).
+- **A longer embedded statement timeout.** Representative V2 discovery and
+  layout queries took at most 5 seconds on a store of 1,000,000 nodes and
+  3,880,000 relationships, and at most 19 seconds at three times that size
+  ([issue #13](https://github.com/zafnz/relateviz/issues/13)). Work that needs longer can set its own budget.
 
 ## Consequences
 
@@ -73,6 +108,23 @@ versioned API, so an upgrade may need small wiring changes.
 Because shutdown is process exit, the executable cannot close one database
 and open another in the same run. Switching databases means starting a new
 process.
+
+A statement that runs past its budget fails and the session stays usable:
+HTTP answers 408 with code `42000`; Bolt answers
+`Neo.ClientError.Transaction.TransactionTimedOut`, or
+`…TransactionTimedOutClientConfiguration` when the request set the budget.
+The explorer's discovery queries have to fit the default budget on large
+stores; counting relationship endpoint combinations is the slowest of them.
+
+A connection over a cap is accepted and closed with no response. Through the
+front server, the page sees a proxy error.
+
+Engine settings belong to the database, not to a listener: the checkpoint
+interval, durability mode and memory limits. Those RelateViz does not set
+follow upstream's `RELATE_*` environment variables, as they do for
+`relate serve`. The expression memory limit (256 MiB by default) refuses
+some aggregations over a large store, such as counting labels with
+`UNWIND labels(n)` on 3,000,000 nodes.
 
 If upstream publishes the server crates, moving to registry dependencies
 would be a new decision.
@@ -87,3 +139,14 @@ Phase 0 N01 and N03 passed on Linux aarch64. In V2:
 3. While RelateViz holds a store, the reference CLI is refused with a lock
    error. After SIGINT, SIGTERM and a lifecycle exit, the reference CLI
    reopens the store with the expected contents.
+4. With 128 idle connections held on `--http`, and then on `--bolt`, the UI
+   still runs queries over HTTP and Bolt; a 129th `--bolt` connection is
+   closed.
+5. A statement past a request budget, and one past the 30-second default,
+   fails with the timeout error on each transport, and the next statement on
+   the same session succeeds.
+6. After writes, SIGTERM and a reopen, every committed change is present.
+
+[Issue #13](https://github.com/zafnz/relateviz/issues/13) ran items 4 to 6 against Relate `main` at `6822725`
+(version 1.5.1, before its release); the harness and evidence are in
+[`phase0/investigations/13-server-limits/`](../../phase0/investigations/13-server-limits/).

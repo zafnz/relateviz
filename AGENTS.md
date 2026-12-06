@@ -38,6 +38,7 @@ Read the documents that cover an area before changing it.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
 - `docs/`: end-user and developer documentation.
 - `docs/adr/`: architecture decision records.
+- `docs/adr-info.md`: how to write, number and maintain ADRs.
 
 Do not edit `docs/PROJECT.md` to absorb findings or implementation choices. Instead, raise specification changes with the developer as proposals for the maintainers. When code and documentation disagree, report the disagreement rather than silently changing either.
 
@@ -74,29 +75,16 @@ Do not name individuals in documentation, comments, ADRs or PR descriptions. Whe
 
 ## Architecture decisions
 
-Before changing architecture, public behaviour, persistence, security, major dependencies or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and cite them in the PR.
+[docs/adr-info.md](docs/adr-info.md) is the guide to ADRs: statuses, filename, frontmatter and template, writing guidance, and how to mint a number. Read it before writing or changing an ADR. The basics:
 
-New durable decisions require an ADR before implementation. Write it as `docs/adr/DRAFT-<slug>.md`, without a number. Do not claim a number until the ADR is ready for review and you are putting it in a pull request; then ([ADR-0022](docs/adr/0022-adr-number-ledger.md)):
+- **When.** A decision about architecture, public behaviour, persistence, security, a major dependency or the supported development environment needs an ADR in `docs/adr/` before implementation. Stylistic or trivially reversible edits, routine implementation and maintenance, and exploratory experiments do not.
+- **Existing decisions.** Before changing any of those areas, search `docs/adr/` and read the relevant records. Follow accepted decisions and cite them in the PR.
+- **Status.** An ADR starts `proposed` and becomes `accepted` only when the maintainers agree. Agents may propose decisions but must not approve their own proposals. Implementation must not merge before its governing ADR is accepted.
+- **Immutability.** Accepted ADRs are immutable. Changing an accepted decision takes a new ADR. Never delete, renumber or reuse an ADR.
+- **Drafts and numbers.** Write a new ADR as `docs/adr/DRAFT-<slug>.md`. Never pick a number by listing `docs/adr/`: mint one with `node scripts/adr-mint.mjs` as the last step before the pull request merges. Before opening a pull request that contains a draft ADR, ask the developer whether to leave it as a draft; the `ADR numbers` check fails while it is one, which is expected.
+- **Shape.** One decision per file, to the template and line budget in the guide.
 
-1. Run `node scripts/adr-mint.mjs`. It prints the number and a claim commit.
-2. Rename the file to `docs/adr/<number>-<slug>.md`, put the number in its `name` and title, add `claim: <commit>` to its frontmatter, and update any links to the draft.
-
-Never pick a number by listing `docs/adr/`. CI rejects a new ADR without a valid claim, and rejects a `DRAFT-` file, so a draft cannot merge.
-
-Use the existing YAML frontmatter conventions, and Context, Decision, Alternatives, Consequences and Verification sections. Keep each ADR focused on one decision. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
-
-- **Proposed:** A decision under discussion. Revise the existing ADR as evidence emerges and discussions progress.
-- **Accepted:** A decision explicitly agreed by the maintainers. An ADR may be accepted independently or alongside implementation. Implementation must not merge before its governing ADR is accepted.
-- **Superseded:** A decision replaced by a subsequent accepted ADR.
-- **Withdrawn:** A proposal abandoned without replacement. Record why.
-
-Accepted ADRs are immutable. Changing an accepted decision requires a new ADR explaining what changed and why. Link the previous ADR from its replacement and update the original's `status` and `status_note` once the replacement is accepted. For partial supersession, identify the affected sections; the remainder stays authoritative.
-
-Never delete, renumber or reuse ADR identifiers. Preserve historical reasoning rather than rewriting it to reflect current architecture.
-
-When implementation or experimentation reveals a conflict with an accepted decision, present the evidence and proposed alternative to the developer. Obtain agreement before deviating from the decision. Agents may propose decisions but must not approve their own proposals.
-
-Routine implementation, maintenance, reversible refactoring and exploratory experiments do not require ADRs. Experimental findings belong in experiment documentation; decisions arising from them belong in ADRs.
+When implementation or experimentation reveals a conflict with an accepted decision, present the evidence and proposed alternative to the developer. Obtain agreement before deviating from the decision.
 
 ## Development environment
 

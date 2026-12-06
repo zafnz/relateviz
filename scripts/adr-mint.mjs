@@ -1,6 +1,6 @@
-// Claims the next ADR number from the ledger branch (ADR-0022). Run it only
-// when a drafted ADR (docs/adr/DRAFT-<slug>.md) is ready for review and goes
-// into a pull request:
+// Claims the next ADR number from the ledger branch (ADR-0022). Run it as the
+// last step before the pull request holding a drafted ADR
+// (docs/adr/DRAFT-<slug>.md) merges; see docs/adr-info.md:
 //
 //   node scripts/adr-mint.mjs [--remote <name or URL>]
 //

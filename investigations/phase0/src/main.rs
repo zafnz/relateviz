@@ -15,7 +15,7 @@ use std::time::Duration;
 use clap::Parser;
 
 #[derive(Parser, Debug)]
-#[command(name = "relateviz", about = "RelateViz Phase 0 prototype")]
+#[command(name = "relateviz-phase0", about = "RelateViz Phase 0 prototype")]
 struct Cli {
     /// Local store path (`.rl` file or directory), `:memory:`, a remote
     /// `http://host:port/` or `bolt://host:port` URL, or nothing for the

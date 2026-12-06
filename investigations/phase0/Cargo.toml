@@ -1,10 +1,13 @@
 [package]
-name = "relateviz"
+name = "relateviz-phase0"
 version = "0.0.0"
 edition = "2021"
 license = "Apache-2.0"
 publish = false
 description = "RelateViz Phase 0 disposable prototype"
+
+# Standalone: not a member of the repository-root workspace.
+[workspace]
 
 # The Relate engine and server crates must come from one upstream revision.
 # The server crates are not published, so all of them are pinned Git

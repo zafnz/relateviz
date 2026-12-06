@@ -1,0 +1,16 @@
+[package]
+name = "relateviz"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Browser-based graph explorer and editor for the Relate graph database"
+repository = "https://github.com/zafnz/relateviz"
+
+[dependencies]
+bytes = "1"
+clap = { version = "4", features = ["derive"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }

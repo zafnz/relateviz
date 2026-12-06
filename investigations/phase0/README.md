@@ -26,21 +26,21 @@ anything that writes to it.
 cargo build
 ```
 
-The binary is written to `$CARGO_TARGET_DIR/debug/relateviz` and contains the
+The binary is written to `$CARGO_TARGET_DIR/debug/relateviz-phase0` and contains the
 test page, so it runs from any directory.
 
 ```sh
-relateviz phase0-work/copy.rl --ui 8080        # existing store, read-write
-relateviz phase0-work/copy-dir/                # directory store
-relateviz phase0-work/copy.rl --read-only
-relateviz :memory:
-relateviz phase0-work/new.rl --create          # fails if the path exists
-relateviz phase0-work/copy.rl --preview ontology
-relateviz phase0-work/copy.rl --ui-format styles.json
-relateviz phase0-work/copy.rl --ui 8080 --http 9090 --bolt 7688   # extra standard listeners
-relateviz http://127.0.0.1:7474/               # proxy a remote HTTP Query API
-relateviz bolt://127.0.0.1:7687                # proxy a remote Bolt server
-relateviz                                      # no database: connection form only
+relateviz-phase0 phase0-work/copy.rl --ui 8080        # existing store, read-write
+relateviz-phase0 phase0-work/copy-dir/                # directory store
+relateviz-phase0 phase0-work/copy.rl --read-only
+relateviz-phase0 :memory:
+relateviz-phase0 phase0-work/new.rl --create          # fails if the path exists
+relateviz-phase0 phase0-work/copy.rl --preview ontology
+relateviz-phase0 phase0-work/copy.rl --ui-format styles.json
+relateviz-phase0 phase0-work/copy.rl --ui 8080 --http 9090 --bolt 7688   # extra standard listeners
+relateviz-phase0 http://127.0.0.1:7474/               # proxy a remote HTTP Query API
+relateviz-phase0 bolt://127.0.0.1:7687                # proxy a remote Bolt server
+relateviz-phase0                               # no database: connection form only
 ```
 
 relateviz prints `RelateViz UI: http://127.0.0.1:<port>/#token=…` and opens

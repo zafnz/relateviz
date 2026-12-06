@@ -26,6 +26,23 @@ RUN curl -fsSL "https://deb.nodesource.com/setup_${NODE_MAJOR}.x" | bash - \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs gh \
  && rm -rf /var/lib/apt/lists/*
 
+# cargo-about and cargo-deny for the third-party notices (ADR-0016), from their
+# release binaries, checked against the published checksums. Keep the versions
+# in step with .github/workflows/ci.yml.
+ARG CARGO_ABOUT_VERSION=0.9.3
+ARG CARGO_DENY_VERSION=0.22.3
+RUN set -e; arch="$(uname -m)"; tmp="$(mktemp -d)"; cd "$tmp"; \
+    for tool in "cargo-about ${CARGO_ABOUT_VERSION}" "cargo-deny ${CARGO_DENY_VERSION}"; do \
+      set -- $tool; \
+      name="$1-$2-${arch}-unknown-linux-musl"; \
+      base="https://github.com/EmbarkStudios/$1/releases/download/$2"; \
+      curl -fsSLO "$base/$name.tar.gz"; \
+      curl -fsSL "$base/$name.tar.gz.sha256" | awk -v f="$name.tar.gz" '{print $1 "  " f}' | sha256sum -c -; \
+      tar xzf "$name.tar.gz"; \
+      install -m 0755 "$name/$1" /usr/local/bin/; \
+    done; \
+    cd /; rm -rf "$tmp"
+
 # GitHub SSH host keys, so the first push does not stop at a host-key prompt.
 RUN curl -fsSL https://api.github.com/meta \
       | jq -r '.ssh_keys[] | "github.com " + .' > /etc/ssh/ssh_known_hosts

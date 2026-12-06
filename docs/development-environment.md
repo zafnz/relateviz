@@ -10,16 +10,57 @@ Install these tools to develop the native executable and browser application.
 | Rust and Cargo | Install [rustup](https://rustup.rs/). In the checkout, rustup selects the toolchain from [rust-toolchain.toml](../rust-toolchain.toml). |
 | Native compiler and linker | On macOS, install the Xcode Command Line Tools. On Ubuntu, install `build-essential`. |
 | Node.js and npm | Use Node.js 26 with its bundled npm for the browser application. |
+| cargo-about and cargo-deny | Needed to change dependencies: they generate and check `THIRDPARTY-NOTICES.md`. Install the versions pinned in [.devcontainer/Dockerfile](../.devcontainer/Dockerfile), for example with `cargo install --locked cargo-about@<version> cargo-deny@<version>`. |
 
 The first Phase 0 build will establish whether native dependencies also require
 Python 3 or `pkg-config` on a clean host. The container currently includes both.
-Build and test commands will be added here once the prototype has them.
 
 Cargo will fetch the Relate engine and server crates from the same upstream
-revision. Cargo and npm lockfiles will be committed with their manifests. The
-standalone Relate CLI is optional and used for reference experiments. The
+revision. The standalone Relate CLI is optional and used for reference
+experiments. The
 [Phase 0 fixture instructions](../investigations/phase0/PHASE0.md#32-store-variants) give the
 release and checkout-local installation options.
+
+## Build and test
+
+Run these from the repository root. Build the web application first: the
+native build embeds `web/dist/` and fails if it is missing.
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+cargo build
+```
+
+The executable is `relateviz` in Cargo's output directory (`target/debug/` on
+the host). Run it with `--no-browser` to print the URL without opening a
+browser.
+
+Checks, as CI runs them:
+
+```sh
+npm --prefix web run lint
+npm --prefix web test
+cargo fmt --all --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+For live reloading of the web application, run `npm --prefix web run dev`.
+
+### Third-party notices
+
+`THIRDPARTY-NOTICES.md` is generated; do not edit it. After changing a Cargo
+or npm dependency, rebuild the web application, then run:
+
+```sh
+cargo deny --exclude-dev check licenses
+node scripts/notices.mjs
+```
+
+and commit the regenerated file. CI fails if it is out of date. The accepted
+licences are listed in `deny.toml`; see
+[ADR-0016](adr/0016-third-party-notices.md).
 
 ## Contributing
 

@@ -6,18 +6,24 @@ Instructions for AI agents developing RelateViz. This is the repository's agent 
 
 RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database. A database URL prefills the browser’s direct connection screen. The same web application also runs as static files connecting directly to a Relate server.
 
-The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `investigations/phase0/` and records its findings in `investigations/phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
+Phase 0 (technical feasibility) is complete; its frozen prototype and findings are under `investigations/phase0/`. V2 is under way, in the stages listed under V2 in `docs/PROJECT.md`; each stage is a GitHub milestone.
 
 Repository layout ([ADR-0018](docs/adr/0018-repository-layout.md)):
 
-- `native/`: the Rust crate that builds the `relateviz` executable. A placeholder until V2 work starts.
-- `web/`: the browser application. `web/src/core/` holds product logic and imports no React; `web/src/ui/` holds the React components. Placeholders until V2 work starts.
+- `native/`: the Rust crate that builds the `relateviz` executable. The root `Cargo.toml` is a workspace whose only member is `native`.
+- `web/`: the browser application (TypeScript, Vite, React). `web/src/core/` holds product logic and imports no React; `web/src/ui/` holds the React components. Tests sit beside their modules as `*.test.ts`.
 - `investigations/`: experiments and their evidence. `investigations/phase0/` holds the Phase 0 plan, results and frozen prototype; `investigations/<issue>-<slug>/` holds one investigation each, as a standalone Cargo package with an empty `[workspace]` table.
 - `docs/`: specification, documentation and ADRs.
 
-Build and test commands for the Phase 0 prototype, run from `investigations/phase0/` (see `investigations/phase0/README.md`):
+Build and test commands, run from the repository root (see `docs/development-environment.md`):
 
-- `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz` binary with the test page embedded.
+- `npm --prefix web ci && npm --prefix web run build && cargo build`: build the web application, then the `relateviz` executable that embeds `web/dist/`. `cargo build`, `check`, `clippy` and `test` fail until `web/dist/` exists.
+- `npm --prefix web run lint`, `npm --prefix web test`, `cargo fmt --all --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`: the checks CI runs.
+- `cargo deny --exclude-dev check licenses && node scripts/notices.mjs`: after any dependency change, check licences and regenerate `THIRDPARTY-NOTICES.md` (never edit it by hand).
+
+Commands for the frozen Phase 0 prototype, run from `investigations/phase0/` (see `investigations/phase0/README.md`):
+
+- `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz-phase0` binary with the test page embedded.
 - `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `investigations/phase0/phase0-work/` with the reference CLI.
 - `NODE_PATH=<playwright>/node_modules timeout 1200 node scripts/browser-checks.js [scenario ...]`: integration checks; write `evidence/`. Playwright is a throwaway install, not a dependency; see `investigations/phase0/README.md`.
 
@@ -28,7 +34,7 @@ Read the documents that cover an area before changing it.
 - `docs/PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
 - `investigations/phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria.
 - `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
-- `investigations/phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
+- `investigations/phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
 - `docs/`: end-user and developer documentation.
 - `docs/adr/`: architecture decision records.

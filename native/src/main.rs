@@ -1,14 +1,19 @@
-//! RelateViz: serves the browser application and opens it in a browser.
+//! RelateViz: serves the browser application, optionally with a local
+//! database, and opens it in a browser.
 
 mod assets;
+mod database;
 mod launch;
 mod server;
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::process::ExitCode;
 
+use bytes::Bytes;
 use clap::Parser;
 use tokio::net::TcpListener;
+
+use database::{Access, Hosted};
 
 #[derive(Parser)]
 #[command(
@@ -17,6 +22,23 @@ use tokio::net::TcpListener;
     about = "Browser-based graph explorer for Relate"
 )]
 struct Cli {
+    /// A local database to open (a `.rl` file, a store directory or
+    /// `:memory:`), or a database URL to prefill the connection screen.
+    #[arg(value_name = "DATABASE")]
+    target: Option<String>,
+
+    /// Open the local database read-only.
+    #[arg(long, conflicts_with_all = ["write", "create"])]
+    read_only: bool,
+
+    /// Open the local database read-write. This is the default.
+    #[arg(long)]
+    write: bool,
+
+    /// Create a new local database. Fails if the path already exists.
+    #[arg(long)]
+    create: bool,
+
     /// Port for the UI listener. By default an available port is chosen.
     #[arg(long = "ui", value_name = "PORT", default_value_t = 0)]
     ui_port: u16,
@@ -33,6 +55,25 @@ struct Cli {
 #[tokio::main]
 async fn main() -> ExitCode {
     let cli = Cli::parse();
+    let target = match Target::from_cli(&cli) {
+        Ok(target) => target,
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    // Open the database before listening, so a refusal leaves nothing behind.
+    let (db, url) = match target {
+        Target::None => (None, None),
+        Target::Url(url) => (None, Some(url)),
+        Target::Local(path, access) => match database::open(&path, access) {
+            Ok(db) => (Some((path, db)), None),
+            Err(e) => {
+                eprintln!("{e}");
+                return ExitCode::FAILURE;
+            }
+        },
+    };
 
     let listener = match TcpListener::bind(SocketAddr::new(cli.host, cli.ui_port)).await {
         Ok(listener) => listener,
@@ -48,6 +89,26 @@ async fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
+    let hosted = db.map(|(path, db)| (path, Hosted::new(db, address)));
+    let session = session_json(
+        hosted
+            .as_ref()
+            .map(|(path, hosted)| (path.as_str(), hosted.read_only())),
+        url.as_deref(),
+    );
+    if let Some((path, hosted)) = &hosted {
+        let mode = if hosted.read_only() {
+            "read-only"
+        } else {
+            "read-write"
+        };
+        println!("Opened {path} {mode}.");
+    }
+    let front = server::Front {
+        hosted: hosted.map(|(_, hosted)| hosted),
+        session,
+    };
+
     let url = format!("http://{}/", browsable(address));
     println!("RelateViz is serving at {url}");
 
@@ -68,7 +129,7 @@ async fn main() -> ExitCode {
     println!("Press Ctrl+C to stop.");
 
     tokio::select! {
-        () = server::run(listener) => ExitCode::SUCCESS,
+        () = server::run(listener, front) => ExitCode::SUCCESS,
         result = tokio::signal::ctrl_c() => match result {
             Ok(()) => ExitCode::SUCCESS,
             Err(e) => {
@@ -77,6 +138,68 @@ async fn main() -> ExitCode {
             }
         },
     }
+}
+
+/// What the command line asked RelateViz to open.
+enum Target {
+    None,
+    /// A database URL for the connection screen.
+    Url(String),
+    /// A local database path, or `:memory:`.
+    Local(String, Access),
+}
+
+/// URL schemes the connection screen accepts.
+const URL_SCHEMES: &[&str] = &[
+    "http",
+    "https",
+    "bolt",
+    "bolt+s",
+    "bolt+ssc",
+    "neo4j",
+    "neo4j+s",
+    "neo4j+ssc",
+];
+
+impl Target {
+    fn from_cli(cli: &Cli) -> Result<Self, String> {
+        let access = if cli.read_only {
+            Access::ReadOnly
+        } else if cli.create {
+            Access::Create
+        } else {
+            Access::ReadWrite
+        };
+        let Some(target) = &cli.target else {
+            if cli.read_only || cli.write || cli.create {
+                return Err("--read-only, --write and --create need a local database".into());
+            }
+            return Ok(Self::None);
+        };
+        match target.split_once("://") {
+            Some((scheme, _)) if URL_SCHEMES.contains(&scheme.to_ascii_lowercase().as_str()) => {
+                if cli.read_only || cli.write || cli.create {
+                    return Err(format!(
+                        "--read-only, --write and --create apply to local databases, not {target}"
+                    ));
+                }
+                Ok(Self::Url(target.clone()))
+            }
+            Some((scheme, _)) => Err(format!(
+                "{target}: unsupported URL scheme {scheme}; use one of {}",
+                URL_SCHEMES.join(", ")
+            )),
+            None => Ok(Self::Local(target.clone(), access)),
+        }
+    }
+}
+
+/// The body of `GET /relateviz/session`, which tells the page it has a
+/// native host and what to connect to.
+fn session_json(database: Option<(&str, bool)>, url: Option<&str>) -> Bytes {
+    let database = database
+        .map(|(name, read_only)| serde_json::json!({ "name": name, "readOnly": read_only }));
+    Bytes::from(serde_json::json!({ "database": database, "url": url }).to_string())
 }
 
 /// An address a browser can open: an unspecified listening address

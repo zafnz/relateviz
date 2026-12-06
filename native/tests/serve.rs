@@ -56,12 +56,29 @@ impl Relateviz {
     /// `GET path`, returning the status line, the headers (lower-cased
     /// names) and the body.
     fn get(&self, path: &str) -> (String, Vec<(String, String)>, Vec<u8>) {
+        self.request("GET", path, "", "")
+    }
+
+    /// Sends one request with the given extra header lines (each ending in
+    /// CRLF) and body, and returns what `get` does.
+    fn request(
+        &self,
+        method: &str,
+        path: &str,
+        headers: &str,
+        body: &str,
+    ) -> (String, Vec<(String, String)>, Vec<u8>) {
         let authority = self.url.trim_start_matches("http://").trim_end_matches('/');
         let mut stream = TcpStream::connect(authority).expect("connect");
         stream
             .set_read_timeout(Some(DEADLINE))
             .expect("set timeout");
-        write!(stream, "GET {path} HTTP/1.1\r\nHost: {authority}\r\n\r\n").expect("send request");
+        write!(
+            stream,
+            "{method} {path} HTTP/1.1\r\nHost: {authority}\r\n{headers}Content-Length: {}\r\n\r\n{body}",
+            body.len()
+        )
+        .expect("send request");
         let mut response = Vec::new();
         // The server closes the connection after one response.
         stream.read_to_end(&mut response).expect("read response");
@@ -183,4 +200,95 @@ fn opens_the_url_with_the_browser_variable() {
         std::fs::read_to_string(&received).expect("read URL"),
         app.url
     );
+}
+
+/// Runs the executable to completion and returns its exit success and
+/// standard error.
+fn run_to_exit(args: &[&str], cwd: &Path) -> (bool, String) {
+    let output = Command::new(env!("CARGO_BIN_EXE_relateviz"))
+        .args(["--no-browser", "--ui", "0"])
+        .args(args)
+        .current_dir(cwd)
+        .stdin(Stdio::null())
+        .output()
+        .expect("run relateviz");
+    (
+        output.status.success(),
+        String::from_utf8_lossy(&output.stderr).into_owned(),
+    )
+}
+
+const QUERY_HEADERS: &str =
+    "Content-Type: application/vnd.neo4j.query\r\nAccept: application/vnd.neo4j.query\r\n";
+
+#[test]
+fn serves_a_local_database_through_the_ui_port() {
+    let app = Relateviz::start(&[":memory:", "--no-browser"], &[]);
+
+    let (status, headers, body) = app.get("/relateviz/session");
+    assert_eq!(status, "HTTP/1.1 200 OK");
+    assert_eq!(header(&headers, "content-type"), "application/json");
+    assert_eq!(
+        String::from_utf8(body).expect("UTF-8"),
+        r#"{"database":{"name":":memory:","readOnly":false},"url":null}"#
+    );
+
+    let origin = format!("Origin: {}\r\n", app.url.trim_end_matches('/'));
+    let (status, _, body) = app.request(
+        "POST",
+        "/db/neo4j/query/v2",
+        &format!("{QUERY_HEADERS}{origin}"),
+        r#"{"statement":"CREATE (n:T {x: 9007199254740993}) RETURN n.x AS x"}"#,
+    );
+    assert_eq!(status, "HTTP/1.1 200 OK");
+    let body = String::from_utf8(body).expect("UTF-8");
+    assert!(
+        body.contains(r#"{"$type":"Integer","_value":"9007199254740993"}"#),
+        "{body}"
+    );
+
+    let (status, _, _) = app.request(
+        "POST",
+        "/db/neo4j/query/v2",
+        &format!("{QUERY_HEADERS}Origin: http://elsewhere.example\r\n"),
+        r#"{"statement":"RETURN 1"}"#,
+    );
+    assert_eq!(status, "HTTP/1.1 403 Forbidden");
+}
+
+#[test]
+fn passes_a_database_url_to_the_page_and_serves_no_database() {
+    let app = Relateviz::start(&["bolt://db.example:7687", "--no-browser"], &[]);
+
+    let (_, _, body) = app.get("/relateviz/session");
+    assert_eq!(
+        String::from_utf8(body).expect("UTF-8"),
+        r#"{"database":null,"url":"bolt://db.example:7687"}"#
+    );
+    let (status, _, _) = app.request(
+        "POST",
+        "/db/neo4j/query/v2",
+        QUERY_HEADERS,
+        r#"{"statement":"RETURN 1"}"#,
+    );
+    assert_eq!(status, "HTTP/1.1 404 Not Found");
+}
+
+#[test]
+fn refuses_to_open_a_missing_database_or_overwrite_one() {
+    let dir = empty_dir("refusals");
+
+    let (ok, stderr) = run_to_exit(&["missing.rl"], &dir);
+    assert!(!ok);
+    assert!(stderr.contains("missing.rl does not exist"), "{stderr}");
+    assert!(!dir.join("missing.rl").exists());
+
+    std::fs::create_dir(dir.join("existing")).expect("create directory");
+    let (ok, stderr) = run_to_exit(&["existing", "--create"], &dir);
+    assert!(!ok);
+    assert!(stderr.contains("existing already exists"), "{stderr}");
+
+    let (ok, stderr) = run_to_exit(&["http://db.example", "--read-only"], &dir);
+    assert!(!ok);
+    assert!(stderr.contains("apply to local databases"), "{stderr}");
 }

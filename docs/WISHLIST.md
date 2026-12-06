@@ -184,6 +184,7 @@ An inventory of features and ideas discussed during project planning, grouped by
 - **Automated backup and restore:** Optionally provide database snapshots or clones before destructive changes and a recovery workflow, rather than relying exclusively on manual filesystem copies.
 - **Large-graph optimisation:** Investigate efficient graph rendering, incremental fetching, startup time, memory usage, result size limits and responsiveness on substantially larger databases after the core application works.
 - **Batched or streamed results:** Use transport-supported incremental result retrieval to improve handling of large queries instead of always buffering the full result in memory.
+- **Markdown vault stores:** Open and initialise Relate Markdown vaults, such as a notes folder, accounting for edits reaching the notes only at a checkpoint and for a committed ontology file that cannot be changed from RelateViz.
 - **Read-only live directory following:** Explore a directory database that is already in use by a writer and optionally follow its changes using Relate's supported follower mode.
 - **AI-assisted Cypher generation:** Supply the discovered schema, ontology and property information to an AI query generator so it can produce Cypher against unfamiliar databases.
 - **Hosted static RelateViz website:** Publish the browser application as a static website that connects directly to appropriately configured Relate servers without routing database traffic or credentials through a RelateViz-operated backend.

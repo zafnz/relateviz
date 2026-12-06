@@ -37,8 +37,32 @@ Phase 0 established how they behave (D01–D13, O01–O07 in
 - There is no dry run or validate procedure.
 - The graph type can be changed directly with DDL, which leaves the stored
   ontology unchanged.
-- The ontology procedures are a preview feature. With it disabled, reading
-  the ontology fails with an error recognisable only by its message.
+
+The ontology procedures are a Relate preview feature, enabled per
+database: by a `relate.yaml` at the store's root, by the `RELATE_PREVIEW`
+environment variable, or by the program that opens the store (Relate
+[ADR-0719](https://github.com/relatedb/relate/blob/main/docs/adr/0719-store-committed-config-file.md)). While it is
+enabled, `dbms.listCapabilities()` returns an `ontology.supported.version`
+row and `SHOW PROCEDURES` lists the `db.ontology.*` procedures; while it is
+disabled both omit them, and calling a procedure fails with a preview
+error ([ADR-0741](https://github.com/relatedb/relate/blob/main/docs/adr/0741-ontology-capability-row.md),
+[ADR-0378](https://github.com/relatedb/relate/blob/main/docs/adr/0378-ontology-procedures-preview-gate.md)). `SHOW DATABASES` also lists a `system_ontologies` database while
+support is enabled, and every query there is refused
+([ADR-0593](https://github.com/relatedb/relate/blob/main/docs/adr/0593-system-ontologies-visibility-preview-gate.md)). Each way of enabling
+support behaved the same over both transports, from `relate serve` and from
+an embedded store
+([issue #16](https://github.com/zafnz/relateviz/issues/16)).
+
+The upstream discovery procedures report what the data contains:
+`db.labels()`, `db.relationshipTypes()` and `db.propertyKeys()` omit names
+used only by an index or constraint or by deleted data.
+`db.schema.visualization()` with no argument adds every combination of a
+relationship type's start and end labels, including ones not in the data;
+`db.schema.visualization(false)` returns only the observed combinations.
+Its virtual nodes also carry the indexes and constraints on their label,
+but not those on relationships or on labels with no data (Relate's
+`docs/reference/cypher-syntax.md`,
+[ADR-0187](https://github.com/relatedb/relate/blob/main/docs/adr/0187-viz-relationship-name-property.md)).
 
 ## Decision
 
@@ -46,11 +70,25 @@ The application models three separate things and never derives one from
 another silently:
 
 - **Observed structure:** labels, types, property keys, property presence
-  and endpoint combinations found in the data, with counts.
-- **Enforced schema:** the current graph type, constraints and indexes.
+  and endpoint combinations found in the data, with counts. Endpoint
+  combinations come from `db.schema.visualization(false)`, never from the
+  form without an argument.
+- **Enforced schema:** the current graph type, constraints and indexes, read
+  with `SHOW CURRENT GRAPH TYPE`, `SHOW CONSTRAINTS` and `SHOW INDEXES`. The
+  indexes and constraints that `db.schema.visualization` attaches to its
+  virtual nodes belong to this source, not to observed structure.
 - **Stored ontology:** the document, in one of three states: absent,
-  present, or unavailable because the server does not offer it. Unavailable
-  is never shown as absent.
+  present, or unavailable because the database does not offer it.
+  Availability is detected per database from the `ontology.supported.version`
+  row of `dbms.listCapabilities()`, not from an error message. Unavailable
+  is never shown as absent. The ontology is read only through the
+  `db.ontology.*` procedures on the user database; the `system_ontologies`
+  database is not browsed.
+
+For a store that RelateViz opens, ontology support comes from the store's
+own `relate.yaml`, from `RELATE_PREVIEW`, or from an explicit RelateViz
+option passed through to Relate, as the Phase 0 prototype's `--preview`
+does. RelateViz does not enable it by itself.
 
 Each is read with its own queries and shown as its own source. Where the
 interface shows them together, each item says which source it came from.
@@ -84,6 +122,12 @@ Changes follow the same separation:
 - **Keep the ontology in step when the graph type is changed directly.**
   The two do not map one-to-one, so the application would be inventing
   ontology content.
+- **Support Markdown vault stores in V2.** Opening a vault for the first
+  time writes Relate's files into the user's notes folder. Edits reach the
+  notes only at a checkpoint, which RelateViz does not take on exit
+  ([ADR-0006](0006-process-lifecycle.md)). A write that leaves a node
+  without its key can make every later checkpoint fail
+  ([issue #32](https://github.com/zafnz/relateviz/issues/32)).
 
 ## Consequences
 
@@ -95,6 +139,17 @@ Applying an ontology is potentially destructive and cannot be previewed by
 the database. The confirmation step and the comparison with existing
 constraints are the only safeguards, alongside the advice in
 `docs/PROJECT.md` to back up first.
+
+Markdown vault stores are not supported in V2 (agreed with the maintainers,
+December 2026, [issue #16](https://github.com/zafnz/relateviz/issues/16)).
+RelateViz does not offer the option that initialises a vault, and vaults
+are neither tested nor documented. A vault that another program has already
+initialised opens like any directory store. If it has a committed ontology
+file, that file is enforced and the ontology cannot be stored or dropped
+([ADR-0649](https://github.com/relatedb/relate/blob/main/docs/adr/0649-vault-committed-ontology-file.md));
+the V4 and V5 designs cover that case
+([issue #18](https://github.com/zafnz/relateviz/issues/18),
+[issue #19](https://github.com/zafnz/relateviz/issues/19)).
 
 The "previous document" is held only for the session. After a failed apply
 in an earlier session, the application can show the mismatch but cannot
@@ -108,19 +163,25 @@ server's error and builds no workaround.
 
 ## Verification
 
-Phase 0 D01–D13 and O01–O07 passed. On both transports and against
+Phase 0 D01–D13 and O01–O07 passed, and D01–D13 passed again on the
+Relate revision tested for issue #16. On both transports and against
 disposable stores, in V2:
 
 1. On a store with data, a constraint, an index and no ontology, the three
    sources are populated independently and the ontology shows as absent.
-   With ontology support disabled it shows as unavailable.
+   With ontology support disabled it shows as unavailable, detected from
+   the capability row, and `system_ontologies` is not offered for
+   browsing.
+2. A relationship type whose start and end labels have unobserved
+   combinations shows only the observed ones, and a relationship index
+   appears in the enforced schema.
 
 In V5:
 
-2. Storing, replacing and dropping the ontology leaves the graph type,
+3. Storing, replacing and dropping the ontology leaves the graph type,
    constraints, indexes and data unchanged.
-3. Applying a compatible ontology lists, before confirmation, the
+4. Applying a compatible ontology lists, before confirmation, the
    separately created constraint that will be dropped.
-4. Applying an incompatible ontology leaves enforcement and data unchanged,
+5. Applying an incompatible ontology leaves enforcement and data unchanged,
    shows the mismatch, and restoring the previous document works.
-5. A direct graph type change leaves the stored ontology unchanged.
+6. A direct graph type change leaves the stored ontology unchanged.

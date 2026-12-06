@@ -463,8 +463,8 @@ Components may be refactored or replaced when actual requirements warrant it. Ph
 application in advance.
 
 `PHASE0.md` contains the detailed feasibility and integration test plan. Validation results and decisions should be recorded separately so
-the main project specification remains focused on product intent. A separate `FEATURES.md` may be used to maintain the detailed feature
-inventory and version-level requirements.
+the main project specification remains focused on product intent. [WISHLIST.md](WISHLIST.md) maintains the detailed feature inventory
+and version-level requirements.
 
 ## 9. Scope and non-goals
 

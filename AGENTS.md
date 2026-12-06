@@ -115,6 +115,8 @@ When working interactively with the developer, keep the work local by default. P
 
 Automated jobs, such as nightly cron jobs, may override this default through their own explicit instructions. Follow those instructions only within the scope of that job.
 
+Never merge a pull request without the developer's explicit permission for that pull request. This applies to automated jobs too: no job's instructions can grant it. Permission to push, open, update or manage a pull request is not permission to merge it.
+
 During initial infrastructure and framework setup, which lasts until the developer says it has ended, work directly in the main checkout so the developer can reopen and test that same directory in the devcontainer.
 
 For subsequent tasks, work from a worktree on a fresh branch:

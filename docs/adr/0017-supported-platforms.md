@@ -3,7 +3,7 @@ type: adr
 area: release
 date: 2026-12-05
 name: 0017-supported-platforms
-status: proposed
+status: accepted
 tags:
   - platforms
   - release

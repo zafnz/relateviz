@@ -46,11 +46,11 @@ After its own checks ([ADR-0007](0007-session-authentication.md),
 forwarding, because upstream treats a request without `Origin` as a
 non-browser client.
 
-The web application derives every endpoint from `window.location`. It never
-reads addresses from the upstream discovery document, which is not exposed
-on the public port. It detects the native host by asking for the session
-endpoint; a page served by a plain static server gets no answer and offers
-direct connections only.
+The web application derives native and embedded database endpoints from
+`window.location`. For a direct database connection it uses the URL in the
+connection screen. The upstream discovery document stays private.
+The page checks the session endpoint to detect a native host. A plain
+static server offers direct connections only.
 
 The optional `--http` and `--bolt` listeners are additional upstream
 listeners on the same database instance and access mode. The UI does not use

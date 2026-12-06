@@ -24,16 +24,14 @@ An inventory of features and ideas discussed during project planning, grouped by
 - **Read-write by default:** Open existing local databases in read-write mode, allowing Cypher mutations and later graphical edits; retain `--read-only` for explicitly protected access.
 - **Database open diagnostics:** Report missing files, inaccessible stores, incompatible access modes and database lock contention clearly rather than opening an empty graph or showing a generic connection failure.
 - **Embedded server hosting:** Start Relate's network server components inside the RelateViz process, without spawning `relate serve` as a child process.
-- **Single-port hosting:** Serve the web application, database requests, lifecycle endpoints and later configuration operations through one externally accessible HTTP port where practical.
+- **Single-port hosting:** Serve the web application, embedded database requests, lifecycle endpoints and later configuration operations through one externally accessible HTTP port where practical.
 - **Configurable UI port:** Allocate an available port automatically unless the user supplies `--ui PORT`.
 - **Additional HTTP listener:** Support `--http PORT` to expose a separate standard Relate HTTP Query API endpoint for other database clients.
 - **Additional Bolt listener:** Support `--bolt PORT` to expose a separate standard Bolt endpoint for drivers and other graph tools.
 - **Shared database instance:** Allow the UI and optional HTTP and Bolt listeners to access the same embedded database concurrently.
-- **Remote HTTP proxy:** Running `relateviz http://server:8000/` preselects that connection and proxies the database's HTTP traffic through the RelateViz UI listener.
-- **Remote Bolt proxy:** Running `relateviz bolt://server:7687` preselects that connection and, if feasible, proxies Bolt over WebSocket through the same port as the UI.
+- **Connection URL on launch:** Prefill the browser connection screen with the HTTP or Bolt URL supplied on the command line.
 - **Direct browser HTTP connections:** Allow the frontend to connect directly to an existing Relate HTTP server without using the native executable as a database proxy.
 - **Direct browser Bolt connections:** Allow the frontend to connect directly to an existing Relate Bolt server using the browser-compatible Neo4j JavaScript driver.
-- **Connection mode selection:** Let users select direct or proxied connectivity from the connection screen when a native host is available, depending on which machine can reach the database.
 - **Connection configuration:** Accept database URLs, protocol selection and authentication details, with useful connection status and protocol-specific diagnostics.
 - **Independent static application:** Allow the same frontend to run from an ordinary development or static web server and connect to remote databases without compiling or launching Rust.
 - **Shared application functionality across transports:** Reuse graph discovery, editing, rendering and ontology functionality across HTTP and Bolt; restrict protocol-specific code to the areas that actually differ.
@@ -49,7 +47,7 @@ An inventory of features and ideas discussed during project planning, grouped by
 - **Keep-alive mode:** Support `--keep-alive` to retain the native process and its database listeners even after every browser tab closes, allowing RelateViz to serve as a persistent development database host.
 - **Clean termination:** Close hosted database resources and release locks on normal termination or Ctrl+C; remaining tabs should detect the lost native session and display a disconnected state.
 - **Loopback binding and optional exposure:** Bind native listeners to loopback by default and support explicit broader network exposure using `--host ADDRESS`.
-- **Local service protection:** Protect database hosting, proxying and native filesystem access using suitable session authentication, origin validation and request protections; avoid creating an unrestricted network proxy.
+- **Local service protection:** Protect embedded database hosting and native filesystem access using session authentication and request checks.
 - **Private connectivity:** Keep database traffic and credentials between the browser, native host where applicable, and selected database server, without requiring accounts or an externally operated application backend.
 
 ## V2 — Database discovery and query tools
@@ -180,6 +178,7 @@ An inventory of features and ideas discussed during project planning, grouped by
 
 ## Later or optional ideas — Unscheduled
 
+- **Remote database proxy:** Launch RelateViz over SSH and open its forwarded UI URL locally to use a database reachable only from the SSH host, such as a server listening on that host’s `localhost:9000`.
 - **Undo and redo:** Maintain enough previous state to reverse committed graph edits, including restoring deleted nodes and their relationships; account for recreated entities potentially receiving different identifiers.
 - **Atomic schema and data migration:** Coordinate schema changes and the corresponding data transformations transactionally where supported, beyond the basic V5 editing workflow.
 - **Automated backup and restore:** Optionally provide database snapshots or clones before destructive changes and a recovery workflow, rather than relying exclusively on manual filesystem copies.

@@ -80,14 +80,14 @@ instances on different ports do not interfere. Clearing site data, or
 opening the application in another browser profile, needs the printed URL
 again.
 
-Bolt is protected by the host allowlist
+Embedded Bolt is protected by the host allowlist
 ([ADR-0008](0008-host-allowlist.md)) and the generated database password,
 not by the session token. Scripts running in the page can read the token
 and the credentials, so the application must not load third-party scripts
 at runtime.
 
-For a remote target the database's own credentials apply
-([ADR-0005](0005-remote-proxy-scope.md)).
+For a direct database connection, the browser uses the selected server’s
+credentials. The native session token stays on the UI origin.
 
 ## Verification
 

@@ -19,7 +19,7 @@ same-origin with itself, so a check that `Origin` matches the request's own
 host passes. The Bolt WebSocket upgrade carries no session token
 ([ADR-0007](0007-session-authentication.md)). Phase 0 found that, with only
 the origin check, such a page could open the Bolt WebSocket and reach the
-database login, or the remote server's login in proxy mode (N09 in
+embedded database login (N09 in
 [RESULTS.md](../../phase0/RESULTS.md)).
 
 ## Decision
@@ -43,8 +43,7 @@ which the machine may be reached are not known.
 - **Origin check alone.** Does not stop rebinding, as described above.
 - **Rely on database authentication for Bolt.** The generated password is
   strong, but leaving the login reachable from any web page is an
-  unnecessary exposure, and in proxy mode the login belongs to someone
-  else's server.
+  unnecessary exposure.
 - **Always require an explicit list of allowed names.** Safer when
   listening beyond loopback, but it makes `--host 0.0.0.0` unusable without
   further flags.

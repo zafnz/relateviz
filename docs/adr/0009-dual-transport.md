@@ -20,11 +20,11 @@ reasonable, and allows one to be dropped if supporting both would spread
 duplicated or protocol-specific code through the application. It made the
 choice a Phase 0 outcome.
 
-Phase 0 ran the same sixteen statements through both transports, directly,
-through the embedded single port and through the remote proxies, and
-compared the results (T01–T04 in [RESULTS.md](../../phase0/RESULTS.md)). All
-matched. The transport-specific code in the prototype was about 130 lines
-for HTTP and 120 for Bolt; every experiment above that was shared.
+Phase 0 compared the results of sixteen statements over HTTP and Bolt,
+both directly and through the embedded single port. All matched
+(T03 in [RESULTS.md](../../phase0/RESULTS.md)). The prototype used about 130 lines
+of transport-specific code for HTTP and 120 for Bolt. The experiments
+shared the code above those adapters.
 
 ## Decision
 
@@ -55,7 +55,7 @@ Protocol details may be shown in connection status and diagnostics.
 ## Alternatives
 
 - **HTTP only.** The server side is simpler and needs no driver. It would
-  lose Bolt-only remote servers and the Bolt proxy mode.
+  lose direct connections to Bolt-only servers.
 - **Bolt only.** It would add a driver dependency to every deployment and
   lose servers that expose only the Query API.
 - **A general transport or database abstraction.** Excluded by the project
@@ -78,7 +78,7 @@ Such matching is kept in one place and covered by the comparison check.
 At the tested Relate release, a page on a different origin from the server
 cannot roll back an explicit HTTP transaction, because the server's CORS
 preflight does not allow `DELETE`. This affects only direct HTTP
-connections; proxied and embedded modes are same-origin. It is reported
+connections. Embedded database requests are same-origin. It is reported
 upstream ([relate-bugs.md](../../phase0/relate-bugs.md)) and expected to be
 fixed before RelateViz implements transactional editing, so no workaround
 is built.

@@ -4,7 +4,7 @@ Instructions for AI agents developing RelateViz. This is the repository's agent 
 
 ## Project
 
-RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database or proxy a remote one. The same web application also runs as static files connecting directly to a Relate server.
+RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database. A database URL prefills the browser’s direct connection screen. The same web application also runs as static files connecting directly to a Relate server.
 
 The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
@@ -95,7 +95,7 @@ These rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold
 - Documented Relate behaviour is authoritative. When Relate behaves differently from its documentation, reproduce the difference with the smallest client or CLI example, record it, and raise it with the developer before writing a workaround.
 - Mutation and schema tests and experiments run only against disposable databases, never against a user's existing database.
 - A presentation change never silently creates a sidecar file or ontology metadata. The user chooses the destination.
-- Native listeners bind to loopback by default. Loopback binding does not protect a browser-reachable service, so hosted database access and native filesystem operations need session and request protection. The remote proxy must not become an open network proxy.
+- Native listeners bind to loopback by default. Loopback binding does not protect a browser-reachable service, so hosted database access and native filesystem operations need session and request protection.
 - The project is Apache-2.0. Check the licence of every dependency and of any copied code before adding it, and keep required licence and notice files.
 
 ## Branching and pull requests

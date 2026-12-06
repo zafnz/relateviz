@@ -73,7 +73,7 @@ rule.
 ## Consequences
 
 Editing needs nothing from the server beyond the standard interfaces, and
-works the same over both transports and through the proxies.
+uses the same statements for embedded and direct connections on both transports.
 
 Anything holding the old element ID of a replaced relationship, such as a
 selection or an open inspector, must be moved to the new one. Another

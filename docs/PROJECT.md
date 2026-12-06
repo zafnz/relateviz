@@ -48,6 +48,18 @@ layout.
 Schema and data visualisation share the rendering capabilities where practical. Observed structure, enforced schema and declared ontology
 remain distinguishable.
 
+V2 is delivered in stages. Each stage has a GitHub milestone of the same name that tracks its issues.
+
+1. **Stage 2.1 — Base infrastructure:** The native executable builds, serves the bundled web application and launches a browser, and the web
+   application builds and displays a basic shell. No database connectivity is required.
+2. **Stage 2.2 — Basic Relate connectivity:** The web application connects to a Relate database over HTTP, Bolt or both, through embedded
+   hosting and direct connections, and runs Cypher queries with text-only results.
+3. **Stage 2.3 — Graph UI working:** Query results render as an interactive graph. Users can select and expand nodes and inspect the
+   properties of nodes and relationships. This stage reaches basic explorer functionality.
+4. **Stage 2.4 — Features:** The remaining V2 features that are not part of the core explorer, as listed in [WISHLIST.md](WISHLIST.md).
+5. **Stage 2.5 — Release candidates:** Release candidates are built and tested, and the remaining issues that block a V2 release are
+   resolved.
+
 ### V3 — Graph editor
 
 Extend the explorer to support interactive creation, modification and deletion of nodes and relationships, including labels and properties.
@@ -440,6 +452,7 @@ explicit continuation decision based on these findings, rather than assuming eve
    production UI is not a prerequisite.
 3. **Develop V2:** Implement the production graph explorer and physics-driven visualiser, including graph discovery, query execution, data
    inspection and schema and ontology exploration. Retain the minimal native wrapper and selected transport approach established in Phase 0.
+   V2 follows the stages listed under [V2 — Graph explorer](#v2--graph-explorer).
 4. **Develop V3:** Add graph mutation capabilities and appropriate transaction, permission and error handling.
 5. **Develop V4:** Add customisable visualisation rules, an interactive styling interface and supported persistence mechanisms.
 6. **Develop V5:** Add visual ontology and enforced schema editing, including explicit handling of validation and potentially destructive
@@ -450,8 +463,8 @@ Components may be refactored or replaced when actual requirements warrant it. Ph
 application in advance.
 
 `PHASE0.md` contains the detailed feasibility and integration test plan. Validation results and decisions should be recorded separately so
-the main project specification remains focused on product intent. A separate `FEATURES.md` may be used to maintain the detailed feature
-inventory and version-level requirements.
+the main project specification remains focused on product intent. [WISHLIST.md](WISHLIST.md) maintains the detailed feature inventory
+and version-level requirements.
 
 ## 9. Scope and non-goals
 

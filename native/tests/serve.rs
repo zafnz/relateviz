@@ -5,11 +5,15 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
 
-const STARTUP_TIMEOUT: Duration = Duration::from_secs(20);
+/// The longest a test waits for the executable to do something. Only an
+/// upper bound: tests wait for the condition itself, never a fixed time, so a
+/// busy CI runner slows them down without failing them.
+const DEADLINE: Duration = Duration::from_secs(60);
 
 /// The running executable, killed when dropped.
 struct Relateviz {
@@ -44,7 +48,7 @@ impl Relateviz {
             }
         });
         let url = receiver
-            .recv_timeout(STARTUP_TIMEOUT)
+            .recv_timeout(DEADLINE)
             .expect("relateviz printed its URL");
         Relateviz { child, url }
     }
@@ -55,7 +59,7 @@ impl Relateviz {
         let authority = self.url.trim_start_matches("http://").trim_end_matches('/');
         let mut stream = TcpStream::connect(authority).expect("connect");
         stream
-            .set_read_timeout(Some(STARTUP_TIMEOUT))
+            .set_read_timeout(Some(DEADLINE))
             .expect("set timeout");
         write!(stream, "GET {path} HTTP/1.1\r\nHost: {authority}\r\n\r\n").expect("send request");
         let mut response = Vec::new();
@@ -94,9 +98,13 @@ fn dist() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../web/dist")
 }
 
-/// A new empty directory under the target directory.
+/// A new empty directory under the target directory, unique to this call:
+/// tests run in parallel and must not share one.
 fn empty_dir(name: &str) -> PathBuf {
-    let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("{name}-{}", std::process::id()));
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let n = NEXT.fetch_add(1, Ordering::Relaxed);
+    let dir =
+        Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("{name}-{}-{n}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).expect("create directory");
     dir
@@ -154,19 +162,22 @@ fn opens_the_url_with_the_browser_variable() {
     let script = dir.join("fake-browser");
     std::fs::write(
         &script,
-        format!("#!/bin/sh\nprintf '%s' \"$1\" > '{}'\n", received.display()),
+        // Write elsewhere, then rename: the file appears only once complete.
+        format!(
+            "#!/bin/sh\nprintf '%s' \"$1\" > '{0}.partial' && mv '{0}.partial' '{0}'\n",
+            received.display()
+        ),
     )
     .expect("write fake browser");
     std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).expect("chmod");
 
     let app = Relateviz::start(&[], &[("BROWSER", &script)]);
 
-    let deadline = Instant::now() + STARTUP_TIMEOUT;
+    let deadline = Instant::now() + DEADLINE;
     while !received.exists() {
         assert!(Instant::now() < deadline, "$BROWSER was not run");
         thread::sleep(Duration::from_millis(50));
     }
-    thread::sleep(Duration::from_millis(100));
     assert_eq!(
         std::fs::read_to_string(&received).expect("read URL"),
         app.url

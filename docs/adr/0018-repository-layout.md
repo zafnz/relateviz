@@ -3,7 +3,7 @@ type: adr
 area: infra
 date: 2026-12-06
 name: 0018-repository-layout
-status: proposed
+status: accepted
 tags:
   - layout
   - build

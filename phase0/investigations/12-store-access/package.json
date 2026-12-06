@@ -1,0 +1,9 @@
+{
+  "name": "relateviz-issue-12-store-access",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Driver for the issue #12 checks",
+  "dependencies": {
+    "neo4j-driver": "5.28.3"
+  }
+}

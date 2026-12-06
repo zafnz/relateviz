@@ -1,0 +1,885 @@
+{
+  "environment": {
+    "relateMain": "Relate v1.5.1",
+    "relateMainRevision": "682272563ce1a125d546cf79f102530ffff7ea70",
+    "relate150": "Relate v1.5.0",
+    "neo4jDriver": "5.28.3",
+    "node": "v26.14.0",
+    "platform": "linux arm64"
+  },
+  "concurrency": [
+    {
+      "store": "dir",
+      "writerStarted": true,
+      "readOnlyBesideWriter": {
+        "open": "ok",
+        "read_only": true,
+        "before": 1,
+        "writerCreate": {
+          "status": 200,
+          "values": [
+            [
+              1
+            ]
+          ]
+        },
+        "afterWriterCommitHttp": 1,
+        "afterWriterCommitBolt": 1,
+        "writeHttp": {
+          "status": 400,
+          "error": "42N18: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        },
+        "writeBolt": {
+          "error": "Neo.ClientError.Statement.SemanticError: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        }
+      },
+      "writableBesideWriter": {
+        "open": "error",
+        "error": "storage locked: <work>/concurrency-dir/.relate.writer"
+      },
+      "writerStartsBesideReadOnlyHolder": "started",
+      "writerCreateBesideReadOnlyHolder": {
+        "status": 200,
+        "values": [
+          [
+            1
+          ]
+        ]
+      },
+      "readOnlyHolderStillSees": 1,
+      "serveReadOnlyStarted": true,
+      "writableBesideReadOnlyHolder": {
+        "open": "ok",
+        "create": {
+          "status": 200,
+          "values": [
+            [
+              1
+            ]
+          ]
+        },
+        "readOnlyHolderSees": 3
+      },
+      "twoReadOnlyHolders": {
+        "first": "ok",
+        "second": "ok"
+      }
+    },
+    {
+      "store": "rl",
+      "writerStarted": true,
+      "readOnlyBesideWriter": {
+        "open": "error",
+        "error": "storage locked: <work>/concurrency.rl"
+      },
+      "writableBesideWriter": {
+        "open": "error",
+        "error": "storage locked: <work>/concurrency.rl"
+      },
+      "serveReadOnlyStarted": true,
+      "writableBesideReadOnlyHolder": {
+        "open": "error",
+        "error": "storage locked: <work>/concurrency.rl"
+      },
+      "twoReadOnlyHolders": {
+        "first": "ok",
+        "second": "ok"
+      }
+    }
+  ],
+  "freshness": [
+    {
+      "store": "dir",
+      "mode": "read-only",
+      "open": {
+        "open": "ok",
+        "read_only": true,
+        "open_ms": 8.676917
+      },
+      "before": 1,
+      "writerCreate": 200,
+      "afterWriterCommit": {
+        "http": 1,
+        "bolt": 1,
+        "waitedMs": 3016
+      },
+      "write": {
+        "http": {
+          "status": 400,
+          "error": "42N18: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        },
+        "bolt": {
+          "error": "Neo.ClientError.Statement.SemanticError: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        }
+      }
+    },
+    {
+      "store": "dir",
+      "mode": "follow",
+      "open": {
+        "open": "ok",
+        "read_only": true,
+        "open_ms": 8.565583
+      },
+      "before": 1,
+      "writerCreate": 200,
+      "afterWriterCommit": {
+        "http": 2,
+        "bolt": 2,
+        "waitedMs": 61
+      },
+      "write": {
+        "http": {
+          "status": 400,
+          "error": "42N18: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        },
+        "bolt": {
+          "error": "Neo.ClientError.Statement.SemanticError: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        }
+      },
+      "afterWriterRestartAndCommit": 3
+    },
+    {
+      "store": "dir",
+      "mode": "ephemeral",
+      "open": {
+        "open": "ok",
+        "read_only": true,
+        "open_ms": 8.323374999999999
+      },
+      "before": 1,
+      "writerCreate": 200,
+      "afterWriterCommit": {
+        "http": 1,
+        "bolt": 1,
+        "waitedMs": 3017
+      },
+      "write": {
+        "http": {
+          "status": 400,
+          "error": "42N18: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        },
+        "bolt": {
+          "error": "Neo.ClientError.Statement.SemanticError: semantic error: WriteOnReadOnlyAccessDatabase: No write operations are allowed on this database. The database is in read-only mode on this Neo4j instance."
+        }
+      },
+      "writableOpenWhileEphemeralServes": "ok",
+      "afterSourceRemoved": 1
+    },
+    {
+      "store": "rl",
+      "mode": "read-only",
+      "open": {
+        "open": "error",
+        "error": "storage locked: <work>/read-only-store.rl"
+      }
+    },
+    {
+      "store": "rl",
+      "mode": "follow",
+      "open": {
+        "open": "error",
+        "error": "storage locked: <work>/follow-store.rl"
+      }
+    },
+    {
+      "store": "rl",
+      "mode": "ephemeral",
+      "open": {
+        "open": "error",
+        "error": "storage locked: <work>/ephemeral-store.rl"
+      }
+    }
+  ],
+  "accessMode": [
+    {
+      "boltReadSessionAutoCommitWrite": {
+        "error": "Neo.ClientError.Statement.AccessMode: semantic error: AccessMode: Writing in read access mode not allowed. Attempted write to neo4j"
+      },
+      "boltReadSessionTxWrite": {
+        "error": "Neo.ClientError.Statement.AccessMode: semantic error: AccessMode: Writing in read access mode not allowed. Attempted write to neo4j"
+      },
+      "boltReadSessionSchema": {
+        "error": "Neo.ClientError.Statement.AccessMode: semantic error: AccessMode: Writing in read access mode not allowed. Attempted write to neo4j"
+      },
+      "boltReadSessionRead": {
+        "values": [
+          {
+            "probes": 1
+          }
+        ],
+        "protocol": 5.4
+      },
+      "httpTxReadWrite": {
+        "run": {
+          "status": 400,
+          "error": "42000: writing is not allowed in a READ transaction"
+        },
+        "end": 202
+      },
+      "httpTxReadSchema": {
+        "run": {
+          "status": 400,
+          "error": "42000: writing is not allowed in a READ transaction"
+        },
+        "end": 202
+      },
+      "httpTxReadRead": {
+        "run": {
+          "status": 200,
+          "values": [
+            [
+              1
+            ]
+          ]
+        },
+        "end": {
+          "status": 200,
+          "body": {
+            "bookmarks": []
+          }
+        }
+      },
+      "httpAutoCommitReadWrite": {
+        "status": 200,
+        "values": [
+          [
+            1
+          ]
+        ]
+      },
+      "countAfter": 2
+    }
+  ],
+  "openEffects": [
+    {
+      "case": "store written by Relate v1.5.0 (directory)",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 11.049958
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 17.608875
+          },
+          "change": {
+            "added": {
+              "nodes/0-262144-0071d6e385cfa6eaa05fc9f5bd3922b0.parquet": "1118b d49da1de63c8 \"PAR1......L.............\""
+            },
+            "removed": {
+              "nodes/0-262144-3787df043e6d4d1c7ac9cd2d062f6dfa.parquet": "1119b 4fdcedbd37b4 \"PAR1......L.............\""
+            },
+            "changed": {
+              "manifest.json": "941b b1cdb598f292 \"{.  \\\"format_version\\\": 5,\" -> 953b 526009856fe2 \"{.  \\\"format_version\\\": 7,\""
+            }
+          }
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "v1.5.0 CLI opens it writable afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        ".relate/": "dir",
+        ".relate/schema/": "dir",
+        ".relate/schema/schema.cypher": "0b e3b0c44298fc \"\"",
+        ".relate.lock": "20b 167cc5ba1bc3 \"RELATE-LOCK-v1 root.\"",
+        ".relate.writer": "0b e3b0c44298fc \"\"",
+        "manifest.json": "941b b1cdb598f292 \"{.  \\\"format_version\\\": 5,\"",
+        "nodes/": "dir",
+        "nodes/0-262144-3787df043e6d4d1c7ac9cd2d062f6dfa.parquet": "1119b 4fdcedbd37b4 \"PAR1......L.............\"",
+        "wal/": "dir",
+        "wal/.relate.lock": "19b 6f7155048af4 \"RELATE-LOCK-v1 wal.\"",
+        "wal/.relate.writer": "0b e3b0c44298fc \"\"",
+        "wal/00000002.log": "8b 065f292f6d94 \"MDBWAL01\""
+      }
+    },
+    {
+      "case": "store written by Relate v1.5.0 (.rl)",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 3.6425
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 5.7957920000000005
+          },
+          "change": {
+            "changed": {
+              "v150.rl": "32768b 14b3c8afc1dc \"MDBCLB01................\" -> 36864b f7a3dd3ab066 \"MDBCLB01................\""
+            }
+          }
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "v1.5.0 CLI opens it writable afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        "v150.rl": "32768b 14b3c8afc1dc \"MDBCLB01................\""
+      }
+    },
+    {
+      "case": "upstream golden store v0.16.0/parquet",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "ephemeral open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 12.0115
+          },
+          "change": {
+            "added": {
+              ".relate/": "dir",
+              ".relate/schema/": "dir",
+              ".relate/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+              ".relate.lock": "20b 167cc5ba1bc3 \"RELATE-LOCK-v1 root.\"",
+              ".relate.writer": "0b e3b0c44298fc \"\"",
+              "nodes/0-262144-9c138a3e871c8ca187695fcda08aa76a.parquet": "2646b 5fdc2dca5cca \"PAR1... .$L........<....\"",
+              "relationships/0-262144-641663f19ade25dcab48403cb1a0ce66.parquet": "1666b 346634e829c3 \"PAR1......L.............\"",
+              "wal/.relate.lock": "19b 6f7155048af4 \"RELATE-LOCK-v1 wal.\"",
+              "wal/.relate.writer": "0b e3b0c44298fc \"\"",
+              "wal/00000003.log": "8b c854f504150b \"MDBWAL03\""
+            },
+            "removed": {
+              ".cypherlite/": "dir",
+              ".cypherlite/schema/": "dir",
+              ".cypherlite/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+              ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+              ".cypherlite.writer": "0b e3b0c44298fc \"\"",
+              "nodes/0-262144-a40e6cacdd9427cad2d22b88956981a8.parquet": "1496b 7f5a296d7832 \"PAR1... .$L........<....\"",
+              "relationships/0-262144-9ab995ea2a6da9099d2f7bb94d490b70.parquet": "1209b aba568e8bc8a \"PAR1......L.............\"",
+              "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+              "wal/.cypherlite.writer": "0b e3b0c44298fc \"\"",
+              "wal/00000002.log": "1380b a39c06e1bae1 \"MDBWAL01.)..b...{\\\"lsn\\\":9\""
+            },
+            "changed": {
+              "manifest.json": "4017b f9d6e4c0d9c9 \"{.  \\\"format_version\\\": 3,\" -> 4076b 18c7e70d6979 \"{.  \\\"format_version\\\": 7,\""
+            }
+          }
+        },
+        {
+          "step": "read-only open after adoption (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 5.332624999999999
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        ".cypherlite/": "dir",
+        ".cypherlite/schema/": "dir",
+        ".cypherlite/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+        ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+        ".cypherlite.writer": "0b e3b0c44298fc \"\"",
+        "manifest.json": "4017b f9d6e4c0d9c9 \"{.  \\\"format_version\\\": 3,\"",
+        "nodes/": "dir",
+        "nodes/0-262144-a40e6cacdd9427cad2d22b88956981a8.parquet": "1496b 7f5a296d7832 \"PAR1... .$L........<....\"",
+        "relationships/": "dir",
+        "relationships/0-262144-9ab995ea2a6da9099d2f7bb94d490b70.parquet": "1209b aba568e8bc8a \"PAR1......L.............\"",
+        "wal/": "dir",
+        "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+        "wal/.cypherlite.writer": "0b e3b0c44298fc \"\"",
+        "wal/00000002.log": "1380b a39c06e1bae1 \"MDBWAL01.)..b...{\\\"lsn\\\":9\""
+      }
+    },
+    {
+      "case": "upstream golden store v0.8.0/parquet",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.8.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.8.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "ephemeral open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.8.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.8.0-dir; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 12.803125
+          },
+          "change": {
+            "added": {
+              ".relate/": "dir",
+              ".relate/schema/": "dir",
+              ".relate/schema/schema.cypher": "501b d382b82bda47 \"CREATE FULLTEXT INDEX `p\"",
+              ".relate.lock": "20b 167cc5ba1bc3 \"RELATE-LOCK-v1 root.\"",
+              ".relate.writer": "0b e3b0c44298fc \"\"",
+              "nodes/0-262144-b6b5f942685bd018d37ea552ec6648db.parquet": "2646b 5fdc2dca5cca \"PAR1... .$L........<....\"",
+              "relationships/0-262144-d1d85cd60d156619b03c307aa8dcffc2.parquet": "1666b 346634e829c3 \"PAR1......L.............\"",
+              "wal/.relate.lock": "19b 6f7155048af4 \"RELATE-LOCK-v1 wal.\"",
+              "wal/.relate.writer": "0b e3b0c44298fc \"\"",
+              "wal/00000003.log": "8b c854f504150b \"MDBWAL03\""
+            },
+            "removed": {
+              ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+              "nodes/0-262144-b6bd9fc639653106fd033b73ccf5da46.parquet": "4109b c463d7bf1dbc \"PAR1... .$L........<....\"",
+              "relationships/0-262144-bc0426263aa25ceba8500ab017144eb1.parquet": "2050b 12abeeb63635 \"PAR1......L.............\"",
+              "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+              "wal/00000002.log": "1214b a6ef06fcafa4 \"MDBWAL01....g...{\\\"lsn\\\":1\""
+            },
+            "changed": {
+              "manifest.json": "3128b 770617a54c03 \"{.  \\\"format_version\\\": 3,\" -> 3127b 65676215ee86 \"{.  \\\"format_version\\\": 7,\""
+            }
+          }
+        },
+        {
+          "step": "read-only open after adoption (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 4.782875
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+        "manifest.json": "3128b 770617a54c03 \"{.  \\\"format_version\\\": 3,\"",
+        "nodes/": "dir",
+        "nodes/0-262144-b6bd9fc639653106fd033b73ccf5da46.parquet": "4109b c463d7bf1dbc \"PAR1... .$L........<....\"",
+        "pull-identity/": "dir",
+        "pull-identity/3fc90282b9962212ea219b3ba5d56deb.json": "2b 4f53cda18c2b \"[]\"",
+        "relationships/": "dir",
+        "relationships/0-262144-bc0426263aa25ceba8500ab017144eb1.parquet": "2050b 12abeeb63635 \"PAR1......L.............\"",
+        "wal/": "dir",
+        "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+        "wal/00000002.log": "1214b a6ef06fcafa4 \"MDBWAL01....g...{\\\"lsn\\\":1\""
+      }
+    },
+    {
+      "case": "upstream golden store v0.16.0/json",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-json; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-json; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "ephemeral open (pinned)",
+          "outcome": {
+            "open": "error",
+            "error": "storage error: the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-json; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling",
+            "debug": "Storage(\"the store still carries the legacy `.cypherlite.lock`/`.cypherlite.writer` markers at <work>/golden-v0.16.0-json; open it writable once to adopt the `.relate.lock`/`.relate.writer` spelling\")"
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 14.595083
+          },
+          "change": {
+            "added": {
+              ".relate/": "dir",
+              ".relate/schema/": "dir",
+              ".relate/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+              ".relate.lock": "20b 167cc5ba1bc3 \"RELATE-LOCK-v1 root.\"",
+              ".relate.writer": "0b e3b0c44298fc \"\"",
+              "wal/.relate.lock": "19b 6f7155048af4 \"RELATE-LOCK-v1 wal.\"",
+              "wal/.relate.writer": "0b e3b0c44298fc \"\"",
+              "wal/00000003.log": "8b c854f504150b \"MDBWAL03\""
+            },
+            "removed": {
+              ".cypherlite/": "dir",
+              ".cypherlite/schema/": "dir",
+              ".cypherlite/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+              ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+              ".cypherlite.writer": "0b e3b0c44298fc \"\"",
+              "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+              "wal/.cypherlite.writer": "0b e3b0c44298fc \"\"",
+              "wal/00000002.log": "1380b a39c06e1bae1 \"MDBWAL01.)..b...{\\\"lsn\\\":9\""
+            },
+            "changed": {
+              "graph.json": "3311b 6d1542750c7c \"{\\\"value_encoding\\\":2,\\\"nod\" -> 3302b 0c44f6c485f1 \"{\\\"value_encoding\\\":4,\\\"nod\"",
+              "manifest.json": "62b c63b3d903088 \"{.  \\\"codec\\\": \\\"json\\\",.  \\\"\" -> 122b 73229549833c \"{.  \\\"codec\\\": \\\"json\\\",.  \\\"\""
+            }
+          }
+        },
+        {
+          "step": "read-only open after adoption (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 4.017291
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported graph value encoding: 4\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        ".cypherlite/": "dir",
+        ".cypherlite/schema/": "dir",
+        ".cypherlite/schema/schema.cypher": "724b 17f08adf4e46 \"CREATE FULLTEXT INDEX `p\"",
+        ".cypherlite.lock": "24b 0b211a145525 \"CYPHERLITE-LOCK-v1 root.\"",
+        ".cypherlite.writer": "0b e3b0c44298fc \"\"",
+        "graph.json": "3311b 6d1542750c7c \"{\\\"value_encoding\\\":2,\\\"nod\"",
+        "manifest.json": "62b c63b3d903088 \"{.  \\\"codec\\\": \\\"json\\\",.  \\\"\"",
+        "wal/": "dir",
+        "wal/.cypherlite.lock": "23b d106485cf4a7 \"CYPHERLITE-LOCK-v1 wal.\"",
+        "wal/.cypherlite.writer": "0b e3b0c44298fc \"\"",
+        "wal/00000002.log": "1380b a39c06e1bae1 \"MDBWAL01.)..b...{\\\"lsn\\\":9\""
+      }
+    },
+    {
+      "case": "upstream golden bundle v0.16.0/graph.cl",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 7.256208999999999
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 6.484791
+          },
+          "change": {
+            "changed": {
+              "graph.cl": "40960b 29bcd389965a \"MDBCLB01........!.......\" -> 53248b 5ca7def5fb02 \"MDBCLB01........-.......\""
+            }
+          }
+        },
+        {
+          "step": "v1.5.0 CLI reads it afterwards",
+          "outcome": {
+            "status": 1,
+            "stdout": "",
+            "stderr": "Failed to open Relate: storage error: unsupported snapshot version 7\nhint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command query --error-code fatal_error --expected \"...\" --observed \"...\""
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        "graph.cl": "40960b 29bcd389965a \"MDBCLB01........!.......\""
+      }
+    },
+    {
+      "case": ".rl with relate.yaml beside it",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 4.542083
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "ephemeral open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 4.152708
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 6.300417
+          },
+          "change": {
+            "added": {
+              "relate.loaded.yaml": "33b 5e4cce835965 \"version: 1.preview:.  - \""
+            },
+            "removed": {
+              "relate.yaml": "33b 5e4cce835965 \"version: 1.preview:.  - \""
+            },
+            "changed": {
+              "graph.rl": "32768b 934e53640ad4 \"MDBCLB01................\" -> 32768b 7864416b02ee \"MDBCLB01................\""
+            }
+          }
+        }
+      ],
+      "initial": {
+        "graph.rl": "32768b 934e53640ad4 \"MDBCLB01................\"",
+        "relate.yaml": "33b 5e4cce835965 \"version: 1.preview:.  - \""
+      }
+    },
+    {
+      "case": "store written by the pinned release (directory)",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 4.203292
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 8.358542
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        ".relate/": "dir",
+        ".relate/schema/": "dir",
+        ".relate/schema/schema.cypher": "0b e3b0c44298fc \"\"",
+        ".relate.lock": "20b 167cc5ba1bc3 \"RELATE-LOCK-v1 root.\"",
+        ".relate.writer": "0b e3b0c44298fc \"\"",
+        "manifest.json": "941b e2a851e3120c \"{.  \\\"format_version\\\": 7,\"",
+        "nodes/": "dir",
+        "nodes/0-262144-6d1a72a34231f15d6e0b4ada72173633.parquet": "1119b 4fdcedbd37b4 \"PAR1......L.............\"",
+        "wal/": "dir",
+        "wal/.relate.lock": "19b 6f7155048af4 \"RELATE-LOCK-v1 wal.\"",
+        "wal/.relate.writer": "0b e3b0c44298fc \"\"",
+        "wal/00000002.log": "8b c854f504150b \"MDBWAL03\""
+      }
+    },
+    {
+      "case": "store written by the pinned release (.rl)",
+      "steps": [
+        {
+          "step": "read-only open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": true,
+            "open_ms": 3.22825
+          },
+          "change": "unchanged"
+        },
+        {
+          "step": "writable open (pinned)",
+          "outcome": {
+            "open": "ok",
+            "read_only": false,
+            "open_ms": 2.513125
+          },
+          "change": "unchanged"
+        }
+      ],
+      "initial": {
+        "current.rl": "32768b d202e525cfd1 \"MDBCLB01................\""
+      }
+    }
+  ],
+  "bundleWithoutWriter": {
+    "read-only": {
+      "open": "ok",
+      "writerStartsWhileServing": "Error: Failed to open Relate: storage locked: <work>/alone-read-only.rl hint: report failing or confusing commands before moving on — draft one sentence each for --expected and --observed (no secrets, hosts, paths, Cypher, or pasted output), show the person, and send only after their approval: relate agent-feedback --category unclear_error --command serve --expected \"...\" --observed \"...\""
+    },
+    "follow": {
+      "open": "error",
+      "error": "semantic error: live freshness (WAL follow) is only supported for native directory databases"
+    },
+    "ephemeral": {
+      "open": "ok",
+      "writerStartsWhileServing": "started",
+      "writerCreate": 200,
+      "harnessSees": 1
+    }
+  },
+  "yamlImportedSurface": [
+    {
+      "mode": "read-only",
+      "ontologyProcedures": {
+        "status": 200,
+        "values": [
+          [
+            0
+          ]
+        ]
+      },
+      "files": [
+        "graph.rl",
+        "relate.yaml"
+      ]
+    },
+    {
+      "mode": "ephemeral",
+      "ontologyProcedures": {
+        "status": 200,
+        "values": [
+          [
+            0
+          ]
+        ]
+      },
+      "files": [
+        "graph.rl",
+        "relate.yaml"
+      ]
+    },
+    {
+      "mode": "writable",
+      "ontologyProcedures": {
+        "status": 200,
+        "values": [
+          [
+            4
+          ]
+        ]
+      },
+      "files": [
+        "graph.rl",
+        "relate.loaded.yaml"
+      ]
+    },
+    {
+      "mode": "read-only",
+      "ontologyProcedures": {
+        "status": 200,
+        "values": [
+          [
+            4
+          ]
+        ]
+      },
+      "files": [
+        "graph.rl",
+        "relate.loaded.yaml"
+      ]
+    }
+  ],
+  "crossVersion": {
+    "read-only": {
+      "v150WriterStarted": true,
+      "open": "ok",
+      "before": 1,
+      "afterV150Commit": 1,
+      "manifestAfter": 5
+    },
+    "follow": {
+      "v150WriterStarted": true,
+      "open": "ok",
+      "before": 1,
+      "afterV150Commit": 2,
+      "manifestAfter": 5
+    },
+    "writable": {
+      "v150WriterStarted": true,
+      "open": "error",
+      "error": "storage locked: <work>/cross-writable-dir/.relate.writer",
+      "manifestAfter": 5
+    }
+  }
+}

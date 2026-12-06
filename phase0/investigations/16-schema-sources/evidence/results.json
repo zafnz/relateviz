@@ -1,0 +1,4784 @@
+{
+  "relate": "Relate v1.5.1",
+  "revision": "682272563ce1a125d546cf79f102530ffff7ea70",
+  "driver": "5.28.3",
+  "ran": "2026-12-06T05:09:14.108Z",
+  "availability": {
+    "off": {
+      "direct": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [],
+          "ontologyGet": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: preview feature 'ontology' is not enabled: set RELATE_PREVIEW=ontology"
+          },
+          "showDatabases": [
+            "neo4j",
+            "system"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "sessionOnSystemOntologies": {
+            "status": 404,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "matchOnSystemOntologies": {
+            "status": 404,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [],
+          "ontologyGet": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: preview feature 'ontology' is not enabled: set RELATE_PREVIEW=ontology"
+          },
+          "showDatabases": [
+            "neo4j",
+            "system"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      },
+      "embedded": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [],
+          "ontologyGet": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: preview feature 'ontology' is not enabled: set RELATE_PREVIEW=ontology"
+          },
+          "showDatabases": [
+            "neo4j",
+            "system"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "sessionOnSystemOntologies": {
+            "status": 404,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "matchOnSystemOntologies": {
+            "status": 404,
+            "code": "42N00",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [],
+          "ontologyGet": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: preview feature 'ontology' is not enabled: set RELATE_PREVIEW=ontology"
+          },
+          "showDatabases": [
+            "neo4j",
+            "system"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Database.DatabaseNotFound",
+            "message": "semantic error: DatabaseNotFound: Graph not found: system_ontologies"
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      }
+    },
+    "environment RELATE_PREVIEW=ontology": {
+      "direct": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      },
+      "embedded": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      }
+    },
+    "store's relate.yaml preview list": {
+      "direct": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      },
+      "embedded": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      }
+    },
+    "program option (serve --preview / OpenOptions::preview)": {
+      "direct": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      },
+      "embedded": {
+        "http": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "status": 400,
+            "code": "42000",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "bolt": {
+          "capabilityRows": [
+            {
+              "name": "cypher.version",
+              "value": "25"
+            },
+            {
+              "name": "fulltext.index",
+              "value": true
+            },
+            {
+              "name": "ontology.supported.version",
+              "value": "1.1.0"
+            },
+            {
+              "name": "pattern.engine",
+              "value": "auto"
+            },
+            {
+              "name": "vector.index",
+              "value": true
+            }
+          ],
+          "ontologyProcedures": [
+            "db.ontology.apply",
+            "db.ontology.drop",
+            "db.ontology.get",
+            "db.ontology.set"
+          ],
+          "ontologyGet": {
+            "absent": true
+          },
+          "showDatabases": [
+            "neo4j",
+            "system",
+            "system_ontologies"
+          ],
+          "useSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "sessionOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "matchOnSystemOntologies": {
+            "code": "Neo.ClientError.Statement.SemanticError",
+            "message": "semantic error: SemanticError: This database is not queryable. Use the db.ontology.* procedures on the user database 'neo4j' instead."
+          },
+          "discoveryUnaffected": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        },
+        "boltProtocol": 5.4
+      }
+    }
+  },
+  "discovery": {
+    "baseline": {
+      "results": {
+        "D01": [
+          {
+            "label": "Component"
+          },
+          {
+            "label": "Featured"
+          },
+          {
+            "label": "Location"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "CONNECTS_TO"
+          },
+          {
+            "relationshipType": "LINKED_TO"
+          },
+          {
+            "relationshipType": "LOCATED_AT"
+          }
+        ],
+        "D03": [
+          {
+            "propertyKey": "active"
+          },
+          {
+            "propertyKey": "channel"
+          },
+          {
+            "propertyKey": "key"
+          },
+          {
+            "propertyKey": "mode"
+          },
+          {
+            "propertyKey": "name"
+          },
+          {
+            "propertyKey": "rank"
+          },
+          {
+            "propertyKey": "weight"
+          }
+        ],
+        "D04": [
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "active",
+            "propertyTypes": [
+              "BOOLEAN NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          }
+        ],
+        "D05": [
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "channel",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "weight",
+            "propertyTypes": [
+              "FLOAT NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LINKED_TO]",
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LOCATED_AT]",
+            "propertyName": "mode",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-4",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-5",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-6",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              }
+            ]
+          }
+        ],
+        "D06_default": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-4",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-5",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-6",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{\n  CONSTRAINT `phase0_component_key` FOR (`n`:`Component`) REQUIRE (`n`.`key`) IS UNIQUE\n}"
+          }
+        ],
+        "D08": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "NodeLabel"
+                ],
+                "properties": {
+                  "constraints": [
+                    "CONSTRAINT phase0_component_key FOR (n:Component) REQUIRE n.key IS UNIQUE"
+                  ],
+                  "label": "Component"
+                }
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "phase0_component_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ],
+            "owningConstraint": "phase0_component_key"
+          },
+          {
+            "name": "phase0_location_name",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Location"
+            ],
+            "properties": [
+              "name"
+            ],
+            "owningConstraint": null
+          }
+        ],
+        "D10": [
+          {
+            "name": "phase0_component_key",
+            "type": "NODE_PROPERTY_UNIQUENESS",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ]
+          }
+        ],
+        "D11": [
+          {
+            "ontology": null
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [
+              "Location"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "LOCATED_AT",
+            "target": [
+              "Location"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Location"
+            ],
+            "relationship": "LINKED_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "boltIdentities": [
+        {
+          "nodes": [
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-1",
+              "identity": -1,
+              "labels": [
+                "Component"
+              ],
+              "properties": {
+                "constraints": [
+                  "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                ],
+                "indexes": [],
+                "name": "Component"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-2",
+              "identity": -2,
+              "labels": [
+                "Featured"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Featured"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-3",
+              "identity": -3,
+              "labels": [
+                "Location"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [
+                  "name"
+                ],
+                "name": "Location"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-4",
+              "identity": -4,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-5",
+              "identity": -5,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-2",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-6",
+              "identity": -6,
+              "type": "LOCATED_AT",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-3",
+              "properties": {
+                "name": "LOCATED_AT"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-7",
+              "identity": -7,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-2",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-8",
+              "identity": -8,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-2",
+              "end": "4:rl-id:n-2",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-9",
+              "identity": -9,
+              "type": "LINKED_TO",
+              "start": "4:rl-id:n-3",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "LINKED_TO"
+              }
+            }
+          ]
+        }
+      ],
+      "sameOnEveryPath": true,
+      "differences": []
+    },
+    "schema-only and deleted tokens": {
+      "results": {
+        "D01": [
+          {
+            "label": "Component"
+          },
+          {
+            "label": "Dog"
+          },
+          {
+            "label": "Featured"
+          },
+          {
+            "label": "Location"
+          },
+          {
+            "label": "Person"
+          },
+          {
+            "label": "Robot"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "CONNECTS_TO"
+          },
+          {
+            "relationshipType": "KNOWS"
+          },
+          {
+            "relationshipType": "LINKED_TO"
+          },
+          {
+            "relationshipType": "LOCATED_AT"
+          }
+        ],
+        "D03": [
+          {
+            "propertyKey": "active"
+          },
+          {
+            "propertyKey": "channel"
+          },
+          {
+            "propertyKey": "key"
+          },
+          {
+            "propertyKey": "mode"
+          },
+          {
+            "propertyKey": "name"
+          },
+          {
+            "propertyKey": "rank"
+          },
+          {
+            "propertyKey": "weight"
+          }
+        ],
+        "D04": [
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "active",
+            "propertyTypes": [
+              "BOOLEAN NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Dog",
+            "nodeLabels": [
+              "Dog"
+            ],
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Person",
+            "nodeLabels": [
+              "Person"
+            ],
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "nodeType": ":Robot",
+            "nodeLabels": [
+              "Robot"
+            ],
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          }
+        ],
+        "D05": [
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "channel",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "weight",
+            "propertyTypes": [
+              "FLOAT NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "relType": "[:KNOWS]",
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LINKED_TO]",
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LOCATED_AT]",
+            "propertyName": "mode",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Dog"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Dog"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-4",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='probe_location_key', type='NODE PROPERTY EXISTENCE', schema=(:Location {key}) )"
+                  ],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-5",
+                "labels": [
+                  "Person"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Person"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-6",
+                "labels": [
+                  "Robot"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Robot"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-10",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-11",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-12",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-4",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-13",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-5",
+                "end": "4:rl-id:n-5",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-14",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-6",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-4",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              }
+            ]
+          }
+        ],
+        "D06_default": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Dog"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Dog"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-4",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='probe_location_key', type='NODE PROPERTY EXISTENCE', schema=(:Location {key}) )"
+                  ],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-5",
+                "labels": [
+                  "Person"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Person"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-6",
+                "labels": [
+                  "Robot"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Robot"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-10",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-11",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-12",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-4",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-13",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-5",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-14",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-5",
+                "end": "4:rl-id:n-5",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-15",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-6",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-16",
+                "type": "KNOWS",
+                "start": "4:rl-id:n-6",
+                "end": "4:rl-id:n-5",
+                "properties": {
+                  "name": "KNOWS"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-4",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{\n  CONSTRAINT `phase0_component_key` FOR (`n`:`Component`) REQUIRE (`n`.`key`) IS UNIQUE,\n  CONSTRAINT `probe_location_key` FOR (`n`:`Location`) REQUIRE (`n`.`key`) IS NOT NULL\n}"
+          }
+        ],
+        "D08": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "NodeLabel"
+                ],
+                "properties": {
+                  "constraints": [
+                    "CONSTRAINT phase0_component_key FOR (n:Component) REQUIRE n.key IS UNIQUE"
+                  ],
+                  "label": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "NodeLabel"
+                ],
+                "properties": {
+                  "constraints": [
+                    "CONSTRAINT probe_location_key FOR (n:Location) REQUIRE n.key IS NOT NULL"
+                  ],
+                  "label": "Location"
+                }
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "phase0_component_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ],
+            "owningConstraint": "phase0_component_key"
+          },
+          {
+            "name": "phase0_location_name",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Location"
+            ],
+            "properties": [
+              "name"
+            ],
+            "owningConstraint": null
+          },
+          {
+            "name": "probe_rel_weight",
+            "type": "RANGE",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": [
+              "CONNECTS_TO"
+            ],
+            "properties": [
+              "weight"
+            ],
+            "owningConstraint": null
+          },
+          {
+            "name": "probe_schema_only_label",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "SchemaOnly"
+            ],
+            "properties": [
+              "schemaOnlyKey"
+            ],
+            "owningConstraint": null
+          }
+        ],
+        "D10": [
+          {
+            "name": "phase0_component_key",
+            "type": "NODE_PROPERTY_UNIQUENESS",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ]
+          },
+          {
+            "name": "probe_location_key",
+            "type": "NODE_PROPERTY_EXISTENCE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Location"
+            ],
+            "properties": [
+              "key"
+            ]
+          }
+        ],
+        "D11": [
+          {
+            "ontology": null
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [
+              "Location"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [
+              "Person"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Dog"
+            ],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Robot"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "LOCATED_AT",
+            "target": [
+              "Location"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Location"
+            ],
+            "relationship": "LINKED_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Person"
+            ],
+            "relationship": "KNOWS",
+            "target": [
+              "Person"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Robot"
+            ],
+            "relationship": "KNOWS",
+            "target": [
+              "Dog"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "boltIdentities": [
+        {
+          "nodes": [
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-1",
+              "identity": -1,
+              "labels": [
+                "Component"
+              ],
+              "properties": {
+                "constraints": [
+                  "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                ],
+                "indexes": [],
+                "name": "Component"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-2",
+              "identity": -2,
+              "labels": [
+                "Dog"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Dog"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-3",
+              "identity": -3,
+              "labels": [
+                "Featured"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Featured"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-4",
+              "identity": -4,
+              "labels": [
+                "Location"
+              ],
+              "properties": {
+                "constraints": [
+                  "Constraint( name='probe_location_key', type='NODE PROPERTY EXISTENCE', schema=(:Location {key}) )"
+                ],
+                "indexes": [
+                  "name"
+                ],
+                "name": "Location"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-5",
+              "identity": -5,
+              "labels": [
+                "Person"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Person"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-6",
+              "identity": -6,
+              "labels": [
+                "Robot"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Robot"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-10",
+              "identity": -10,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-3",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-11",
+              "identity": -11,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-3",
+              "end": "4:rl-id:n-3",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-12",
+              "identity": -12,
+              "type": "LINKED_TO",
+              "start": "4:rl-id:n-4",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "LINKED_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-13",
+              "identity": -13,
+              "type": "KNOWS",
+              "start": "4:rl-id:n-5",
+              "end": "4:rl-id:n-5",
+              "properties": {
+                "name": "KNOWS"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-14",
+              "identity": -14,
+              "type": "KNOWS",
+              "start": "4:rl-id:n-6",
+              "end": "4:rl-id:n-2",
+              "properties": {
+                "name": "KNOWS"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-7",
+              "identity": -7,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-8",
+              "identity": -8,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-3",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-9",
+              "identity": -9,
+              "type": "LOCATED_AT",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-4",
+              "properties": {
+                "name": "LOCATED_AT"
+              }
+            }
+          ]
+        }
+      ],
+      "sameOnEveryPath": true,
+      "differences": []
+    },
+    "stored ontology, not applied": {
+      "results": {
+        "D01": [
+          {
+            "label": "Component"
+          },
+          {
+            "label": "Featured"
+          },
+          {
+            "label": "Location"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "CONNECTS_TO"
+          },
+          {
+            "relationshipType": "LINKED_TO"
+          },
+          {
+            "relationshipType": "LOCATED_AT"
+          }
+        ],
+        "D03": [
+          {
+            "propertyKey": "active"
+          },
+          {
+            "propertyKey": "channel"
+          },
+          {
+            "propertyKey": "key"
+          },
+          {
+            "propertyKey": "mode"
+          },
+          {
+            "propertyKey": "name"
+          },
+          {
+            "propertyKey": "rank"
+          },
+          {
+            "propertyKey": "weight"
+          }
+        ],
+        "D04": [
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": "",
+            "nodeLabels": [],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component",
+            "nodeLabels": [
+              "Component"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "active",
+            "propertyTypes": [
+              "BOOLEAN NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Component:Featured",
+            "nodeLabels": [
+              "Component",
+              "Featured"
+            ],
+            "propertyName": "rank",
+            "propertyTypes": [
+              "INTEGER NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "key",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "nodeType": ":Location",
+            "nodeLabels": [
+              "Location"
+            ],
+            "propertyName": "name",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          }
+        ],
+        "D05": [
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "channel",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          },
+          {
+            "relType": "[:CONNECTS_TO]",
+            "propertyName": "weight",
+            "propertyTypes": [
+              "FLOAT NOT NULL"
+            ],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LINKED_TO]",
+            "propertyName": null,
+            "propertyTypes": [],
+            "mandatory": false
+          },
+          {
+            "relType": "[:LOCATED_AT]",
+            "propertyName": "mode",
+            "propertyTypes": [
+              "STRING NOT NULL"
+            ],
+            "mandatory": true
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-4",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-5",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-6",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              }
+            ]
+          }
+        ],
+        "D06_default": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Component"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Component"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Featured"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Featured"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-3",
+                "labels": [
+                  "Location"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [
+                    "name"
+                  ],
+                  "name": "Location"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-4",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-5",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-6",
+                "type": "LOCATED_AT",
+                "start": "4:rl-id:n-1",
+                "end": "4:rl-id:n-3",
+                "properties": {
+                  "name": "LOCATED_AT"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-7",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-8",
+                "type": "CONNECTS_TO",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-2",
+                "properties": {
+                  "name": "CONNECTS_TO"
+                }
+              },
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-9",
+                "type": "LINKED_TO",
+                "start": "4:rl-id:n-3",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "LINKED_TO"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{\n  CONSTRAINT `phase0_component_key` FOR (`n`:`Component`) REQUIRE (`n`.`key`) IS UNIQUE\n}"
+          }
+        ],
+        "D08": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "NodeLabel"
+                ],
+                "properties": {
+                  "constraints": [
+                    "CONSTRAINT phase0_component_key FOR (n:Component) REQUIRE n.key IS UNIQUE"
+                  ],
+                  "label": "Component"
+                }
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "phase0_component_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ],
+            "owningConstraint": "phase0_component_key"
+          },
+          {
+            "name": "phase0_location_name",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Location"
+            ],
+            "properties": [
+              "name"
+            ],
+            "owningConstraint": null
+          }
+        ],
+        "D10": [
+          {
+            "name": "phase0_component_key",
+            "type": "NODE_PROPERTY_UNIQUENESS",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Component"
+            ],
+            "properties": [
+              "key"
+            ]
+          }
+        ],
+        "D11": [
+          {
+            "ontology": "{\"schema\":\"https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json\",\"version\":\"1\",\"id\":\"phase0\",\"description\":\"Phase 0 graph fixture\",\"nodes\":{\"component\":{\"labels\":{\"identifier\":\"Component\"},\"properties\":{\"key\":{\"type\":\"STRING\"},\"name\":{\"type\":\"STRING\"}},\"constraints\":{\"key_component_key\":{\"type\":\"KEY\",\"properties\":[\"key\"],\"name\":\"key_Component_key\"},\"exists_component_name\":{\"type\":\"EXISTS\",\"properties\":[\"name\"],\"name\":\"name_Component_exists\"}},\"extensions\":{\"custom\":{\"relateviz\":{\"shape\":\"rectangle\",\"caption\":\"{name}\",\"colour\":\"#8040C0\"},\"other_tool\":{\"retain\":true,\"nested\":[1,\"two\",{\"three\":false}]}}}},\"location\":{\"labels\":{\"identifier\":\"Location\"},\"properties\":{\"key\":{\"type\":\"STRING\"}},\"constraints\":{\"key_location_key\":{\"type\":\"KEY\",\"properties\":[\"key\"],\"name\":\"key_Location_key\"}}}},\"relationships\":{\"located_at\":{\"type\":\"LOCATED_AT\",\"from\":{\"node\":\"component\"},\"to\":{\"node\":\"location\"},\"properties\":{\"mode\":{\"type\":\"STRING\"}},\"extensions\":{\"custom\":{\"relateviz\":{\"lineStyle\":\"dotted\",\"caption\":\"LOCATED_AT ({mode})\"}}}}},\"extensions\":{\"custom\":{\"relateviz\":{\"formatVersion\":1,\"layout\":{\"physics\":true}}}}}"
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [
+              "Location"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component"
+            ],
+            "relationship": "LOCATED_AT",
+            "target": [
+              "Location"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 2
+          },
+          {
+            "source": [
+              "Component",
+              "Featured"
+            ],
+            "relationship": "CONNECTS_TO",
+            "target": [
+              "Component",
+              "Featured"
+            ],
+            "count": 1
+          },
+          {
+            "source": [
+              "Location"
+            ],
+            "relationship": "LINKED_TO",
+            "target": [
+              "Component"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "boltIdentities": [
+        {
+          "nodes": [
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-1",
+              "identity": -1,
+              "labels": [
+                "Component"
+              ],
+              "properties": {
+                "constraints": [
+                  "Constraint( name='phase0_component_key', type='NODE PROPERTY UNIQUENESS', schema=(:Component {key}) )"
+                ],
+                "indexes": [],
+                "name": "Component"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-2",
+              "identity": -2,
+              "labels": [
+                "Featured"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [],
+                "name": "Featured"
+              }
+            },
+            {
+              "kind": "node",
+              "elementId": "4:rl-id:n-3",
+              "identity": -3,
+              "labels": [
+                "Location"
+              ],
+              "properties": {
+                "constraints": [],
+                "indexes": [
+                  "name"
+                ],
+                "name": "Location"
+              }
+            }
+          ],
+          "relationships": [
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-4",
+              "identity": -4,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-5",
+              "identity": -5,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-2",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-6",
+              "identity": -6,
+              "type": "LOCATED_AT",
+              "start": "4:rl-id:n-1",
+              "end": "4:rl-id:n-3",
+              "properties": {
+                "name": "LOCATED_AT"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-7",
+              "identity": -7,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-2",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-8",
+              "identity": -8,
+              "type": "CONNECTS_TO",
+              "start": "4:rl-id:n-2",
+              "end": "4:rl-id:n-2",
+              "properties": {
+                "name": "CONNECTS_TO"
+              }
+            },
+            {
+              "kind": "relationship",
+              "elementId": "5:rl-id:r-9",
+              "identity": -9,
+              "type": "LINKED_TO",
+              "start": "4:rl-id:n-3",
+              "end": "4:rl-id:n-1",
+              "properties": {
+                "name": "LINKED_TO"
+              }
+            }
+          ]
+        }
+      ],
+      "sameOnEveryPath": true,
+      "differences": []
+    }
+  },
+  "identity": {
+    "direct": {
+      "http": {
+        "virtualNodeIds": [
+          {
+            "name": "Component",
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "virtualRelationshipIds": [
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-4",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-5",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LOCATED_AT",
+            "elementId": "5:rl-id:r-6",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-3"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-7",
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-8",
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LINKED_TO",
+            "elementId": "5:rl-id:r-9",
+            "start": "4:rl-id:n-3",
+            "end": "4:rl-id:n-1"
+          }
+        ],
+        "virtualIdFunctions": [
+          {
+            "name": "Component",
+            "id": -1,
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "id": -2,
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "id": -3,
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "graphTypeAsGraph": [
+          {
+            "nodes": [
+              {
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "NodeLabel"
+                ]
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "lookupVirtualNodesByElementId": {
+          "found": 0
+        },
+        "lookupVirtualRelationshipsByElementId": {
+          "found": 0
+        },
+        "storedNodeIds": [
+          {
+            "key": "a",
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "key": "f",
+            "id": 5,
+            "elementId": "4:rl-id:n5"
+          }
+        ],
+        "storedRelationshipIds": [
+          {
+            "id": 0,
+            "elementId": "5:rl-id:r0"
+          },
+          {
+            "id": 1,
+            "elementId": "5:rl-id:r1"
+          }
+        ],
+        "mutationProbes": {
+          "SET property on virtual node": {
+            "rows": 3,
+            "probeAfterSet": []
+          },
+          "SET label on virtual node": {
+            "status": 400,
+            "code": "42000",
+            "message": "Unable to load NODE"
+          },
+          "REMOVE property on virtual node": {
+            "rows": 3,
+            "nameAfterRemove": [
+              "Component",
+              "Featured",
+              "Location"
+            ]
+          },
+          "SET property on virtual relationship": {
+            "rows": 6,
+            "probeAfterSet": []
+          },
+          "DELETE virtual relationship": {
+            "rows": 6
+          },
+          "DETACH DELETE virtual node": {
+            "rows": 3
+          },
+          "DELETE virtual node": {
+            "rows": 3
+          },
+          "SET on graph type entity": {
+            "rows": 1
+          }
+        },
+        "countsBefore": {
+          "nodes": 6,
+          "relationships": 6
+        },
+        "countsAfter": {
+          "nodes": 6,
+          "relationships": 6
+        },
+        "probeResidue": {
+          "n": 0
+        },
+        "visualizationAfterProbes": {
+          "names": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        }
+      },
+      "bolt": {
+        "virtualNodeIds": [
+          {
+            "name": "Component",
+            "elementId": "4:rl-id:n-1",
+            "identity": -1
+          },
+          {
+            "name": "Featured",
+            "elementId": "4:rl-id:n-2",
+            "identity": -2
+          },
+          {
+            "name": "Location",
+            "elementId": "4:rl-id:n-3",
+            "identity": -3
+          }
+        ],
+        "virtualRelationshipIds": [
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-4",
+            "identity": -4,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-5",
+            "identity": -5,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LOCATED_AT",
+            "elementId": "5:rl-id:r-6",
+            "identity": -6,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-3"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-7",
+            "identity": -7,
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-8",
+            "identity": -8,
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LINKED_TO",
+            "elementId": "5:rl-id:r-9",
+            "identity": -9,
+            "start": "4:rl-id:n-3",
+            "end": "4:rl-id:n-1"
+          }
+        ],
+        "virtualIdFunctions": [
+          {
+            "name": "Component",
+            "id": -1,
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "id": -2,
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "id": -3,
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "graphTypeAsGraph": [
+          {
+            "nodes": [
+              {
+                "elementId": "4:rl-id:n-1",
+                "identity": -1,
+                "labels": [
+                  "NodeLabel"
+                ]
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "lookupVirtualNodesByElementId": {
+          "found": 0
+        },
+        "lookupVirtualRelationshipsByElementId": {
+          "found": 0
+        },
+        "storedNodeIds": [
+          {
+            "key": "a",
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "key": "f",
+            "id": 5,
+            "elementId": "4:rl-id:n5"
+          }
+        ],
+        "storedRelationshipIds": [
+          {
+            "id": 0,
+            "elementId": "5:rl-id:r0"
+          },
+          {
+            "id": 1,
+            "elementId": "5:rl-id:r1"
+          }
+        ]
+      },
+      "boltProtocol": 5.4
+    },
+    "embedded": {
+      "http": {
+        "virtualNodeIds": [
+          {
+            "name": "Component",
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "virtualRelationshipIds": [
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-4",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-5",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LOCATED_AT",
+            "elementId": "5:rl-id:r-6",
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-3"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-7",
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-8",
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LINKED_TO",
+            "elementId": "5:rl-id:r-9",
+            "start": "4:rl-id:n-3",
+            "end": "4:rl-id:n-1"
+          }
+        ],
+        "virtualIdFunctions": [
+          {
+            "name": "Component",
+            "id": -1,
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "id": -2,
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "id": -3,
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "graphTypeAsGraph": [
+          {
+            "nodes": [
+              {
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "NodeLabel"
+                ]
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "lookupVirtualNodesByElementId": {
+          "found": 0
+        },
+        "lookupVirtualRelationshipsByElementId": {
+          "found": 0
+        },
+        "storedNodeIds": [
+          {
+            "key": "a",
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "key": "f",
+            "id": 5,
+            "elementId": "4:rl-id:n5"
+          }
+        ],
+        "storedRelationshipIds": [
+          {
+            "id": 0,
+            "elementId": "5:rl-id:r0"
+          },
+          {
+            "id": 1,
+            "elementId": "5:rl-id:r1"
+          }
+        ],
+        "mutationProbes": {
+          "SET property on virtual node": {
+            "rows": 3,
+            "probeAfterSet": []
+          },
+          "SET label on virtual node": {
+            "status": 400,
+            "code": "42000",
+            "message": "Unable to load NODE"
+          },
+          "REMOVE property on virtual node": {
+            "rows": 3,
+            "nameAfterRemove": [
+              "Component",
+              "Featured",
+              "Location"
+            ]
+          },
+          "SET property on virtual relationship": {
+            "rows": 6,
+            "probeAfterSet": []
+          },
+          "DELETE virtual relationship": {
+            "rows": 6
+          },
+          "DETACH DELETE virtual node": {
+            "rows": 3
+          },
+          "DELETE virtual node": {
+            "rows": 3
+          },
+          "SET on graph type entity": {
+            "rows": 1
+          }
+        },
+        "countsBefore": {
+          "nodes": 6,
+          "relationships": 6
+        },
+        "countsAfter": {
+          "nodes": 6,
+          "relationships": 6
+        },
+        "probeResidue": {
+          "n": 0
+        },
+        "visualizationAfterProbes": {
+          "names": [
+            "Component",
+            "Featured",
+            "Location"
+          ]
+        }
+      },
+      "bolt": {
+        "virtualNodeIds": [
+          {
+            "name": "Component",
+            "elementId": "4:rl-id:n-1",
+            "identity": -1
+          },
+          {
+            "name": "Featured",
+            "elementId": "4:rl-id:n-2",
+            "identity": -2
+          },
+          {
+            "name": "Location",
+            "elementId": "4:rl-id:n-3",
+            "identity": -3
+          }
+        ],
+        "virtualRelationshipIds": [
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-4",
+            "identity": -4,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-5",
+            "identity": -5,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LOCATED_AT",
+            "elementId": "5:rl-id:r-6",
+            "identity": -6,
+            "start": "4:rl-id:n-1",
+            "end": "4:rl-id:n-3"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-7",
+            "identity": -7,
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-1"
+          },
+          {
+            "name": "CONNECTS_TO",
+            "elementId": "5:rl-id:r-8",
+            "identity": -8,
+            "start": "4:rl-id:n-2",
+            "end": "4:rl-id:n-2"
+          },
+          {
+            "name": "LINKED_TO",
+            "elementId": "5:rl-id:r-9",
+            "identity": -9,
+            "start": "4:rl-id:n-3",
+            "end": "4:rl-id:n-1"
+          }
+        ],
+        "virtualIdFunctions": [
+          {
+            "name": "Component",
+            "id": -1,
+            "elementId": "4:rl-id:n-1"
+          },
+          {
+            "name": "Featured",
+            "id": -2,
+            "elementId": "4:rl-id:n-2"
+          },
+          {
+            "name": "Location",
+            "id": -3,
+            "elementId": "4:rl-id:n-3"
+          }
+        ],
+        "graphTypeAsGraph": [
+          {
+            "nodes": [
+              {
+                "elementId": "4:rl-id:n-1",
+                "identity": -1,
+                "labels": [
+                  "NodeLabel"
+                ]
+              }
+            ],
+            "relationships": []
+          }
+        ],
+        "lookupVirtualNodesByElementId": {
+          "found": 0
+        },
+        "lookupVirtualRelationshipsByElementId": {
+          "found": 0
+        },
+        "storedNodeIds": [
+          {
+            "key": "a",
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "key": "f",
+            "id": 5,
+            "elementId": "4:rl-id:n5"
+          }
+        ],
+        "storedRelationshipIds": [
+          {
+            "id": 0,
+            "elementId": "5:rl-id:r0"
+          },
+          {
+            "id": 1,
+            "elementId": "5:rl-id:r1"
+          }
+        ]
+      },
+      "boltProtocol": 5.4
+    },
+    "elementIdSpelling": {
+      "http": {
+        "ids": [
+          {
+            "i": 0,
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "i": 7,
+            "id": 7,
+            "elementId": "4:rl-id:n7"
+          },
+          {
+            "i": 10,
+            "id": 10,
+            "elementId": "4:rl-id:n10"
+          }
+        ],
+        "plainForm": [
+          {
+            "i": 7
+          }
+        ],
+        "lengthPrefixedForm": []
+      },
+      "bolt": {
+        "ids": [
+          {
+            "i": 0,
+            "id": 0,
+            "elementId": "4:rl-id:n0"
+          },
+          {
+            "i": 7,
+            "id": 7,
+            "elementId": "4:rl-id:n7"
+          },
+          {
+            "i": 10,
+            "id": 10,
+            "elementId": "4:rl-id:n10"
+          }
+        ],
+        "plainForm": [
+          {
+            "i": 7
+          }
+        ],
+        "lengthPrefixedForm": []
+      },
+      "boltProtocol": 5.4
+    },
+    "idReuse": {
+      "deleted": "+----+\n| id |\n+----+\n| 1  |\n+----+",
+      "createdAfterReopen": "+----+--------------+\n| id | elementId    |\n+----+--------------+\n| 2  | \"4:rl-id:n2\" |\n+----+--------------+"
+    }
+  },
+  "vaults": {
+    "firstOpenWithoutCodec": {
+      "refused": "schema-sources: cannot open WORKDIR/vault-fresh: storage error: ambiguous legacy storage role at WORKDIR/vault-fresh; explicit offline migration required"
+    },
+    "firstOpenReadOnly": {
+      "refused": "schema-sources: cannot open WORKDIR/vault-fresh: storage error: read-only open requires an existing database at WORKDIR/vault-fresh"
+    },
+    "firstOpenWritable": {
+      "http": {
+        "D01": [
+          {
+            "label": "Author"
+          },
+          {
+            "label": "Book"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "WRITTEN_BY"
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Author"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Author"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Book"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Book"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-3",
+                "type": "WRITTEN_BY",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "WRITTEN_BY"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{}"
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          }
+        ],
+        "D10": [],
+        "D11": [
+          {
+            "ontology": null
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Author"
+            ],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Book"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Book"
+            ],
+            "relationship": "WRITTEN_BY",
+            "target": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "writeOutsideGeneratedType": [
+          {
+            "title": "Children of Dune"
+          }
+        ],
+        "writeWithoutKey": [
+          {
+            "ok": 1
+          }
+        ],
+        "ontologySet": [],
+        "ontologyDrop": []
+      },
+      "bolt": {
+        "D01": [
+          {
+            "label": "Author"
+          },
+          {
+            "label": "Book"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "WRITTEN_BY"
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "identity": -1,
+                "labels": [
+                  "Author"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Author"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "identity": -2,
+                "labels": [
+                  "Book"
+                ],
+                "properties": {
+                  "constraints": [],
+                  "indexes": [],
+                  "name": "Book"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-3",
+                "identity": -3,
+                "type": "WRITTEN_BY",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "WRITTEN_BY"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{}"
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          }
+        ],
+        "D10": [],
+        "D11": [
+          {
+            "ontology": null
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Book"
+            ],
+            "count": 3
+          },
+          {
+            "labels": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Book"
+            ],
+            "relationship": "WRITTEN_BY",
+            "target": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "writeOutsideGeneratedType": [
+          {
+            "title": "Children of Dune"
+          }
+        ],
+        "writeWithoutKey": [
+          {
+            "ok": 1
+          }
+        ],
+        "ontologySet": [],
+        "ontologyDrop": []
+      },
+      "boltProtocol": 5.4
+    },
+    "filesBefore": [
+      "Author/",
+      "Author/Frank Herbert.md",
+      "Book/",
+      "Book/Dune.md"
+    ],
+    "filesAfterWritableSession": [
+      ".relate/",
+      ".relate/manifest.json",
+      ".relate/wal/",
+      ".relate/wal/.relate.lock",
+      ".relate/wal/.relate.writer",
+      ".relate/wal/00000001.log",
+      ".relate/wal/00000002.log",
+      ".relate/wal/00000003.log",
+      ".relate/wal/00000004.log",
+      ".relate/wal/00000005.log",
+      ".relate/wal/00000006.log",
+      ".relate/wal/00000007.log",
+      ".relate/wal/00000008.log",
+      ".relate/wal/00000009.log",
+      ".relate.lock",
+      ".relate.writer",
+      "Author/",
+      "Author/Frank Herbert.md",
+      "Book/",
+      "Book/Dune.md"
+    ],
+    "nextCliOpen": {
+      "status": 1,
+      "stdout": "+------------+------------------------------------------------------+\n| labels     | properties                                           |\n+------------+------------------------------------------------------+\n| [\"Author\"] | {name: \"Frank Herbert\"}                              |\n| [\"Book\"]   | {body: \"A desert novel.\", title: \"Dune\", year: 1965} |\n| [\"Book\"]   | {pages: 444, title: \"Children of Dune\"}              |\n| [\"Book\"]   | {}                                                   |\n| [\"Book\"]   | {pages: 444, title: \"Children of Dune\"}              |\n| [\"Book\"]   | {}                                                   |\n+------------+------------------------------------------------------+",
+      "error": "Error: final checkpoint failed: storage error: markdown vault: node 2 of label Book has no 'name' property; the markdown vault requires a non-null unique 'name' on :Book; pin another property by declaring key: true on the :Book node type in the vault's committed ontology file (ontology.yaml or ontology.json at the vault root, or the file relate.yaml's markdown.ontology names)",
+      "filesAfter": [
+        ".relate.lock",
+        ".relate.writer",
+        "Author/",
+        "Author/Frank Herbert.md",
+        "Book/",
+        "Book/Dune.md"
+      ]
+    },
+    "reopenWithoutCodec": {
+      "opened": true
+    },
+    "committedOntology": {
+      "http": {
+        "D01": [
+          {
+            "label": "Author"
+          },
+          {
+            "label": "Book"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "WRITTEN_BY"
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "labels": [
+                  "Author"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='constraint_62bdb14', type='NODE PROPERTY TYPE', schema=(:Author {name}) )",
+                    "Constraint( name='name_Author_key', type='NODE KEY', schema=(:Author {name}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Author"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "labels": [
+                  "Book"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='constraint_9c6cba26', type='NODE PROPERTY TYPE', schema=(:Book {title}) )",
+                    "Constraint( name='title_Book_key', type='NODE KEY', schema=(:Book {title}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Book"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-3",
+                "type": "WRITTEN_BY",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "WRITTEN_BY"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{\n  (:`Author` => {`name` :: STRING}),\n  (:`Book` => {`title` :: STRING}),\n  (:`Book` =>)-[:`WRITTEN_BY` =>]->(:`Author` =>),\n  CONSTRAINT `name_Author_key` FOR (`n`:`Author` =>) REQUIRE (`n`.`name`) IS KEY,\n  CONSTRAINT `title_Book_key` FOR (`n`:`Book` =>) REQUIRE (`n`.`title`) IS KEY\n}"
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "name_Author_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ],
+            "owningConstraint": "name_Author_key"
+          },
+          {
+            "name": "title_Book_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ],
+            "owningConstraint": "title_Book_key"
+          }
+        ],
+        "D10": [
+          {
+            "name": "constraint_62bdb14",
+            "type": "NODE_PROPERTY_TYPE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ]
+          },
+          {
+            "name": "constraint_9c6cba26",
+            "type": "NODE_PROPERTY_TYPE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ]
+          },
+          {
+            "name": "constraint_a9469c8f",
+            "type": "RELATIONSHIP_TARGET_LABEL",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": [
+              "WRITTEN_BY"
+            ],
+            "properties": null
+          },
+          {
+            "name": "constraint_cb4edab6",
+            "type": "RELATIONSHIP_SOURCE_LABEL",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": [
+              "WRITTEN_BY"
+            ],
+            "properties": null
+          },
+          {
+            "name": "name_Author_key",
+            "type": "NODE_KEY",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ]
+          },
+          {
+            "name": "title_Book_key",
+            "type": "NODE_KEY",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ]
+          }
+        ],
+        "D11": [
+          {
+            "ontology": "{\"schema\":\"https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json\",\"version\":\"1\",\"id\":\"vault\",\"nodes\":{\"book\":{\"labels\":{\"identifier\":\"Book\"},\"properties\":{\"title\":{\"type\":\"STRING\"}},\"constraints\":{\"key_book_title\":{\"type\":\"KEY\",\"properties\":[\"title\"],\"name\":\"title_Book_key\"}}},\"author\":{\"labels\":{\"identifier\":\"Author\"},\"properties\":{\"name\":{\"type\":\"STRING\"}},\"constraints\":{\"key_author_name\":{\"type\":\"KEY\",\"properties\":[\"name\"],\"name\":\"name_Author_key\"}}}},\"relationships\":{\"written_by\":{\"type\":\"WRITTEN_BY\",\"from\":{\"node\":\"book\"},\"to\":{\"node\":\"author\"}}}}"
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Author"
+            ],
+            "count": 1
+          },
+          {
+            "labels": [
+              "Book"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Book"
+            ],
+            "relationship": "WRITTEN_BY",
+            "target": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "writeOutsideGeneratedType": [
+          {
+            "title": "Children of Dune"
+          }
+        ],
+        "writeWithoutKey": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: ConstraintValidationFailed: `title_Book_key` requires properties"
+        },
+        "ontologySet": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: CommittedOntologyImmutable: the store's ontology document comes from the committed ontology file (ADR-0649); edit the file and reopen"
+        },
+        "ontologyDrop": {
+          "status": 400,
+          "code": "42000",
+          "message": "semantic error: CommittedOntologyImmutable: the store's ontology document comes from the committed ontology file (ADR-0649); edit the file and reopen"
+        },
+        "ontologyGetAfter": [
+          {
+            "absent": false
+          }
+        ]
+      },
+      "bolt": {
+        "D01": [
+          {
+            "label": "Author"
+          },
+          {
+            "label": "Book"
+          }
+        ],
+        "D02": [
+          {
+            "relationshipType": "WRITTEN_BY"
+          }
+        ],
+        "D06": [
+          {
+            "nodes": [
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-1",
+                "identity": -1,
+                "labels": [
+                  "Author"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='constraint_62bdb14', type='NODE PROPERTY TYPE', schema=(:Author {name}) )",
+                    "Constraint( name='name_Author_key', type='NODE KEY', schema=(:Author {name}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Author"
+                }
+              },
+              {
+                "kind": "node",
+                "elementId": "4:rl-id:n-2",
+                "identity": -2,
+                "labels": [
+                  "Book"
+                ],
+                "properties": {
+                  "constraints": [
+                    "Constraint( name='constraint_9c6cba26', type='NODE PROPERTY TYPE', schema=(:Book {title}) )",
+                    "Constraint( name='title_Book_key', type='NODE KEY', schema=(:Book {title}) )"
+                  ],
+                  "indexes": [],
+                  "name": "Book"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "kind": "relationship",
+                "elementId": "5:rl-id:r-3",
+                "identity": -3,
+                "type": "WRITTEN_BY",
+                "start": "4:rl-id:n-2",
+                "end": "4:rl-id:n-1",
+                "properties": {
+                  "name": "WRITTEN_BY"
+                }
+              }
+            ]
+          }
+        ],
+        "D07": [
+          {
+            "specification": "{\n  (:`Author` => {`name` :: STRING}),\n  (:`Book` => {`title` :: STRING}),\n  (:`Book` =>)-[:`WRITTEN_BY` =>]->(:`Author` =>),\n  CONSTRAINT `name_Author_key` FOR (`n`:`Author` =>) REQUIRE (`n`.`name`) IS KEY,\n  CONSTRAINT `title_Book_key` FOR (`n`:`Book` =>) REQUIRE (`n`.`title`) IS KEY\n}"
+          }
+        ],
+        "D09": [
+          {
+            "name": "index_1b9dcc97",
+            "type": "LOOKUP",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "index_460996c0",
+            "type": "LOOKUP",
+            "entityType": "NODE",
+            "labelsOrTypes": null,
+            "properties": null,
+            "owningConstraint": null
+          },
+          {
+            "name": "name_Author_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ],
+            "owningConstraint": "name_Author_key"
+          },
+          {
+            "name": "title_Book_key",
+            "type": "RANGE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ],
+            "owningConstraint": "title_Book_key"
+          }
+        ],
+        "D10": [
+          {
+            "name": "constraint_62bdb14",
+            "type": "NODE_PROPERTY_TYPE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ]
+          },
+          {
+            "name": "constraint_9c6cba26",
+            "type": "NODE_PROPERTY_TYPE",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ]
+          },
+          {
+            "name": "constraint_a9469c8f",
+            "type": "RELATIONSHIP_TARGET_LABEL",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": [
+              "WRITTEN_BY"
+            ],
+            "properties": null
+          },
+          {
+            "name": "constraint_cb4edab6",
+            "type": "RELATIONSHIP_SOURCE_LABEL",
+            "entityType": "RELATIONSHIP",
+            "labelsOrTypes": [
+              "WRITTEN_BY"
+            ],
+            "properties": null
+          },
+          {
+            "name": "name_Author_key",
+            "type": "NODE_KEY",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Author"
+            ],
+            "properties": [
+              "name"
+            ]
+          },
+          {
+            "name": "title_Book_key",
+            "type": "NODE_KEY",
+            "entityType": "NODE",
+            "labelsOrTypes": [
+              "Book"
+            ],
+            "properties": [
+              "title"
+            ]
+          }
+        ],
+        "D11": [
+          {
+            "ontology": "{\"schema\":\"https://neo4j.com/docs/ontology-graph-spec/1.1.0/schema.json\",\"version\":\"1\",\"id\":\"vault\",\"nodes\":{\"book\":{\"labels\":{\"identifier\":\"Book\"},\"properties\":{\"title\":{\"type\":\"STRING\"}},\"constraints\":{\"key_book_title\":{\"type\":\"KEY\",\"properties\":[\"title\"],\"name\":\"title_Book_key\"}}},\"author\":{\"labels\":{\"identifier\":\"Author\"},\"properties\":{\"name\":{\"type\":\"STRING\"}},\"constraints\":{\"key_author_name\":{\"type\":\"KEY\",\"properties\":[\"name\"],\"name\":\"name_Author_key\"}}}},\"relationships\":{\"written_by\":{\"type\":\"WRITTEN_BY\",\"from\":{\"node\":\"book\"},\"to\":{\"node\":\"author\"}}}}"
+          }
+        ],
+        "D12": [
+          {
+            "labels": [
+              "Book"
+            ],
+            "count": 2
+          },
+          {
+            "labels": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "D13": [
+          {
+            "source": [
+              "Book"
+            ],
+            "relationship": "WRITTEN_BY",
+            "target": [
+              "Author"
+            ],
+            "count": 1
+          }
+        ],
+        "writeOutsideGeneratedType": {
+          "code": "Neo.ClientError.Schema.ConstraintValidationFailed",
+          "message": "semantic error: ConstraintValidationFailed: `title_Book_key` uniqueness"
+        },
+        "writeWithoutKey": {
+          "code": "Neo.ClientError.Statement.SemanticError",
+          "message": "semantic error: ConstraintValidationFailed: `title_Book_key` requires properties"
+        },
+        "ontologySet": {
+          "code": "Neo.ClientError.Statement.SemanticError",
+          "message": "semantic error: CommittedOntologyImmutable: the store's ontology document comes from the committed ontology file (ADR-0649); edit the file and reopen"
+        },
+        "ontologyDrop": {
+          "code": "Neo.ClientError.Statement.SemanticError",
+          "message": "semantic error: CommittedOntologyImmutable: the store's ontology document comes from the committed ontology file (ADR-0649); edit the file and reopen"
+        },
+        "ontologyGetAfter": [
+          {
+            "absent": false
+          }
+        ]
+      },
+      "boltProtocol": 5.4
+    },
+    "committedOntologyNextCliOpen": {
+      "status": 0,
+      "stdout": "+------------+------------------------------------------------------+\n| labels     | properties                                           |\n+------------+------------------------------------------------------+\n| [\"Author\"] | {name: \"Frank Herbert\"}                              |\n| [\"Book\"]   | {body: \"A desert novel.\", title: \"Dune\", year: 1965} |\n| [\"Book\"]   | {pages: 444, title: \"Children of Dune\"}              |\n+------------+------------------------------------------------------+",
+      "error": "",
+      "filesAfter": [
+        ".relate.lock",
+        ".relate.writer",
+        "Author/",
+        "Author/Frank Herbert.md",
+        "Author/index.md",
+        "Book/",
+        "Book/Children of Dune.md",
+        "Book/Dune.md",
+        "Book/index.md",
+        "index.md",
+        "log.md",
+        "ontology.json"
+      ]
+    },
+    "committedOntologyFileUnchanged": true
+  }
+}

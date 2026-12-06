@@ -22,8 +22,16 @@ relationships that schema procedures return apart from stored data.
 Phase 0 found that both transports return the same element ID strings, that
 `elementId()` lookups return the same entities, and that the legacy numeric
 `id()` is not unique across nodes and relationships. Element IDs survived
-closing and reopening a store, and a deleted node's ID was not reused in
-one experiment, but nothing documents either as a guarantee. Virtual
+closing and reopening a store, and a deleted node's ID was not reused.
+Relate documents that numeric IDs are never reused (Relate
+[ADR-0165](https://github.com/relatedb/relate/blob/main/docs/adr/0165-info-command.md)), and a delete followed by a reopen
+confirmed it ([issue #16](https://github.com/zafnz/relateviz/issues/16)).
+The element ID text is not stable across releases: its form changed before
+v1.5.0 and the old form stopped resolving
+([ADR-0554](https://github.com/relatedb/relate/blob/main/docs/adr/0554-dash-bearing-element-id-segment.md)), and a proposed
+change, not in the tested revision, would change it again and calls
+element IDs opaque to clients
+([ADR-0698](https://github.com/relatedb/relate/blob/main/docs/adr/0698-sortable-element-id.md)). Virtual
 entities use IDs in the same format that match no stored entity (G01, G02,
 G04 in [RESULTS.md](../../phase0/RESULTS.md)).
 
@@ -58,7 +66,15 @@ with start and end IDs.
 
 An entity is virtual if the query that produced it is a schema query. The
 application records this when it runs the query, and virtual entities are
-never offered for data editing or looked up by ID.
+never offered for data editing or looked up by ID. Their IDs are unique
+only within one result: Relate gives virtual entities negative numeric IDs
+and each schema query numbers its own from −1, so the same element ID names
+different virtual entities in different results. Virtual entities are
+therefore never merged by ID with stored entities or with virtual entities
+from another result. They cannot be edited either: Relate accepts property
+`SET` and `REMOVE` and `DELETE` on them and silently does nothing, so an
+edit would appear to succeed
+([issue #16](https://github.com/zafnz/relateviz/issues/16)).
 
 ## Alternatives
 
@@ -66,8 +82,11 @@ never offered for data editing or looked up by ID.
   both a node and a relationship.
 - **Identity from a key property.** Arbitrary databases have no agreed key,
   and relationships usually have none.
-- **Detect virtual entities from the ID format.** Negative-looking IDs were
-  observed, but the format is undocumented and could change.
+- **Detect virtual entities from the ID format.** Relate documents negative
+  numeric IDs for virtual entities, but the element ID text is opaque, and
+  the proposed element ID change would give a negative ID no element ID at
+  all ([ADR-0698](https://github.com/relatedb/relate/blob/main/docs/adr/0698-sortable-element-id.md)). The producing query
+  is a signal that does not depend on either.
 - **Persist element IDs to restore a view later.** Works in testing, but
   rests on behaviour that is not guaranteed.
 

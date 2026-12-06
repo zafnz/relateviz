@@ -1,0 +1,40 @@
+Relate v1.5.1
+
+$ relate --database VAULT --snapshot-format markdown MATCH (n) RETURN labels(n) AS labels, properties(n) AS properties
++----------+----------------+
+| labels   | properties     |
++----------+----------------+
+| ["Book"] | {name: "Dune"} |
++----------+----------------+
+exit 0
+
+$ relate --database VAULT CREATE (:Book {pages: 1}) RETURN 1 AS created
++---------+
+| created |
++---------+
+| 1       |
++---------+
+Error: final checkpoint failed: storage error: markdown vault: node 2 of label Book has no 'name' property; the markdown vault requires a non-null unique 'name' on :Book; pin another property by declaring key: true on the :Book node type in the vault's committed ontology file (ontology.yaml or ontology.json at the vault root, or the file relate.yaml's markdown.ontology names)
+exit 1
+
+$ relate --database VAULT MATCH (n) RETURN labels(n) AS labels, properties(n) AS properties
++----------+----------------+
+| labels   | properties     |
++----------+----------------+
+| ["Book"] | {name: "Dune"} |
+| ["Book"] | {pages: 1}     |
++----------+----------------+
+Error: final checkpoint failed: storage error: markdown vault: node 2 of label Book has no 'name' property; the markdown vault requires a non-null unique 'name' on :Book; pin another property by declaring key: true on the :Book node type in the vault's committed ontology file (ontology.yaml or ontology.json at the vault root, or the file relate.yaml's markdown.ontology names)
+exit 1
+
+notes on disk: ./Book/Dune.md 
+
+$ relate --database VAULT MATCH (b:Book) WHERE b.name IS NULL DELETE b RETURN count(*) AS deleted
++---------+
+| deleted |
++---------+
+| 1       |
++---------+
+exit 0
+
+notes on disk: ./Book/Dune.md ./Book/index.md ./index.md ./log.md 

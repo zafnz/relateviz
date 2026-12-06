@@ -122,6 +122,12 @@ Changes follow the same separation:
 - **Keep the ontology in step when the graph type is changed directly.**
   The two do not map one-to-one, so the application would be inventing
   ontology content.
+- **Support Markdown vault stores in V2.** Opening a vault for the first
+  time writes Relate's files into the user's notes folder. Edits reach the
+  notes only at a checkpoint, which RelateViz does not take on exit
+  ([ADR-0006](0006-process-lifecycle.md)). A write that leaves a node
+  without its key can make every later checkpoint fail
+  ([issue #32](https://github.com/zafnz/relateviz/issues/32)).
 
 ## Consequences
 
@@ -133,6 +139,17 @@ Applying an ontology is potentially destructive and cannot be previewed by
 the database. The confirmation step and the comparison with existing
 constraints are the only safeguards, alongside the advice in
 `docs/PROJECT.md` to back up first.
+
+Markdown vault stores are not supported in V2 (agreed with the maintainers,
+December 2026, [issue #16](https://github.com/zafnz/relateviz/issues/16)).
+RelateViz does not offer the option that initialises a vault, and vaults
+are neither tested nor documented. A vault that another program has already
+initialised opens like any directory store. If it has a committed ontology
+file, that file is enforced and the ontology cannot be stored or dropped
+([ADR-0649](https://github.com/relatedb/relate/blob/main/docs/adr/0649-vault-committed-ontology-file.md));
+the V4 and V5 designs cover that case
+([issue #18](https://github.com/zafnz/relateviz/issues/18),
+[issue #19](https://github.com/zafnz/relateviz/issues/19)).
 
 The "previous document" is held only for the session. After a failed apply
 in an earlier session, the application can show the mismatch but cannot

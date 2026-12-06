@@ -1,0 +1,15 @@
+Relate source: github.com/relatedb/relate at 682272563ce1a125d546cf79f102530ffff7ea70 (2026-12-06), workspace version 1.5.1
+Reference CLI: Relate v1.5.1, built from that commit
+Relate ADR-0743 implementation: 08861272 2026-12-01 fix(http): bind typed request parameters as the Cypher types their tags name (REL8-2534, ADR-0743) (#1077)
+  ancestor of the pinned commit: yes
+  in tag v1.5.0: no
+  tags containing it: (none means untagged)
+Relate releases: RELEASING.md — the release workflow bumps versions on main and tags that commit; no release branches exist.
+neo4j-driver: 5.28.3, Node v26.14.0
+Rust: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+
+Minimal reproduction of the vector() discrepancy (Relate ADR-0706: every coordinate kind stays exact):
+$ relate query --json "RETURN vector([9007199254740993], 1, INTEGER) AS v"
+{"data":[{"v":{"type":"INTEGER","dim":1,"values":[9007199254740992]}}]
+$ relate query --json "RETURN toIntegerList(vector([9007199254740993, 9223372036854775807], 2, INTEGER)) AS c"
+{"data":[{"c":[9007199254740992,9223372036854775807]}]

@@ -1,0 +1,3204 @@
+{
+  "driver": "5.28.3",
+  "node": "v26.14.0",
+  "targets": {
+    "direct": {
+      "bolt": {
+        "protocolVersion": 5.4,
+        "agent": "Relate/1.5.1"
+      },
+      "verdicts": {
+        "1 integer above 2^53 exact (result, parameter, stored)": true,
+        "1 2^63 rejected before sending, same error on both": true,
+        "2 BigInt 1 is Integer, Number 1 is Float (parameter and stored)": true,
+        "3 NaN, Infinity, -Infinity and -0 round-trip (parameter and stored)": true,
+        "4 every temporal type: same on both transports, typed parameters stored with their type": true,
+        "4 sub-second and negative durations: same on both, stored as DURATION": true,
+        "4 2D and 3D points (cartesian, WGS-84): same on both, stored as POINT": true,
+        "5 UUID in a result: HTTP typed UUID, Bolt plain string": true,
+        "5 vector in a result: HTTP typed Vector, Bolt plain string": true,
+        "5 byte array: Bolt only, read-only (cannot be stored); HTTP cannot send one": true,
+        "ADR-0743: typed Integer/Float payloads must be strings": true,
+        "ADR-0743: only NaN, Infinity, -Infinity as non-finite spellings": true,
+        "driver: out-of-range BigInt is wrapped silently (needs the shared check)": true,
+        "driver: -0 round-trips": true,
+        "upstream: vector([9007199254740993], .., INT64) keeps the integer exactly": false
+      },
+      "results": {
+        "bigLiteral": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\""
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\""
+            }
+          }
+        },
+        "bigParam": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "$type": "Integer",
+                "_value": "9007199254740993"
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "js": "bigint",
+                "value": "9007199254740993n"
+              }
+            }
+          }
+        },
+        "bigStored": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "$type": "Integer",
+                "_value": "9007199254740993"
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "js": "bigint",
+                "value": "9007199254740993n"
+              }
+            }
+          }
+        },
+        "int64Limits": {
+          "http": {
+            "ok": {
+              "max": {
+                "value": "\"9223372036854775807n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "9223372036854775807"
+                }
+              },
+              "min": {
+                "value": "\"-9223372036854775808n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "-9223372036854775808"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "max": {
+                "value": "\"9223372036854775807n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                }
+              },
+              "min": {
+                "value": "\"-9223372036854775808n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "-9223372036854775808n"
+                }
+              }
+            }
+          }
+        },
+        "outOfRangeShared": {
+          "http": {
+            "ok": {
+              "9223372036854775808": "RangeError: parameter $.v: integer 9223372036854775808 is outside the signed 64-bit range",
+              "-9223372036854775809": "RangeError: parameter $.v: integer -9223372036854775809 is outside the signed 64-bit range"
+            }
+          },
+          "bolt": {
+            "ok": {
+              "9223372036854775808": "RangeError: parameter $.v: integer 9223372036854775808 is outside the signed 64-bit range",
+              "-9223372036854775809": "RangeError: parameter $.v: integer -9223372036854775809 is outside the signed 64-bit range"
+            }
+          }
+        },
+        "intVersusFloat": {
+          "http": {
+            "ok": {
+              "bigint1": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "1"
+                }
+              },
+              "number1": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "$type": "Float",
+                  "_value": "1.0"
+                }
+              },
+              "bigint1Stored": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "1"
+                }
+              },
+              "number1Stored": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "$type": "Float",
+                  "_value": "1.0"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "bigint1": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "1n"
+                }
+              },
+              "number1": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "js": "number",
+                  "value": "1"
+                }
+              },
+              "bigint1Stored": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "1n"
+                }
+              },
+              "number1Stored": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "js": "number",
+                  "value": "1"
+                }
+              }
+            }
+          }
+        },
+        "specialFloats": {
+          "http": {
+            "ok": {
+              "NaN": {
+                "param": "\"NaN\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"NaN\"",
+                "stored": {
+                  "value": "\"NaN\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "NaN"
+                  }
+                }
+              },
+              "Infinity": {
+                "param": "\"Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "0",
+                "stored": {
+                  "value": "\"Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "Infinity"
+                  }
+                }
+              },
+              "-Infinity": {
+                "param": "\"-Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-0\"",
+                "stored": {
+                  "value": "\"-Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "-Infinity"
+                  }
+                }
+              },
+              "-0": {
+                "param": "\"-0\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-Infinity\"",
+                "stored": {
+                  "value": "\"-0\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "-0.0"
+                  }
+                }
+              },
+              "literals": "[\"NaN\",\"Infinity\",\"-Infinity\",\"-0\"]"
+            }
+          },
+          "bolt": {
+            "ok": {
+              "NaN": {
+                "param": "\"NaN\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"NaN\"",
+                "stored": {
+                  "value": "\"NaN\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "NaN"
+                  }
+                }
+              },
+              "Infinity": {
+                "param": "\"Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "0",
+                "stored": {
+                  "value": "\"Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "Infinity"
+                  }
+                }
+              },
+              "-Infinity": {
+                "param": "\"-Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-0\"",
+                "stored": {
+                  "value": "\"-Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "-Infinity"
+                  }
+                }
+              },
+              "-0": {
+                "param": "\"-0\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-Infinity\"",
+                "stored": {
+                  "value": "\"-0\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "-0"
+                  }
+                }
+              },
+              "literals": "[\"NaN\",\"Infinity\",\"-Infinity\",\"-0\"]"
+            }
+          }
+        },
+        "temporals": {
+          "http": {
+            "ok": {
+              "Date": {
+                "literal": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                "literalWire": {
+                  "$type": "Date",
+                  "_value": "2024-02-29"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "$type": "Date",
+                    "_value": "2024-02-29"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "$type": "Date",
+                    "_value": "2024-02-29"
+                  }
+                }
+              },
+              "LocalTime": {
+                "literal": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                "literalWire": {
+                  "$type": "LocalTime",
+                  "_value": "23:59:58.123456789"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalTime",
+                    "_value": "23:59:58.123456789"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalTime",
+                    "_value": "23:59:58.123456789"
+                  }
+                }
+              },
+              "Time": {
+                "literal": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                "literalWire": {
+                  "$type": "Time",
+                  "_value": "03:04:05.12+01:00"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "$type": "Time",
+                    "_value": "03:04:05.12+01:00"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "$type": "Time",
+                    "_value": "03:04:05.12+01:00"
+                  }
+                }
+              },
+              "LocalDateTime": {
+                "literal": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                "literalWire": {
+                  "$type": "LocalDateTime",
+                  "_value": "1969-12-31T23:59:59.000000001"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalDateTime",
+                    "_value": "1969-12-31T23:59:59.000000001"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalDateTime",
+                    "_value": "1969-12-31T23:59:59.000000001"
+                  }
+                }
+              },
+              "OffsetDateTime": {
+                "literal": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                "literalWire": {
+                  "$type": "OffsetDateTime",
+                  "_value": "2024-06-01T12:00:00.5-05:30"
+                },
+                "param": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "OffsetDateTime",
+                    "_value": "2024-06-01T12:00:00.5-05:30"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "OffsetDateTime",
+                    "_value": "2024-06-01T12:00:00.5-05:30"
+                  }
+                }
+              },
+              "ZonedDateTime": {
+                "literal": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                "literalWire": {
+                  "$type": "ZonedDateTime",
+                  "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                },
+                "param": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "ZonedDateTime",
+                    "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "ZonedDateTime",
+                    "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "Date": {
+                "literal": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                "literalWire": {
+                  "js": "Date",
+                  "value": "2024-02-29"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "js": "Date",
+                    "value": "2024-02-29"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "js": "Date",
+                    "value": "2024-02-29"
+                  }
+                }
+              },
+              "LocalTime": {
+                "literal": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                "literalWire": {
+                  "js": "LocalTime",
+                  "value": "23:59:58.123456789"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "js": "LocalTime",
+                    "value": "23:59:58.123456789"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "js": "LocalTime",
+                    "value": "23:59:58.123456789"
+                  }
+                }
+              },
+              "Time": {
+                "literal": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                "literalWire": {
+                  "js": "Time",
+                  "value": "03:04:05.120000000+01:00"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "js": "Time",
+                    "value": "03:04:05.120000000+01:00"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "js": "Time",
+                    "value": "03:04:05.120000000+01:00"
+                  }
+                }
+              },
+              "LocalDateTime": {
+                "literal": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                "literalWire": {
+                  "js": "LocalDateTime",
+                  "value": "1969-12-31T23:59:59.000000001"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "js": "LocalDateTime",
+                    "value": "1969-12-31T23:59:59.000000001"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "js": "LocalDateTime",
+                    "value": "1969-12-31T23:59:59.000000001"
+                  }
+                }
+              },
+              "OffsetDateTime": {
+                "literal": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                "literalWire": {
+                  "js": "DateTime",
+                  "value": "2024-06-01T12:00:00.500000000-05:30"
+                },
+                "param": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-06-01T12:00:00.500000000-05:30"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-06-01T12:00:00.500000000-05:30"
+                  }
+                }
+              },
+              "ZonedDateTime": {
+                "literal": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                "literalWire": {
+                  "js": "DateTime",
+                  "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                },
+                "param": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "durations": {
+          "http": {
+            "ok": {
+              "nanosecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "PT0.000000001S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT0.000000001S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT0.000000001S"
+                  }
+                }
+              },
+              "negativeHalfSecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "PT-0.5S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT-0.5S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT-0.5S"
+                  }
+                }
+              },
+              "mixed": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "P1Y2M3DT4H5M6.789S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "P1Y2M3DT4H5M6.789S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "P1Y2M3DT4H5M6.789S"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "nanosecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P0M0DT0.000000001S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT0.000000001S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT0.000000001S"
+                  }
+                }
+              },
+              "negativeHalfSecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P0M0DT-0.500000000S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT-0.500000000S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT-0.500000000S"
+                  }
+                }
+              },
+              "mixed": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P14M3DT14706.789000000S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P14M3DT14706.789000000S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P14M3DT14706.789000000S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "points": {
+          "http": {
+            "ok": {
+              "cartesian2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=7203;POINT (1.5 -2.25)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=7203;POINT (1.5 -2.25)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=7203;POINT (1.5 -2.25)"
+                  }
+                }
+              },
+              "cartesian3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                  }
+                }
+              },
+              "wgs84_2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=4326;POINT (13.4 52.52)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4326;POINT (13.4 52.52)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4326;POINT (13.4 52.52)"
+                  }
+                }
+              },
+              "wgs84_3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "cartesian2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                  }
+                }
+              },
+              "cartesian3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                  }
+                }
+              },
+              "wgs84_2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=4326, x=13.4, y=52.52}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4326, x=13.4, y=52.52}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4326, x=13.4, y=52.52}"
+                  }
+                }
+              },
+              "wgs84_3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uuid": {
+          "http": {
+            "ok": {
+              "literalType": "UUID NOT NULL",
+              "storedUuid": {
+                "value": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "storedText": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "$type": "String",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "param": {
+                "value": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "literalType": "UUID NOT NULL",
+              "storedUuid": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "storedText": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "param": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              }
+            }
+          }
+        },
+        "vector": {
+          "http": {
+            "ok": {
+              "float32": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2,3.25]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0",
+                      "3.25"
+                    ]
+                  }
+                }
+              },
+              "float64": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT64\",\"coordinates\":[0.1,0.2]}",
+                "type": "VECTOR<FLOAT NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT64",
+                    "coordinates": [
+                      "0.1",
+                      "0.2"
+                    ]
+                  }
+                }
+              },
+              "int8": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT8\",\"coordinates\":[\"1n\",\"-2n\",\"127n\"]}",
+                "type": "VECTOR<INTEGER8 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT8",
+                    "coordinates": [
+                      "1",
+                      "-2",
+                      "127"
+                    ]
+                  }
+                }
+              },
+              "int64": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740992n\",\"2n\"]}",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT64",
+                    "coordinates": [
+                      "9007199254740992",
+                      "2"
+                    ]
+                  }
+                }
+              },
+              "stored": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0"
+                    ]
+                  }
+                }
+              },
+              "param": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0"
+                    ]
+                  }
+                }
+              },
+              "int64Param": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740993n\",\"2n\"]}",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT64",
+                    "coordinates": [
+                      "9007199254740993",
+                      "2"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "float32": {
+                "value": "\"vector([1.5, -2.0, 3.25], 3, FLOAT32)\"",
+                "type": "VECTOR<FLOAT32 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1.5, -2.0, 3.25], 3, FLOAT32)"
+                }
+              },
+              "float64": {
+                "value": "\"vector([0.1, 0.2], 2, FLOAT)\"",
+                "type": "VECTOR<FLOAT NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([0.1, 0.2], 2, FLOAT)"
+                }
+              },
+              "int8": {
+                "value": "\"vector([1, -2, 127], 3, INTEGER8)\"",
+                "type": "VECTOR<INTEGER8 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1, -2, 127], 3, INTEGER8)"
+                }
+              },
+              "int64": {
+                "value": "\"vector([9007199254740992, 2], 2, INTEGER)\"",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([9007199254740992, 2], 2, INTEGER)"
+                }
+              },
+              "stored": {
+                "value": "\"vector([1.5, -2.0], 2, FLOAT32)\"",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1.5, -2.0], 2, FLOAT32)"
+                }
+              },
+              "param": {
+                "value": "[1.5,-2]",
+                "type": "LIST<FLOAT NOT NULL> NOT NULL",
+                "wire": [
+                  {
+                    "js": "number",
+                    "value": "1.5"
+                  },
+                  {
+                    "js": "number",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "int64Param": {
+                "value": "[\"9007199254740993n\",\"2n\"]",
+                "type": "LIST<INTEGER NOT NULL> NOT NULL",
+                "wire": [
+                  {
+                    "js": "bigint",
+                    "value": "9007199254740993n"
+                  },
+                  {
+                    "js": "bigint",
+                    "value": "2n"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "bytes": {
+          "http": {
+            "ok": {
+              "param": {
+                "error": {
+                  "message": "parameter v: unsupported typed value \"Base64\"",
+                  "code": "42000",
+                  "status": 400,
+                  "name": "Error"
+                }
+              },
+              "stored": {
+                "error": {
+                  "message": "parameter v: unsupported typed value \"Base64\"",
+                  "code": "42000",
+                  "status": 400,
+                  "name": "Error"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "param": {
+                "ok": {
+                  "value": "{\"$type\":\"Bytes\",\"base64\":\"AAH+/w==\"}",
+                  "type": "LIST<INTEGER NOT NULL> NOT NULL",
+                  "wire": {
+                    "js": "Int8Array",
+                    "value": [
+                      0,
+                      1,
+                      -2,
+                      -1
+                    ]
+                  }
+                }
+              },
+              "stored": {
+                "error": {
+                  "message": "type error: TypeError: byte array values cannot be stored as node or relationship properties; they live only inside a statement (parameter to result)",
+                  "code": "Neo.ClientError.Statement.TypeError",
+                  "name": "Neo4jError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "raw": {
+        "http": {
+          "integer 2^63": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Integer value: \"9223372036854775808\" is not a decimal i64 string"
+              }
+            ]
+          },
+          "integer as JSON number": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Integer value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "float as JSON number": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "float \"inf\"": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: \"inf\" is not a finite float (only NaN, Infinity and -Infinity are the non-finite spellings)"
+              }
+            ]
+          },
+          "float \"1e999\"": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: \"1e999\" is not a finite float (only NaN, Infinity and -Infinity are the non-finite spellings)"
+              }
+            ]
+          },
+          "float \"-0\"": {
+            "status": 200,
+            "body": [
+              [
+                {
+                  "$type": "Float",
+                  "_value": "-0.0"
+                },
+                {
+                  "$type": "Float",
+                  "_value": "-Infinity"
+                }
+              ]
+            ]
+          },
+          "legacy point object": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Point value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "Base64 parameter": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: unsupported typed value \"Base64\""
+              }
+            ]
+          },
+          "uppercase UUID": {
+            "status": 200,
+            "body": [
+              [
+                {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                },
+                {
+                  "$type": "String",
+                  "_value": "UUID NOT NULL"
+                }
+              ]
+            ]
+          },
+          "vector INTEGER8 alias": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Vector value: unknown coordinatesType \"INTEGER8\""
+              }
+            ]
+          },
+          "vector INT8 out of range": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Vector value: vector coordinate 300 out of INTEGER8 range"
+              }
+            ]
+          },
+          "ZonedDateTime in a DST gap": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed ZonedDateTime value: \"2024-03-31T02:30:00+02:00[Europe/Paris]\": type error: ambiguous datetime"
+              }
+            ]
+          }
+        },
+        "bolt": {
+          "BigInt 2^63": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "-9223372036854775808n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt -2^63-1": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt 2^64": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "0n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt 2^63-1": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "Number -0": {
+            "ok": [
+              [
+                {
+                  "js": "number",
+                  "value": "-0"
+                },
+                {
+                  "js": "number",
+                  "value": "-Infinity"
+                }
+              ]
+            ]
+          },
+          "Number 2^53+2 (unsafe)": {
+            "ok": [
+              [
+                {
+                  "js": "number",
+                  "value": "9007199254740994"
+                },
+                {
+                  "js": "string",
+                  "value": "FLOAT NOT NULL"
+                }
+              ]
+            ]
+          },
+          "Uint8Array": {
+            "ok": [
+              [
+                [
+                  {
+                    "js": "number",
+                    "value": "0"
+                  },
+                  {
+                    "js": "number",
+                    "value": "1"
+                  },
+                  {
+                    "js": "number",
+                    "value": "254"
+                  },
+                  {
+                    "js": "number",
+                    "value": "255"
+                  }
+                ],
+                {
+                  "js": "string",
+                  "value": "LIST<FLOAT NOT NULL> NOT NULL"
+                }
+              ]
+            ]
+          },
+          "UUID text": {
+            "ok": [
+              [
+                {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                },
+                {
+                  "js": "string",
+                  "value": "STRING NOT NULL"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "differences": [
+        {
+          "where": "uuid.ok.storedUuid.value",
+          "http": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+          "bolt": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\""
+        },
+        {
+          "where": "uuid.ok.param.value",
+          "http": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+          "bolt": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\""
+        },
+        {
+          "where": "uuid.ok.param.type",
+          "http": "UUID NOT NULL",
+          "bolt": "STRING NOT NULL"
+        },
+        {
+          "where": "vector.ok.float32.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2,3.25]}",
+          "bolt": "\"vector([1.5, -2.0, 3.25], 3, FLOAT32)\""
+        },
+        {
+          "where": "vector.ok.float64.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT64\",\"coordinates\":[0.1,0.2]}",
+          "bolt": "\"vector([0.1, 0.2], 2, FLOAT)\""
+        },
+        {
+          "where": "vector.ok.int8.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT8\",\"coordinates\":[\"1n\",\"-2n\",\"127n\"]}",
+          "bolt": "\"vector([1, -2, 127], 3, INTEGER8)\""
+        },
+        {
+          "where": "vector.ok.int64.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740992n\",\"2n\"]}",
+          "bolt": "\"vector([9007199254740992, 2], 2, INTEGER)\""
+        },
+        {
+          "where": "vector.ok.stored.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+          "bolt": "\"vector([1.5, -2.0], 2, FLOAT32)\""
+        },
+        {
+          "where": "vector.ok.param.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+          "bolt": "[1.5,-2]"
+        },
+        {
+          "where": "vector.ok.param.type",
+          "http": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+          "bolt": "LIST<FLOAT NOT NULL> NOT NULL"
+        },
+        {
+          "where": "vector.ok.int64Param.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740993n\",\"2n\"]}",
+          "bolt": "[\"9007199254740993n\",\"2n\"]"
+        },
+        {
+          "where": "vector.ok.int64Param.type",
+          "http": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+          "bolt": "LIST<INTEGER NOT NULL> NOT NULL"
+        },
+        {
+          "where": "bytes.ok.param.error",
+          "http": {
+            "message": "parameter v: unsupported typed value \"Base64\"",
+            "code": "42000",
+            "status": 400,
+            "name": "Error"
+          }
+        },
+        {
+          "where": "bytes.ok.param.ok",
+          "bolt": {
+            "value": "{\"$type\":\"Bytes\",\"base64\":\"AAH+/w==\"}",
+            "type": "LIST<INTEGER NOT NULL> NOT NULL",
+            "wire": {
+              "js": "Int8Array",
+              "value": [
+                0,
+                1,
+                -2,
+                -1
+              ]
+            }
+          }
+        },
+        {
+          "where": "bytes.ok.stored.error.message",
+          "http": "parameter v: unsupported typed value \"Base64\"",
+          "bolt": "type error: TypeError: byte array values cannot be stored as node or relationship properties; they live only inside a statement (parameter to result)"
+        },
+        {
+          "where": "bytes.ok.stored.error.code",
+          "http": "42000",
+          "bolt": "Neo.ClientError.Statement.TypeError"
+        },
+        {
+          "where": "bytes.ok.stored.error.status",
+          "http": 400
+        },
+        {
+          "where": "bytes.ok.stored.error.name",
+          "http": "Error",
+          "bolt": "Neo4jError"
+        }
+      ]
+    },
+    "embedded": {
+      "bolt": {
+        "protocolVersion": 5.4,
+        "agent": "Relate/1.5.1"
+      },
+      "verdicts": {
+        "1 integer above 2^53 exact (result, parameter, stored)": true,
+        "1 2^63 rejected before sending, same error on both": true,
+        "2 BigInt 1 is Integer, Number 1 is Float (parameter and stored)": true,
+        "3 NaN, Infinity, -Infinity and -0 round-trip (parameter and stored)": true,
+        "4 every temporal type: same on both transports, typed parameters stored with their type": true,
+        "4 sub-second and negative durations: same on both, stored as DURATION": true,
+        "4 2D and 3D points (cartesian, WGS-84): same on both, stored as POINT": true,
+        "5 UUID in a result: HTTP typed UUID, Bolt plain string": true,
+        "5 vector in a result: HTTP typed Vector, Bolt plain string": true,
+        "5 byte array: Bolt only, read-only (cannot be stored); HTTP cannot send one": true,
+        "ADR-0743: typed Integer/Float payloads must be strings": true,
+        "ADR-0743: only NaN, Infinity, -Infinity as non-finite spellings": true,
+        "driver: out-of-range BigInt is wrapped silently (needs the shared check)": true,
+        "driver: -0 round-trips": true,
+        "upstream: vector([9007199254740993], .., INT64) keeps the integer exactly": false
+      },
+      "results": {
+        "bigLiteral": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\""
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\""
+            }
+          }
+        },
+        "bigParam": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "$type": "Integer",
+                "_value": "9007199254740993"
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "js": "bigint",
+                "value": "9007199254740993n"
+              }
+            }
+          }
+        },
+        "bigStored": {
+          "http": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "$type": "Integer",
+                "_value": "9007199254740993"
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "value": "\"9007199254740993n\"",
+              "type": "INTEGER NOT NULL",
+              "wire": {
+                "js": "bigint",
+                "value": "9007199254740993n"
+              }
+            }
+          }
+        },
+        "int64Limits": {
+          "http": {
+            "ok": {
+              "max": {
+                "value": "\"9223372036854775807n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "9223372036854775807"
+                }
+              },
+              "min": {
+                "value": "\"-9223372036854775808n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "-9223372036854775808"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "max": {
+                "value": "\"9223372036854775807n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                }
+              },
+              "min": {
+                "value": "\"-9223372036854775808n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "-9223372036854775808n"
+                }
+              }
+            }
+          }
+        },
+        "outOfRangeShared": {
+          "http": {
+            "ok": {
+              "9223372036854775808": "RangeError: parameter $.v: integer 9223372036854775808 is outside the signed 64-bit range",
+              "-9223372036854775809": "RangeError: parameter $.v: integer -9223372036854775809 is outside the signed 64-bit range"
+            }
+          },
+          "bolt": {
+            "ok": {
+              "9223372036854775808": "RangeError: parameter $.v: integer 9223372036854775808 is outside the signed 64-bit range",
+              "-9223372036854775809": "RangeError: parameter $.v: integer -9223372036854775809 is outside the signed 64-bit range"
+            }
+          }
+        },
+        "intVersusFloat": {
+          "http": {
+            "ok": {
+              "bigint1": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "1"
+                }
+              },
+              "number1": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "$type": "Float",
+                  "_value": "1.0"
+                }
+              },
+              "bigint1Stored": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "$type": "Integer",
+                  "_value": "1"
+                }
+              },
+              "number1Stored": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "$type": "Float",
+                  "_value": "1.0"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "bigint1": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "1n"
+                }
+              },
+              "number1": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "js": "number",
+                  "value": "1"
+                }
+              },
+              "bigint1Stored": {
+                "value": "\"1n\"",
+                "type": "INTEGER NOT NULL",
+                "wire": {
+                  "js": "bigint",
+                  "value": "1n"
+                }
+              },
+              "number1Stored": {
+                "value": "1",
+                "type": "FLOAT NOT NULL",
+                "wire": {
+                  "js": "number",
+                  "value": "1"
+                }
+              }
+            }
+          }
+        },
+        "specialFloats": {
+          "http": {
+            "ok": {
+              "NaN": {
+                "param": "\"NaN\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"NaN\"",
+                "stored": {
+                  "value": "\"NaN\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "NaN"
+                  }
+                }
+              },
+              "Infinity": {
+                "param": "\"Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "0",
+                "stored": {
+                  "value": "\"Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "Infinity"
+                  }
+                }
+              },
+              "-Infinity": {
+                "param": "\"-Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-0\"",
+                "stored": {
+                  "value": "\"-Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "-Infinity"
+                  }
+                }
+              },
+              "-0": {
+                "param": "\"-0\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-Infinity\"",
+                "stored": {
+                  "value": "\"-0\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "$type": "Float",
+                    "_value": "-0.0"
+                  }
+                }
+              },
+              "literals": "[\"NaN\",\"Infinity\",\"-Infinity\",\"-0\"]"
+            }
+          },
+          "bolt": {
+            "ok": {
+              "NaN": {
+                "param": "\"NaN\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"NaN\"",
+                "stored": {
+                  "value": "\"NaN\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "NaN"
+                  }
+                }
+              },
+              "Infinity": {
+                "param": "\"Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "0",
+                "stored": {
+                  "value": "\"Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "Infinity"
+                  }
+                }
+              },
+              "-Infinity": {
+                "param": "\"-Infinity\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-0\"",
+                "stored": {
+                  "value": "\"-Infinity\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "-Infinity"
+                  }
+                }
+              },
+              "-0": {
+                "param": "\"-0\"",
+                "type": "FLOAT NOT NULL",
+                "reciprocal": "\"-Infinity\"",
+                "stored": {
+                  "value": "\"-0\"",
+                  "type": "FLOAT NOT NULL",
+                  "wire": {
+                    "js": "number",
+                    "value": "-0"
+                  }
+                }
+              },
+              "literals": "[\"NaN\",\"Infinity\",\"-Infinity\",\"-0\"]"
+            }
+          }
+        },
+        "temporals": {
+          "http": {
+            "ok": {
+              "Date": {
+                "literal": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                "literalWire": {
+                  "$type": "Date",
+                  "_value": "2024-02-29"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "$type": "Date",
+                    "_value": "2024-02-29"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "$type": "Date",
+                    "_value": "2024-02-29"
+                  }
+                }
+              },
+              "LocalTime": {
+                "literal": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                "literalWire": {
+                  "$type": "LocalTime",
+                  "_value": "23:59:58.123456789"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalTime",
+                    "_value": "23:59:58.123456789"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalTime",
+                    "_value": "23:59:58.123456789"
+                  }
+                }
+              },
+              "Time": {
+                "literal": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                "literalWire": {
+                  "$type": "Time",
+                  "_value": "03:04:05.12+01:00"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "$type": "Time",
+                    "_value": "03:04:05.12+01:00"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "$type": "Time",
+                    "_value": "03:04:05.12+01:00"
+                  }
+                }
+              },
+              "LocalDateTime": {
+                "literal": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                "literalWire": {
+                  "$type": "LocalDateTime",
+                  "_value": "1969-12-31T23:59:59.000000001"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalDateTime",
+                    "_value": "1969-12-31T23:59:59.000000001"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "LocalDateTime",
+                    "_value": "1969-12-31T23:59:59.000000001"
+                  }
+                }
+              },
+              "OffsetDateTime": {
+                "literal": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                "literalWire": {
+                  "$type": "OffsetDateTime",
+                  "_value": "2024-06-01T12:00:00.5-05:30"
+                },
+                "param": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "OffsetDateTime",
+                    "_value": "2024-06-01T12:00:00.5-05:30"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "OffsetDateTime",
+                    "_value": "2024-06-01T12:00:00.5-05:30"
+                  }
+                }
+              },
+              "ZonedDateTime": {
+                "literal": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                "literalWire": {
+                  "$type": "ZonedDateTime",
+                  "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                },
+                "param": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "ZonedDateTime",
+                    "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "$type": "ZonedDateTime",
+                    "_value": "2024-03-31T03:30:00.25+02:00[Europe/Paris]"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "Date": {
+                "literal": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                "literalWire": {
+                  "js": "Date",
+                  "value": "2024-02-29"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "js": "Date",
+                    "value": "2024-02-29"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Date\",\"value\":\"2024-02-29\"}",
+                  "type": "DATE NOT NULL",
+                  "wire": {
+                    "js": "Date",
+                    "value": "2024-02-29"
+                  }
+                }
+              },
+              "LocalTime": {
+                "literal": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                "literalWire": {
+                  "js": "LocalTime",
+                  "value": "23:59:58.123456789"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "js": "LocalTime",
+                    "value": "23:59:58.123456789"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalTime\",\"value\":\"23:59:58.123456789\"}",
+                  "type": "LOCAL TIME NOT NULL",
+                  "wire": {
+                    "js": "LocalTime",
+                    "value": "23:59:58.123456789"
+                  }
+                }
+              },
+              "Time": {
+                "literal": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                "literalWire": {
+                  "js": "Time",
+                  "value": "03:04:05.120000000+01:00"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "js": "Time",
+                    "value": "03:04:05.120000000+01:00"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Time\",\"value\":\"03:04:05.12+01:00\"}",
+                  "type": "ZONED TIME NOT NULL",
+                  "wire": {
+                    "js": "Time",
+                    "value": "03:04:05.120000000+01:00"
+                  }
+                }
+              },
+              "LocalDateTime": {
+                "literal": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                "literalWire": {
+                  "js": "LocalDateTime",
+                  "value": "1969-12-31T23:59:59.000000001"
+                },
+                "param": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "js": "LocalDateTime",
+                    "value": "1969-12-31T23:59:59.000000001"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"LocalDateTime\",\"value\":\"1969-12-31T23:59:59.000000001\"}",
+                  "type": "LOCAL DATETIME NOT NULL",
+                  "wire": {
+                    "js": "LocalDateTime",
+                    "value": "1969-12-31T23:59:59.000000001"
+                  }
+                }
+              },
+              "OffsetDateTime": {
+                "literal": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                "literalWire": {
+                  "js": "DateTime",
+                  "value": "2024-06-01T12:00:00.500000000-05:30"
+                },
+                "param": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-06-01T12:00:00.500000000-05:30"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"OffsetDateTime\",\"value\":\"2024-06-01T12:00:00.5-05:30\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-06-01T12:00:00.500000000-05:30"
+                  }
+                }
+              },
+              "ZonedDateTime": {
+                "literal": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                "literalWire": {
+                  "js": "DateTime",
+                  "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                },
+                "param": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"ZonedDateTime\",\"value\":\"2024-03-31T03:30:00.25+02:00[Europe/Paris]\"}",
+                  "type": "ZONED DATETIME NOT NULL",
+                  "wire": {
+                    "js": "DateTime",
+                    "value": "2024-03-31T03:30:00.250000000+02:00[Europe/Paris]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "durations": {
+          "http": {
+            "ok": {
+              "nanosecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "PT0.000000001S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT0.000000001S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT0.000000001S"
+                  }
+                }
+              },
+              "negativeHalfSecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "PT-0.5S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT-0.5S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "PT-0.5S"
+                  }
+                }
+              },
+              "mixed": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                "literalWire": {
+                  "$type": "Duration",
+                  "_value": "P1Y2M3DT4H5M6.789S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "P1Y2M3DT4H5M6.789S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "$type": "Duration",
+                    "_value": "P1Y2M3DT4H5M6.789S"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "nanosecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P0M0DT0.000000001S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT0.000000001S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"0n\",\"nanoseconds\":\"1n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT0.000000001S"
+                  }
+                }
+              },
+              "negativeHalfSecond": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P0M0DT-0.500000000S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT-0.500000000S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"0n\",\"days\":\"0n\",\"seconds\":\"-1n\",\"nanoseconds\":\"500000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P0M0DT-0.500000000S"
+                  }
+                }
+              },
+              "mixed": {
+                "literal": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                "literalWire": {
+                  "js": "Duration",
+                  "value": "P14M3DT14706.789000000S"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P14M3DT14706.789000000S"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Duration\",\"months\":\"14n\",\"days\":\"3n\",\"seconds\":\"14706n\",\"nanoseconds\":\"789000000n\"}",
+                  "type": "DURATION NOT NULL",
+                  "wire": {
+                    "js": "Duration",
+                    "value": "P14M3DT14706.789000000S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "points": {
+          "http": {
+            "ok": {
+              "cartesian2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=7203;POINT (1.5 -2.25)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=7203;POINT (1.5 -2.25)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=7203;POINT (1.5 -2.25)"
+                  }
+                }
+              },
+              "cartesian3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=9157;POINT Z (1.5 -2.25 3.0)"
+                  }
+                }
+              },
+              "wgs84_2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=4326;POINT (13.4 52.52)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4326;POINT (13.4 52.52)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4326;POINT (13.4 52.52)"
+                  }
+                }
+              },
+              "wgs84_3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                "literalWire": {
+                  "$type": "Point",
+                  "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "$type": "Point",
+                    "_value": "SRID=4979;POINT Z (13.4 52.52 34.0)"
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "cartesian2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":7203,\"coordinates\":[1.5,-2.25]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=7203, x=1.5, y=-2.25}"
+                  }
+                }
+              },
+              "cartesian3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":9157,\"coordinates\":[1.5,-2.25,3]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=9157, x=1.5, y=-2.25, z=3.0}"
+                  }
+                }
+              },
+              "wgs84_2d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=4326, x=13.4, y=52.52}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4326, x=13.4, y=52.52}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4326,\"coordinates\":[13.4,52.52]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4326, x=13.4, y=52.52}"
+                  }
+                }
+              },
+              "wgs84_3d": {
+                "literal": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                "literalWire": {
+                  "js": "Point",
+                  "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                },
+                "param": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                  }
+                },
+                "stored": {
+                  "value": "{\"$type\":\"Point\",\"srid\":4979,\"coordinates\":[13.4,52.52,34]}",
+                  "type": "POINT NOT NULL",
+                  "wire": {
+                    "js": "Point",
+                    "value": "Point{srid=4979, x=13.4, y=52.52, z=34.0}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uuid": {
+          "http": {
+            "ok": {
+              "literalType": "UUID NOT NULL",
+              "storedUuid": {
+                "value": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "storedText": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "$type": "String",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "param": {
+                "value": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "literalType": "UUID NOT NULL",
+              "storedUuid": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "UUID NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "storedText": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              },
+              "param": {
+                "value": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"",
+                "type": "STRING NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                }
+              }
+            }
+          }
+        },
+        "vector": {
+          "http": {
+            "ok": {
+              "float32": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2,3.25]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0",
+                      "3.25"
+                    ]
+                  }
+                }
+              },
+              "float64": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT64\",\"coordinates\":[0.1,0.2]}",
+                "type": "VECTOR<FLOAT NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT64",
+                    "coordinates": [
+                      "0.1",
+                      "0.2"
+                    ]
+                  }
+                }
+              },
+              "int8": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT8\",\"coordinates\":[\"1n\",\"-2n\",\"127n\"]}",
+                "type": "VECTOR<INTEGER8 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT8",
+                    "coordinates": [
+                      "1",
+                      "-2",
+                      "127"
+                    ]
+                  }
+                }
+              },
+              "int64": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740992n\",\"2n\"]}",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT64",
+                    "coordinates": [
+                      "9007199254740992",
+                      "2"
+                    ]
+                  }
+                }
+              },
+              "stored": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0"
+                    ]
+                  }
+                }
+              },
+              "param": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "FLOAT32",
+                    "coordinates": [
+                      "1.5",
+                      "-2.0"
+                    ]
+                  }
+                }
+              },
+              "int64Param": {
+                "value": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740993n\",\"2n\"]}",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "$type": "Vector",
+                  "_value": {
+                    "coordinatesType": "INT64",
+                    "coordinates": [
+                      "9007199254740993",
+                      "2"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "float32": {
+                "value": "\"vector([1.5, -2.0, 3.25], 3, FLOAT32)\"",
+                "type": "VECTOR<FLOAT32 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1.5, -2.0, 3.25], 3, FLOAT32)"
+                }
+              },
+              "float64": {
+                "value": "\"vector([0.1, 0.2], 2, FLOAT)\"",
+                "type": "VECTOR<FLOAT NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([0.1, 0.2], 2, FLOAT)"
+                }
+              },
+              "int8": {
+                "value": "\"vector([1, -2, 127], 3, INTEGER8)\"",
+                "type": "VECTOR<INTEGER8 NOT NULL>(3) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1, -2, 127], 3, INTEGER8)"
+                }
+              },
+              "int64": {
+                "value": "\"vector([9007199254740992, 2], 2, INTEGER)\"",
+                "type": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([9007199254740992, 2], 2, INTEGER)"
+                }
+              },
+              "stored": {
+                "value": "\"vector([1.5, -2.0], 2, FLOAT32)\"",
+                "type": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+                "wire": {
+                  "js": "string",
+                  "value": "vector([1.5, -2.0], 2, FLOAT32)"
+                }
+              },
+              "param": {
+                "value": "[1.5,-2]",
+                "type": "LIST<FLOAT NOT NULL> NOT NULL",
+                "wire": [
+                  {
+                    "js": "number",
+                    "value": "1.5"
+                  },
+                  {
+                    "js": "number",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "int64Param": {
+                "value": "[\"9007199254740993n\",\"2n\"]",
+                "type": "LIST<INTEGER NOT NULL> NOT NULL",
+                "wire": [
+                  {
+                    "js": "bigint",
+                    "value": "9007199254740993n"
+                  },
+                  {
+                    "js": "bigint",
+                    "value": "2n"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "bytes": {
+          "http": {
+            "ok": {
+              "param": {
+                "error": {
+                  "message": "parameter v: unsupported typed value \"Base64\"",
+                  "code": "42000",
+                  "status": 400,
+                  "name": "Error"
+                }
+              },
+              "stored": {
+                "error": {
+                  "message": "parameter v: unsupported typed value \"Base64\"",
+                  "code": "42000",
+                  "status": 400,
+                  "name": "Error"
+                }
+              }
+            }
+          },
+          "bolt": {
+            "ok": {
+              "param": {
+                "ok": {
+                  "value": "{\"$type\":\"Bytes\",\"base64\":\"AAH+/w==\"}",
+                  "type": "LIST<INTEGER NOT NULL> NOT NULL",
+                  "wire": {
+                    "js": "Int8Array",
+                    "value": [
+                      0,
+                      1,
+                      -2,
+                      -1
+                    ]
+                  }
+                }
+              },
+              "stored": {
+                "error": {
+                  "message": "type error: TypeError: byte array values cannot be stored as node or relationship properties; they live only inside a statement (parameter to result)",
+                  "code": "Neo.ClientError.Statement.TypeError",
+                  "name": "Neo4jError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "raw": {
+        "http": {
+          "integer 2^63": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Integer value: \"9223372036854775808\" is not a decimal i64 string"
+              }
+            ]
+          },
+          "integer as JSON number": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Integer value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "float as JSON number": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "float \"inf\"": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: \"inf\" is not a finite float (only NaN, Infinity and -Infinity are the non-finite spellings)"
+              }
+            ]
+          },
+          "float \"1e999\"": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Float value: \"1e999\" is not a finite float (only NaN, Infinity and -Infinity are the non-finite spellings)"
+              }
+            ]
+          },
+          "float \"-0\"": {
+            "status": 200,
+            "body": [
+              [
+                {
+                  "$type": "Float",
+                  "_value": "-0.0"
+                },
+                {
+                  "$type": "Float",
+                  "_value": "-Infinity"
+                }
+              ]
+            ]
+          },
+          "legacy point object": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Point value: expected a JSON string \"_value\""
+              }
+            ]
+          },
+          "Base64 parameter": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: unsupported typed value \"Base64\""
+              }
+            ]
+          },
+          "uppercase UUID": {
+            "status": 200,
+            "body": [
+              [
+                {
+                  "$type": "UUID",
+                  "_value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                },
+                {
+                  "$type": "String",
+                  "_value": "UUID NOT NULL"
+                }
+              ]
+            ]
+          },
+          "vector INTEGER8 alias": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Vector value: unknown coordinatesType \"INTEGER8\""
+              }
+            ]
+          },
+          "vector INT8 out of range": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed Vector value: vector coordinate 300 out of INTEGER8 range"
+              }
+            ]
+          },
+          "ZonedDateTime in a DST gap": {
+            "status": 400,
+            "body": [
+              {
+                "code": "42000",
+                "message": "parameter v: malformed ZonedDateTime value: \"2024-03-31T02:30:00+02:00[Europe/Paris]\": type error: ambiguous datetime"
+              }
+            ]
+          }
+        },
+        "bolt": {
+          "BigInt 2^63": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "-9223372036854775808n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt -2^63-1": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt 2^64": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "0n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "BigInt 2^63-1": {
+            "ok": [
+              [
+                {
+                  "js": "bigint",
+                  "value": "9223372036854775807n"
+                },
+                {
+                  "js": "string",
+                  "value": "INTEGER NOT NULL"
+                }
+              ]
+            ]
+          },
+          "Number -0": {
+            "ok": [
+              [
+                {
+                  "js": "number",
+                  "value": "-0"
+                },
+                {
+                  "js": "number",
+                  "value": "-Infinity"
+                }
+              ]
+            ]
+          },
+          "Number 2^53+2 (unsafe)": {
+            "ok": [
+              [
+                {
+                  "js": "number",
+                  "value": "9007199254740994"
+                },
+                {
+                  "js": "string",
+                  "value": "FLOAT NOT NULL"
+                }
+              ]
+            ]
+          },
+          "Uint8Array": {
+            "ok": [
+              [
+                [
+                  {
+                    "js": "number",
+                    "value": "0"
+                  },
+                  {
+                    "js": "number",
+                    "value": "1"
+                  },
+                  {
+                    "js": "number",
+                    "value": "254"
+                  },
+                  {
+                    "js": "number",
+                    "value": "255"
+                  }
+                ],
+                {
+                  "js": "string",
+                  "value": "LIST<FLOAT NOT NULL> NOT NULL"
+                }
+              ]
+            ]
+          },
+          "UUID text": {
+            "ok": [
+              [
+                {
+                  "js": "string",
+                  "value": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+                },
+                {
+                  "js": "string",
+                  "value": "STRING NOT NULL"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "differences": [
+        {
+          "where": "uuid.ok.storedUuid.value",
+          "http": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+          "bolt": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\""
+        },
+        {
+          "where": "uuid.ok.param.value",
+          "http": "{\"$type\":\"UUID\",\"value\":\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\"}",
+          "bolt": "\"6f9619ff-8b86-d011-b42d-00cf4fc964ff\""
+        },
+        {
+          "where": "uuid.ok.param.type",
+          "http": "UUID NOT NULL",
+          "bolt": "STRING NOT NULL"
+        },
+        {
+          "where": "vector.ok.float32.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2,3.25]}",
+          "bolt": "\"vector([1.5, -2.0, 3.25], 3, FLOAT32)\""
+        },
+        {
+          "where": "vector.ok.float64.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT64\",\"coordinates\":[0.1,0.2]}",
+          "bolt": "\"vector([0.1, 0.2], 2, FLOAT)\""
+        },
+        {
+          "where": "vector.ok.int8.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT8\",\"coordinates\":[\"1n\",\"-2n\",\"127n\"]}",
+          "bolt": "\"vector([1, -2, 127], 3, INTEGER8)\""
+        },
+        {
+          "where": "vector.ok.int64.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740992n\",\"2n\"]}",
+          "bolt": "\"vector([9007199254740992, 2], 2, INTEGER)\""
+        },
+        {
+          "where": "vector.ok.stored.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+          "bolt": "\"vector([1.5, -2.0], 2, FLOAT32)\""
+        },
+        {
+          "where": "vector.ok.param.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"FLOAT32\",\"coordinates\":[1.5,-2]}",
+          "bolt": "[1.5,-2]"
+        },
+        {
+          "where": "vector.ok.param.type",
+          "http": "VECTOR<FLOAT32 NOT NULL>(2) NOT NULL",
+          "bolt": "LIST<FLOAT NOT NULL> NOT NULL"
+        },
+        {
+          "where": "vector.ok.int64Param.value",
+          "http": "{\"$type\":\"Vector\",\"coordinateType\":\"INT64\",\"coordinates\":[\"9007199254740993n\",\"2n\"]}",
+          "bolt": "[\"9007199254740993n\",\"2n\"]"
+        },
+        {
+          "where": "vector.ok.int64Param.type",
+          "http": "VECTOR<INTEGER NOT NULL>(2) NOT NULL",
+          "bolt": "LIST<INTEGER NOT NULL> NOT NULL"
+        },
+        {
+          "where": "bytes.ok.param.error",
+          "http": {
+            "message": "parameter v: unsupported typed value \"Base64\"",
+            "code": "42000",
+            "status": 400,
+            "name": "Error"
+          }
+        },
+        {
+          "where": "bytes.ok.param.ok",
+          "bolt": {
+            "value": "{\"$type\":\"Bytes\",\"base64\":\"AAH+/w==\"}",
+            "type": "LIST<INTEGER NOT NULL> NOT NULL",
+            "wire": {
+              "js": "Int8Array",
+              "value": [
+                0,
+                1,
+                -2,
+                -1
+              ]
+            }
+          }
+        },
+        {
+          "where": "bytes.ok.stored.error.message",
+          "http": "parameter v: unsupported typed value \"Base64\"",
+          "bolt": "type error: TypeError: byte array values cannot be stored as node or relationship properties; they live only inside a statement (parameter to result)"
+        },
+        {
+          "where": "bytes.ok.stored.error.code",
+          "http": "42000",
+          "bolt": "Neo.ClientError.Statement.TypeError"
+        },
+        {
+          "where": "bytes.ok.stored.error.status",
+          "http": 400
+        },
+        {
+          "where": "bytes.ok.stored.error.name",
+          "http": "Error",
+          "bolt": "Neo4jError"
+        }
+      ]
+    }
+  }
+}

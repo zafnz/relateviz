@@ -1,0 +1,35 @@
+direct: Bolt 5.4 (Relate/1.5.1)
+  yes  1 integer above 2^53 exact (result, parameter, stored)
+  yes  1 2^63 rejected before sending, same error on both
+  yes  2 BigInt 1 is Integer, Number 1 is Float (parameter and stored)
+  yes  3 NaN, Infinity, -Infinity and -0 round-trip (parameter and stored)
+  yes  4 every temporal type: same on both transports, typed parameters stored with their type
+  yes  4 sub-second and negative durations: same on both, stored as DURATION
+  yes  4 2D and 3D points (cartesian, WGS-84): same on both, stored as POINT
+  yes  5 UUID in a result: HTTP typed UUID, Bolt plain string
+  yes  5 vector in a result: HTTP typed Vector, Bolt plain string
+  yes  5 byte array: Bolt only, read-only (cannot be stored); HTTP cannot send one
+  yes  ADR-0743: typed Integer/Float payloads must be strings
+  yes  ADR-0743: only NaN, Infinity, -Infinity as non-finite spellings
+  yes  driver: out-of-range BigInt is wrapped silently (needs the shared check)
+  yes  driver: -0 round-trips
+  NO   upstream: vector([9007199254740993], .., INT64) keeps the integer exactly
+  shared-form differences between HTTP and Bolt: uuid.ok.storedUuid.value, uuid.ok.param.value, uuid.ok.param.type, vector.ok.float32.value, vector.ok.float64.value, vector.ok.int8.value, vector.ok.int64.value, vector.ok.stored.value, vector.ok.param.value, vector.ok.param.type, vector.ok.int64Param.value, vector.ok.int64Param.type, bytes.ok.param.error, bytes.ok.param.ok, bytes.ok.stored.error.message, bytes.ok.stored.error.code, bytes.ok.stored.error.status, bytes.ok.stored.error.name
+embedded: Bolt 5.4 (Relate/1.5.1)
+  yes  1 integer above 2^53 exact (result, parameter, stored)
+  yes  1 2^63 rejected before sending, same error on both
+  yes  2 BigInt 1 is Integer, Number 1 is Float (parameter and stored)
+  yes  3 NaN, Infinity, -Infinity and -0 round-trip (parameter and stored)
+  yes  4 every temporal type: same on both transports, typed parameters stored with their type
+  yes  4 sub-second and negative durations: same on both, stored as DURATION
+  yes  4 2D and 3D points (cartesian, WGS-84): same on both, stored as POINT
+  yes  5 UUID in a result: HTTP typed UUID, Bolt plain string
+  yes  5 vector in a result: HTTP typed Vector, Bolt plain string
+  yes  5 byte array: Bolt only, read-only (cannot be stored); HTTP cannot send one
+  yes  ADR-0743: typed Integer/Float payloads must be strings
+  yes  ADR-0743: only NaN, Infinity, -Infinity as non-finite spellings
+  yes  driver: out-of-range BigInt is wrapped silently (needs the shared check)
+  yes  driver: -0 round-trips
+  NO   upstream: vector([9007199254740993], .., INT64) keeps the integer exactly
+  shared-form differences between HTTP and Bolt: uuid.ok.storedUuid.value, uuid.ok.param.value, uuid.ok.param.type, vector.ok.float32.value, vector.ok.float64.value, vector.ok.int8.value, vector.ok.int64.value, vector.ok.stored.value, vector.ok.param.value, vector.ok.param.type, vector.ok.int64Param.value, vector.ok.int64Param.type, bytes.ok.param.error, bytes.ok.param.ok, bytes.ok.stored.error.message, bytes.ok.stored.error.code, bytes.ok.stored.error.status, bytes.ok.stored.error.name
+wrote /workspaces/relateviz/.worktrees/issue-15/phase0/investigations/15-value-representation/evidence/results.json

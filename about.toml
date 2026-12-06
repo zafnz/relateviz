@@ -1,0 +1,5 @@
+# cargo-about configuration for THIRDPARTY-NOTICES.md. Generate the file with
+# `node scripts/notices.mjs`, which adds the accepted licences from deny.toml.
+# Only what ships: development dependencies never reach the executable.
+ignore-dev-dependencies = true
+ignore-build-dependencies = false

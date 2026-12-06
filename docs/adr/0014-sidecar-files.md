@@ -87,7 +87,7 @@ A sidecar next to a database follows it only if the user moves both.
 
 ## Verification
 
-Phase 0 S01 passed on Linux. In V2 and V4, on each supported platform:
+Phase 0 S01 passed on Linux. In V4, on each supported platform:
 
 1. A missing adjacent file is reported absent and does not exist after the
    process exits without a save.

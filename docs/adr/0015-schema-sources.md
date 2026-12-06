@@ -108,12 +108,15 @@ server's error and builds no workaround.
 
 ## Verification
 
-Phase 0 D01–D13 and O01–O07 passed. In V2 and V5, on both transports and
-against disposable stores:
+Phase 0 D01–D13 and O01–O07 passed. On both transports and against
+disposable stores, in V2:
 
 1. On a store with data, a constraint, an index and no ontology, the three
    sources are populated independently and the ontology shows as absent.
    With ontology support disabled it shows as unavailable.
+
+In V5:
+
 2. Storing, replacing and dropping the ontology leaves the graph type,
    constraints, indexes and data unchanged.
 3. Applying a compatible ontology lists, before confirmation, the

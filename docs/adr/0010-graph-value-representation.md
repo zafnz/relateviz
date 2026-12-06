@@ -131,6 +131,6 @@ on both transports, against the pinned Relate release:
 4. Every temporal type, a sub-second duration, and 2D and 3D points read
    back identically from both transports, and values written as typed
    parameters read back with their type, not as strings.
-5. A byte array, a UUID and a vector in a result are displayed, and over
-   HTTP cannot be edited; a map offered as a property value is rejected
-   before it is sent.
+5. A byte array, a UUID and a vector in a result are displayed. From V3,
+   over HTTP they cannot be edited, and a map offered as a property value
+   is rejected before it is sent.

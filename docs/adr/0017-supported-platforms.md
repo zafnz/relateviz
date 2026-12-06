@@ -32,7 +32,9 @@ upstream Relate publishes releases. Agreed with the maintainers, December
 
 A platform counts as **supported** once the executable is built for it in
 CI and the native checks pass there: opening and locking stores, the single
-port, browser launching, the process lifecycle and sidecar file handling.
+port, browser launching and the process lifecycle. Sidecar file handling
+joins these checks in V4, when sidecars are implemented
+([ADR-0014](0014-sidecar-files.md)).
 Until then it is a target, and documentation says which platforms are
 supported and which are not yet verified.
 
@@ -68,11 +70,11 @@ Known places where behaviour differs and needs checking per platform:
 - the default browser launcher, when `$BROWSER` is not set;
 - termination: Ctrl+C and console close on Windows, signals elsewhere, and
   that each releases the store lock;
-- the read-only check for sidecar files
+- from V4, the read-only check for sidecar files
   ([ADR-0014](0014-sidecar-files.md));
 - binding ports below 1024, which needs privileges on some systems;
-- path forms for stores and adjacent sidecars, including drive letters and
-  trailing separators.
+- path forms for stores and, from V4, adjacent sidecars, including drive
+  letters and trailing separators.
 
 Linux distributions that do not use glibc are not covered until tested.
 

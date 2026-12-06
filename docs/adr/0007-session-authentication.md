@@ -95,7 +95,8 @@ Phase 0 N09 and L03 passed. In V2:
 
 1. Native and `/db/` endpoints answer 401 without the token and with a
    wrong one, and 403 with the right token and a foreign `Origin`.
-2. A page on another origin cannot create a node or write a sidecar.
+2. A page on another origin cannot create a node, nor, from V4, write a
+   sidecar.
 3. The token appears once in the process output, is absent from the address
    bar after load, and never appears in a request URL.
 4. A second tab opened without the fragment connects; a tab holding a token

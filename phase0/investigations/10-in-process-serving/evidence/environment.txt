@@ -1,0 +1,7 @@
+Run: 2026-12-06T03:41Z
+Relate: 682272563ce1a125d546cf79f102530ffff7ea70 (main, workspace version 1.5.1, untagged)
+Rust: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Node: v26.14.0; neo4j-driver 5.28.3
+Browser: Chromium headless shell via Playwright 1.65.2
+Host: Linux 6.12.54-linuxkit aarch64, 12 CPUs
+Binary: release build

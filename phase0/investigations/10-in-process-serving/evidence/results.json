@@ -1,0 +1,248 @@
+{
+  "basics_tcp": {
+    "httpReturn1": {
+      "fields": [
+        "x"
+      ],
+      "values": [
+        [
+          1
+        ]
+      ]
+    },
+    "httpWrongPassword": 401,
+    "httpExplicitTx": {
+      "begin": 201,
+      "run": 200,
+      "commit": 200
+    },
+    "httpStream200k": {
+      "status": 200,
+      "rows": 200000,
+      "ms": 295
+    },
+    "boltReturn1": 1,
+    "boltReadsHttpWrites": 2,
+    "httpReadsBoltWrites": 1,
+    "boltStream200kRows": 200000,
+    "boltStream200kMs": 3907,
+    "boltWrongPassword": "Neo.ClientError.Security.Unauthorized",
+    "latencyHttpMs": {
+      "n": 300,
+      "median": 0.8,
+      "p95": 0.9
+    },
+    "latencyBoltMs": {
+      "n": 300,
+      "median": 0.5,
+      "p95": 0.6
+    },
+    "parallelHttp50": {
+      "200": 50
+    },
+    "parallelBolt20": {
+      "fulfilled": 20
+    },
+    "noToken": "HTTP/1.1 401 Unauthorized",
+    "foreignOriginHttp": "HTTP/1.1 403 Forbidden",
+    "foreignOriginWebSocket": "HTTP/1.1 403 Forbidden",
+    "rebindHostWebSocket": "HTTP/1.1 403 Forbidden",
+    "noOriginWebSocket": "HTTP/1.1 101 Switching Protocols"
+  },
+  "basics_inproc": {
+    "httpReturn1": {
+      "fields": [
+        "x"
+      ],
+      "values": [
+        [
+          1
+        ]
+      ]
+    },
+    "httpWrongPassword": 401,
+    "httpExplicitTx": {
+      "begin": 201,
+      "run": 200,
+      "commit": 200
+    },
+    "httpStream200k": {
+      "status": 200,
+      "rows": 200000,
+      "ms": 297
+    },
+    "boltReturn1": 1,
+    "boltReadsHttpWrites": 2,
+    "httpReadsBoltWrites": 1,
+    "boltStream200kRows": 200000,
+    "boltStream200kMs": 3932,
+    "boltWrongPassword": "Neo.ClientError.Security.Unauthorized",
+    "latencyHttpMs": {
+      "n": 300,
+      "median": 0.7,
+      "p95": 0.8
+    },
+    "latencyBoltMs": {
+      "n": 300,
+      "median": 0.4,
+      "p95": 0.6
+    },
+    "parallelHttp50": {
+      "200": 50
+    },
+    "parallelBolt20": {
+      "fulfilled": 20
+    },
+    "noToken": "HTTP/1.1 401 Unauthorized",
+    "foreignOriginHttp": "HTTP/1.1 403 Forbidden",
+    "foreignOriginWebSocket": "HTTP/1.1 403 Forbidden",
+    "rebindHostWebSocket": "HTTP/1.1 403 Forbidden",
+    "noOriginWebSocket": "HTTP/1.1 101 Switching Protocols"
+  },
+  "basics_tcp_nagle": {
+    "httpReturn1": {
+      "fields": [
+        "x"
+      ],
+      "values": [
+        [
+          1
+        ]
+      ]
+    },
+    "httpWrongPassword": 401,
+    "httpExplicitTx": {
+      "begin": 201,
+      "run": 200,
+      "commit": 200
+    },
+    "httpStream200k": {
+      "status": 200,
+      "rows": 200000,
+      "ms": 295
+    },
+    "boltReturn1": 1,
+    "boltReadsHttpWrites": 2,
+    "httpReadsBoltWrites": 1,
+    "boltStream200kRows": 200000,
+    "boltStream200kMs": 12789,
+    "boltWrongPassword": "Neo.ClientError.Security.Unauthorized",
+    "latencyHttpMs": {
+      "n": 300,
+      "median": 0.8,
+      "p95": 1.2
+    },
+    "latencyBoltMs": {
+      "n": 300,
+      "median": 43.7,
+      "p95": 45.7
+    },
+    "parallelHttp50": {
+      "200": 50
+    },
+    "parallelBolt20": {
+      "fulfilled": 20
+    },
+    "noToken": "HTTP/1.1 401 Unauthorized",
+    "foreignOriginHttp": "HTTP/1.1 403 Forbidden",
+    "foreignOriginWebSocket": "HTTP/1.1 403 Forbidden",
+    "rebindHostWebSocket": "HTTP/1.1 403 Forbidden",
+    "noOriginWebSocket": "HTTP/1.1 101 Switching Protocols"
+  },
+  "basics_inproc_nagle": {
+    "httpReturn1": {
+      "fields": [
+        "x"
+      ],
+      "values": [
+        [
+          1
+        ]
+      ]
+    },
+    "httpWrongPassword": 401,
+    "httpExplicitTx": {
+      "begin": 201,
+      "run": 200,
+      "commit": 200
+    },
+    "httpStream200k": {
+      "status": 200,
+      "rows": 200000,
+      "ms": 318
+    },
+    "boltReturn1": 1,
+    "boltReadsHttpWrites": 2,
+    "httpReadsBoltWrites": 1,
+    "boltStream200kRows": 200000,
+    "boltStream200kMs": 12669,
+    "boltWrongPassword": "Neo.ClientError.Security.Unauthorized",
+    "latencyHttpMs": {
+      "n": 300,
+      "median": 0.8,
+      "p95": 1.4
+    },
+    "latencyBoltMs": {
+      "n": 300,
+      "median": 44.2,
+      "p95": 46.4
+    },
+    "parallelHttp50": {
+      "200": 50
+    },
+    "parallelBolt20": {
+      "fulfilled": 20
+    },
+    "noToken": "HTTP/1.1 401 Unauthorized",
+    "foreignOriginHttp": "HTTP/1.1 403 Forbidden",
+    "foreignOriginWebSocket": "HTTP/1.1 403 Forbidden",
+    "rebindHostWebSocket": "HTTP/1.1 403 Forbidden",
+    "noOriginWebSocket": "HTTP/1.1 101 Switching Protocols"
+  },
+  "noAuth_inproc": {
+    "boltWithArbitraryCredentials": 1,
+    "httpWithoutBasicButWithToken": 200,
+    "noOriginWebSocketUpgrade": "HTTP/1.1 101 Switching Protocols"
+  },
+  "controls": {
+    "statementTimeout300ms": {
+      "http": {
+        "status": 408,
+        "ms": 612,
+        "code": "42000"
+      },
+      "bolt": {
+        "code": "Neo.ClientError.Transaction.TransactionTimedOut",
+        "ms": 311
+      }
+    },
+    "httpCap1_tcp": {
+      "200": 1,
+      "502": 19
+    },
+    "httpCap1_inproc": {
+      "200": 20
+    },
+    "wsCap1_inproc": {
+      "secondSession": "ServiceUnavailable"
+    },
+    "boltIdle2s": {
+      "queryAfterIdle": 2,
+      "serverLog": [
+        "bolt: idle timeout; closing connection",
+        "inproc bolt: session ended after 2.0s",
+        "inproc bolt: session ended after 0.0s"
+      ],
+      "elapsedMs": 4542
+    }
+  },
+  "sharedInstance": {
+    "extra": {
+      "http": "http://127.0.0.1:36481",
+      "bolt": "bolt://127.0.0.1:36255"
+    },
+    "extraHttpReadsInprocWrite": 1,
+    "extraBoltReadsInprocWrite": 1,
+    "inprocHttpReadsExtraBoltWrite": 1
+  }
+}

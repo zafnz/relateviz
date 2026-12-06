@@ -1,0 +1,9 @@
+{
+  "name": "relateviz-issue-10-in-process-serving",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Driver for the issue #10 checks; Playwright is a throwaway install (see README)",
+  "dependencies": {
+    "neo4j-driver": "5.28.3"
+  }
+}

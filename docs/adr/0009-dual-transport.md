@@ -22,14 +22,14 @@ choice a Phase 0 outcome.
 
 Phase 0 compared the results of sixteen statements over HTTP and Bolt,
 both directly and through the embedded single port. All matched
-(T03 in [RESULTS.md](../../phase0/RESULTS.md)). The prototype used about 130 lines
+(T03 in [RESULTS.md](../../investigations/phase0/RESULTS.md)). The prototype used about 130 lines
 of transport-specific code for HTTP and 120 for Bolt. The experiments
 shared the code above those adapters.
 
 [Issue #14](https://github.com/zafnz/relateviz/issues/14) checked how each
 transport reports failures, conflicts, timeouts and expiry on the target
 Relate release, directly and through the embedded host
-([evidence](../../phase0/investigations/14-transport-behaviour/README.md)).
+([evidence](../../investigations/14-transport-behaviour/README.md)).
 Relate speaks Bolt 4.4 and 5.4, and element IDs exist only from Bolt 5.0: at
 4.4 the driver substitutes the numeric ID, so a node and a relationship can
 share an ID and lookups by element ID find nothing. The Relate engine never
@@ -141,7 +141,7 @@ cannot roll back an explicit HTTP transaction, because the server's CORS
 preflight does not allow `DELETE`. This affects only direct HTTP
 connections, from loopback and allowlisted origins alike. Embedded database
 requests are same-origin. An upstream report is drafted in
-[relate-bugs.md](../../phase0/relate-bugs.md). The fix is expected before
+[relate-bugs.md](../../investigations/phase0/relate-bugs.md). The fix is expected before
 RelateViz implements transactional editing, so no workaround is built.
 
 ## Verification

@@ -23,7 +23,7 @@ not. Cypher Integers are 64-bit, and Floats include `NaN`, `Infinity`,
 further differences on the way to a matching comparison: the two transports
 format fractional seconds differently, and the Query API stored typed
 temporal and duration parameters as text (T03, G03 in
-[RESULTS.md](../../phase0/RESULTS.md)).
+[RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 That last difference was the documented behaviour of the tested release,
 Relate v1.5.0. Relate has since made typed Query API parameters bind the
@@ -138,7 +138,7 @@ directly against `relate serve` and through an embedded host, on Relate
 `main` at `682272563ce1a125d546cf79f102530ffff7ea70` (version 1.5.1, not yet
 tagged), with Bolt 5.4 and the pinned driver
 ([issue #15](https://github.com/zafnz/relateviz/issues/15),
-`phase0/investigations/15-value-representation/`). In V2, keep these in the
+`investigations/15-value-representation/`). In V2, keep these in the
 transport comparison check, on both transports, against the pinned Relate
 release:
 

@@ -20,7 +20,7 @@ host passes. The Bolt WebSocket upgrade carries no session token
 ([ADR-0007](0007-session-authentication.md)). Phase 0 found that, with only
 the origin check, such a page could open the Bolt WebSocket and reach the
 embedded database login (N09 in
-[RESULTS.md](../../phase0/RESULTS.md)).
+[RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 Upstream Relate does not check `Host`. It blocks DNS rebinding with an
 `Origin` allowlist on state-changing HTTP requests and on WebSocket
@@ -84,7 +84,7 @@ RelateViz sets no WebSocket session cap on them, so only their shared
 connection cap bounds them
 ([ADR-0003](0003-embedded-relate-servers.md);
 [issue #11](https://github.com/zafnz/relateviz/issues/11),
-[evidence](../../phase0/investigations/11-session-auth/README.md)).
+[evidence](../../investigations/11-session-auth/README.md)).
 
 ## Verification
 

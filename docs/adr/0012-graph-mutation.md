@@ -23,7 +23,7 @@ endpoints may mean recreating it, and rules out a command-history or undo
 framework.
 
 Phase 0 confirmed that ordinary Cypher over either transport is enough
-(M01–M12 in [RESULTS.md](../../phase0/RESULTS.md)). Cypher has no statement
+(M01–M12 in [RESULTS.md](../../investigations/phase0/RESULTS.md)). Cypher has no statement
 that changes a relationship's type or endpoints in place.
 
 ## Decision

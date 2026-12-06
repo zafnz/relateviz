@@ -6,22 +6,29 @@ Instructions for AI agents developing RelateViz. This is the repository's agent 
 
 RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database. A database URL prefills the browser’s direct connection screen. The same web application also runs as static files connecting directly to a Relate server.
 
-The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
+The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `investigations/phase0/` and records its findings in `investigations/phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
-Build and test commands, run from `phase0/` (see `phase0/README.md`):
+Repository layout ([ADR-0018](docs/adr/0018-repository-layout.md)):
+
+- `native/`: the Rust crate that builds the `relateviz` executable. A placeholder until V2 work starts.
+- `web/`: the browser application. `web/src/core/` holds product logic and imports no React; `web/src/ui/` holds the React components. Placeholders until V2 work starts.
+- `investigations/`: experiments and their evidence. `investigations/phase0/` holds the Phase 0 plan, results and frozen prototype; `investigations/<issue>-<slug>/` holds one investigation each, as a standalone Cargo package with an empty `[workspace]` table.
+- `docs/`: specification, documentation and ADRs.
+
+Build and test commands for the Phase 0 prototype, run from `investigations/phase0/` (see `investigations/phase0/README.md`):
 
 - `(cd web && npm ci) && cargo build`: fetch the pinned browser driver, then build the prototype `relateviz` binary with the test page embedded.
-- `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `phase0/phase0-work/` with the reference CLI.
-- `NODE_PATH=<playwright>/node_modules timeout 1200 node scripts/browser-checks.js [scenario ...]`: integration checks; write `evidence/`. Playwright is a throwaway install, not a dependency; see `phase0/README.md`.
+- `scripts/make-fixtures.sh`: recreate the disposable fixture stores in `investigations/phase0/phase0-work/` with the reference CLI.
+- `NODE_PATH=<playwright>/node_modules timeout 1200 node scripts/browser-checks.js [scenario ...]`: integration checks; write `evidence/`. Playwright is a throwaway install, not a dependency; see `investigations/phase0/README.md`.
 
 ## Documentation to read
 
 Read the documents that cover an area before changing it.
 
 - `docs/PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
-- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria.
+- `investigations/phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria.
 - `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
-- `phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
+- `investigations/phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
 - `docs/`: end-user and developer documentation.
 - `docs/adr/`: architecture decision records.
@@ -37,10 +44,11 @@ Each kind of information has one home, chosen by who reads it:
 | `README.md` | End users | What RelateViz is and how to install, run and use it, at a high level. |
 | `docs/` | End users or developers; one audience per document | How to use RelateViz, or how to build and work on it. States what to do, not why. |
 | `docs/adr/` | Anyone asking why | Decisions with their context, alternatives, reasoning and history. |
+| `investigations/` | Anyone checking the evidence behind a decision | Experiment plans, harness code, evidence and findings. Decisions arising from them go in ADRs. |
 | `AGENTS.md` (this file) | AI agents | What most agents need on most tasks, such as layout, commands, conventions and rules, and where to find everything else. |
 | Code and script comments | Someone changing that code | What the code does. A reason only when the code would otherwise look wrong; link the ADR if there is one. |
 
-`docs/PROJECT.md`, `docs/WISHLIST.md` and `phase0/` hold the specification and plans; see [Documentation to read](#documentation-to-read).
+`docs/PROJECT.md`, `docs/WISHLIST.md` and `investigations/phase0/` hold the specification and plans; see [Documentation to read](#documentation-to-read).
 
 Before adding to a document, decide who reads it and what they need. Write to that reader's level, not to the deepest passage already there. An existing passage of implementation detail is not a pattern to follow: one justified exception does not make the document a place for more. If something you want to add does not fit the reader, put it where it does.
 
@@ -90,11 +98,11 @@ Throwaway installs, such as a tool for a one-off investigation, depend on where 
 
 The agent is inside the development container when `/.dockerenv` exists and `CARGO_TARGET_DIR` is `/home/vscode/.cache/cargo-target`; the image sets that variable. Treat any other environment, including other containers, as outside.
 
-Follow [ADR-0001](docs/adr/0001-development-environment.md) for host and container builds. The standalone Relate CLI stays optional; only the Phase 0 reference checks need it. Use the release named in [Phase 0 store variants](phase0/PHASE0.md#32-store-variants), which must match the revision of the embedded Relate crates, and update both in the same change.
+Follow [ADR-0001](docs/adr/0001-development-environment.md) for host and container builds. The standalone Relate CLI stays optional; only the Phase 0 reference checks need it. Use the release named in [Phase 0 store variants](investigations/phase0/PHASE0.md#32-store-variants), which must match the revision of the embedded Relate crates, and update both in the same change.
 
 ## Engineering rules
 
-Most of these rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold the full reasoning.
+Most of these rules come from `docs/PROJECT.md` and `investigations/phase0/PHASE0.md`; those files hold the full reasoning.
 
 - Prefer simple implementations, existing libraries and small verifiable changes. Do not build a general database abstraction, transport framework, command-history or undo framework, or any framework for hypothetical requirements.
 - RelateViz does not aim to be feature complete or to handle every case, especially in early versions. Leave a gap or a suboptimal behaviour rather than expanding scope to close it, and tell the developer about it. The maintainers decide whether it becomes a code comment noting the bug, an issue, or later work.

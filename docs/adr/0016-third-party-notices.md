@@ -21,7 +21,7 @@ require their text and copyright notices to accompany a binary
 distribution. Phase 0 checked that every dependency's licence is compatible
 with Apache-2.0, and noted that the minified JavaScript builds carry no
 licence header, but produced no notices file
-([RESULTS.md](../../phase0/RESULTS.md), "Other findings").
+([RESULTS.md](../../investigations/phase0/RESULTS.md), "Other findings").
 
 Upstream Relate already solves the Rust half of this. It commits a
 `THIRDPARTY-NOTICES.md` generated with `cargo-about` from the crates that

@@ -19,7 +19,7 @@ development. Phase 0 built and tested the prototype on one platform only:
 Linux on aarch64, with glibc, in a development container. The browser
 launcher has fallbacks for macOS and Windows that were written but never
 run, and no native build was made for either
-([RESULTS.md](../../phase0/RESULTS.md), "Tested versions and platform").
+([RESULTS.md](../../investigations/phase0/RESULTS.md), "Tested versions and platform").
 
 RelateViz is useful wherever Relate runs and a browser is normally
 available.

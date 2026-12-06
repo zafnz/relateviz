@@ -21,7 +21,7 @@ forking Relate, implementing a wire protocol or launching `relate serve`.
 server crates to share one upstream revision.
 
 Phase 0 established how this works in practice (N01, N03 in
-[RESULTS.md](../../phase0/RESULTS.md)). The Relate engine is published on
+[RESULTS.md](../../investigations/phase0/RESULTS.md)). The Relate engine is published on
 crates.io, but the server crates are not: upstream marks them
 `publish = false`, so their public functions carry no semantic-versioning
 promise. Upstream does document embedding as an intended use: the HTTP and
@@ -167,4 +167,4 @@ Phase 0 N01 and N03 passed on Linux aarch64. In V2:
 
 [Issue #13](https://github.com/zafnz/relateviz/issues/13) ran items 4 to 6 against Relate `main` at `6822725`
 (version 1.5.1, before its release); the harness and evidence are in
-[`phase0/investigations/13-server-limits/`](../../phase0/investigations/13-server-limits/).
+[`investigations/13-server-limits/`](../../investigations/13-server-limits/).

@@ -30,7 +30,7 @@ these distinguishable and the ontology and schema editor (V5) to show how
 they relate, without implying that every declaration is enforced.
 
 Phase 0 established how they behave (D01–D13, O01–O07 in
-[RESULTS.md](../../phase0/RESULTS.md)):
+[RESULTS.md](../../investigations/phase0/RESULTS.md)):
 
 - The stored ontology is a document. Storing, replacing or removing it
   changes no enforcement.
@@ -164,7 +164,7 @@ offer the earlier document.
 At the tested Relate release, an ontology whose relationship ends at a node
 with no properties is accepted when stored and fails when applied with an
 unhelpful error. This is reported upstream
-([relate-bugs.md](../../phase0/relate-bugs.md)); the application reports the
+([relate-bugs.md](../../investigations/phase0/relate-bugs.md)); the application reports the
 server's error and builds no workaround.
 
 ## Verification

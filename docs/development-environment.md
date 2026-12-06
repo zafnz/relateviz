@@ -18,7 +18,7 @@ Build and test commands will be added here once the prototype has them.
 Cargo will fetch the Relate engine and server crates from the same upstream
 revision. Cargo and npm lockfiles will be committed with their manifests. The
 standalone Relate CLI is optional and used for reference experiments. The
-[Phase 0 fixture instructions](../phase0/PHASE0.md#32-store-variants) give the
+[Phase 0 fixture instructions](../investigations/phase0/PHASE0.md#32-store-variants) give the
 release and checkout-local installation options.
 
 ## Contributing

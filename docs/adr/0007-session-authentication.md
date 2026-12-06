@@ -20,7 +20,7 @@ requires session and request protection for hosted database access and for
 native filesystem operations.
 
 Two facts from Phase 0 shape the design (N09, L03 in
-[RESULTS.md](../../phase0/RESULTS.md)). A browser cannot set headers on a
+[RESULTS.md](../../investigations/phase0/RESULTS.md)). A browser cannot set headers on a
 WebSocket handshake, so Bolt cannot carry a session header. And the URL
 printed on the console must be enough to open the application by hand, on
 this machine or through a forwarded port.
@@ -108,7 +108,7 @@ file beside the store.
   That is a file the user did not ask for beside their store, and a new
   credential for each run is enough
   ([issue #11](https://github.com/zafnz/relateviz/issues/11),
-  [evidence](../../phase0/investigations/11-session-auth/README.md)).
+  [evidence](../../investigations/11-session-auth/README.md)).
 
 ## Consequences
 

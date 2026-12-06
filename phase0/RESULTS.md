@@ -816,6 +816,8 @@ December 2026, as V2 behaviour, for review by the maintainers.
 
 ## Conclusions
 
+The proxy findings below describe the disposable prototype. For the V2 behaviour of database URLs on the command line, see the [product specification](../docs/PROJECT.md#4-command-line-interface).
+
 **Tested versions and platforms.** Relate v1.5.0 (engine and server crates
 at `2e1b4ad8`), neo4j-driver 5.28.3, Chromium 159, on Linux aarch64 in a VS
 Code dev container. No other platform was tested.

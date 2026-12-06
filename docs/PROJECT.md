@@ -11,7 +11,7 @@ embedded databases and existing network-accessible Relate servers.
 
 The primary distribution is a standalone command-line executable containing the web application. Running the executable starts a local HTTP
 listener, prints its URL and attempts to launch a browser. When supplied with a local database, RelateViz opens it and connects the
-application automatically. When supplied with a remote database URL, RelateViz can proxy the connection through its own HTTP listener.
+application automatically. A database URL on the command line prefills the connection screen for a direct browser connection.
 
 The web application should also be usable independently of the executable, as a static application connecting directly to a compatible
 database server.
@@ -93,7 +93,6 @@ Its responsibilities are:
 - Serving bundled web application assets and managing the native application session.
 - Opening existing local Relate databases, creating databases explicitly when requested, and hosting them through Relate's network
   interfaces.
-- Proxying connections to existing remote Relate servers when requested.
 - Exposing optional standard HTTP and Bolt listeners for other database clients.
 - Launching the browser, reporting listening URLs and managing process lifetime.
 - Providing narrowly scoped filesystem access for visualisation configuration files.
@@ -113,8 +112,7 @@ When deployed independently as static files, the application can connect directl
 security policies, server configuration and network reachability. It must not require a RelateViz-specific backend for these direct
 connections.
 
-The native executable may provide additional capabilities, such as adjacent sidecar access and remote connection proxying. The application
-should detect their availability and expose the relevant options.
+The application detects native capabilities such as adjacent sidecar access and exposes them when available.
 
 The application should share graph exploration and editing logic across transports. HTTP and Bolt may have separate connection,
 serialisation and transaction-handling code, but support for both should not require duplicate implementations of application features.
@@ -128,7 +126,7 @@ general-purpose database abstraction is not a project objective.
 RelateViz should reuse Relate's standard HTTP Query API and Bolt protocol, including the existing browser-compatible Bolt driver where
 applicable.
 
-The preferred native architecture exposes the application and its database connection through a single externally accessible HTTP port.
+When hosting an embedded database, the executable exposes the application and its database connection through a single externally accessible HTTP port.
 Static assets, session endpoints, configuration access and database requests can share this listener. Database communication should use
 relative or same-origin endpoints in this mode so it does not depend on a particular hostname or port number.
 
@@ -149,17 +147,14 @@ is a Phase 0 outcome.
 
 RelateViz supports the following intended operating modes:
 
-- **Static hosting:** The executable serves the application without opening a database. The user supplies a database connection URL in the
-  browser. Direct connections are supported; connections proxied through the executable are also desirable if feasible.
+- **Static hosting:** The executable serves the application and opens its connection screen. The user can enter a database URL there or
+  supply it on the command line. The browser connects directly to the selected server.
 - **Embedded hosting:** The executable opens a local database and automatically connects the application through its hosted database
   interface.
-- **Remote proxy:** The executable connects to a specified remote Relate server and proxies requests through the UI listener. The database
-  needs to be reachable from the machine running RelateViz, not necessarily from the user's browser.
 - **Independent static application:** The frontend runs without the native executable and connects directly to a database. Native
-  filesystem, proxy and process-lifecycle features are unavailable unless supplied by a compatible host.
+  filesystem and process-lifecycle features are unavailable unless supplied by a compatible host.
 
-The same web application is used in all modes. Where direct and proxied connections are both available, the connection screen should allow
-the user to select the appropriate mode.
+The same web application is used in all modes.
 
 ## 4. Command-line interface
 
@@ -174,12 +169,13 @@ development.
 | `relateviz :memory:` | Create a temporary in-memory database. |
 | `relateviz newdb.rl --create` | Explicitly create a new local database. |
 | `relateviz mydb.rl --ui 8080 --http 9090 --bolt 1010` | Serve the UI on port 8080 and expose additional standard HTTP and Bolt listeners on ports 9090 and 1010 respectively. |
-| `relateviz http://my.relate.server.com:8000/` | Proxy the remote HTTP database through the UI listener and preselect the connection. |
-| `relateviz bolt://server:7687` | Proxy the remote Bolt connection through the UI listener using WebSocket transport, if feasible. |
+| `relateviz http://my.relate.server.com:8000/` | Prefill the connection screen with the HTTP URL. |
+| `relateviz bolt://server:7687` | Prefill the connection screen with the Bolt URL. |
 | `relateviz mydb.rl --ui-format sidecar.json` | Use the specified visualisation configuration file instead of automatic sidecar discovery. |
 
-Remote URLs identify a connection target; supplying a URL on the command line requests proxy mode rather than merely prepopulating a direct
-browser connection. Authentication details may be provided through the connection interface where required.
+A supplied URL behaves exactly as if the user had typed it into the connection screen. The user can edit it, enter credentials and
+connect. The database must be reachable from the browser. For example, after launching RelateViz over SSH, a database URL containing
+`localhost` refers to the machine running the browser.
 
 ### 4.1 Options and defaults
 
@@ -190,9 +186,9 @@ browser connection. Authentication details may be provided through the connectio
 | `--bolt PORT` | Expose an additional standard Bolt database listener. |
 | `--host ADDRESS` | Override the default loopback listener binding. |
 | `--no-browser` | Suppress automatic browser launching. |
-| `--read-only` | Open a local database in read-only mode. This is the default. |
-| `--write` | Open a local database in read-write mode. |
-| `--create` | Explicitly create a new database, without overwriting an existing database. Creation requires writable access and implies `--write`. |
+| `--read-only` | Open a local database in read-only mode. |
+| `--write` | Open a local database in read-write mode. This is the default, so the option is redundant. |
+| `--create` | Explicitly create a new database, without overwriting an existing database. Creation requires writable access and cannot be combined with `--read-only`. |
 | `--keep-alive` | Keep the executable and its listeners running after the last browser tab disconnects. |
 | `--ui-format FILE` | Select a specific visualisation configuration file for loading and saving. |
 
@@ -239,9 +235,8 @@ Native listeners bind to loopback by default. Broader network exposure requires 
 filesystem operations must have appropriate session and request protections; loopback binding alone is not sufficient to protect a
 browser-accessible service.
 
-Remote proxy connections must not unintentionally expose an unrestricted network proxy. Credentials and database traffic should remain
-between the browser, the native executable where applicable, and the selected database server. RelateViz does not require an externally
-operated backend, user accounts or cloud services.
+For direct connections, the browser sends database credentials and queries to the selected database server. RelateViz does not require
+an externally operated backend, user accounts or cloud services.
 
 ## 5. Visualisation configuration
 
@@ -328,11 +323,9 @@ fixtures, commands and expected results belong in `PHASE0.md`, not this specific
 - **Transport equivalence:** Establish how results, identifiers, parameter values, transactions and errors differ between HTTP and Bolt, and
   whether those differences can be contained in small transport-specific implementations.
 - **Single-port hosting:** Serve the web application and embedded database communication through one externally accessible HTTP listener.
-- **Remote HTTP proxying:** Connect to an existing remote Relate HTTP endpoint through the UI listener.
-- **Remote Bolt proxying:** Establish whether Bolt over WebSocket can be proxied through the same UI listener without implementing a
-  separate Bolt protocol translation layer.
-- **Connection setup:** Support automatic connection for a supplied database path or remote URL, and a connection screen when no target is
-  supplied.
+- **Remote proxy feasibility:** Phase 0 explored forwarding HTTP and Bolt connections to remote servers through the UI listener.
+  This is an [unscheduled feature](WISHLIST.md#later-or-optional-ideas--unscheduled).
+- **Connection setup:** Verify automatic connection to an embedded database and direct browser connections from the connection screen.
 - **Independent frontend:** Confirm that the static application can perform direct database operations without the native executable.
 - **Connection diagnostics:** Expose authentication failures, unreachable servers, database errors and unsupported operations in usable
   forms.
@@ -422,8 +415,8 @@ Single-port hosting is a significant product requirement. If upstream integratio
 accepted reduction in remote-development convenience must be identified before proceeding. Failure of single-port Bolt proxying alone does
 not prevent single-port HTTP hosting.
 
-Failure of one network transport does not prevent the project from continuing with another. Remote proxy modes, additional listeners and
-independent static hosting may be limited where their requirements cannot be met without disproportionate implementation effort. The
+Failure of one network transport does not prevent the project from continuing with another. Additional listeners and independent static hosting
+may be limited where their requirements cannot be met without disproportionate implementation effort. The
 resulting limitations must be documented.
 
 If graph mutations or reliable entity addressing are unavailable over the supported interfaces, V3 graph editing must be reduced or

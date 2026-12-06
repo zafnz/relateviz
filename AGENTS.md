@@ -4,7 +4,7 @@ Instructions for AI agents developing RelateViz. This is the repository's agent 
 
 ## Project
 
-RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database or proxy a remote one. The same web application also runs as static files connecting directly to a Relate server.
+RelateViz is a browser-based graph explorer and editor for the Relate graph database. It ships as a single native executable, written in Rust, that serves a JavaScript or TypeScript web application and can open a local Relate database. A database URL prefills the browser’s direct connection screen. The same web application also runs as static files connecting directly to a Relate server.
 
 The project is in Phase 0 (technical feasibility). No product code exists yet. Phase 0 builds a disposable prototype under `phase0/` and records its findings in `phase0/RESULTS.md`. Production work (V2 onwards) starts only after the maintainers have reviewed those findings and made a continuation decision.
 
@@ -19,7 +19,7 @@ Build and test commands, run from `phase0/` (see `phase0/README.md`):
 Read the documents that cover an area before changing it.
 
 - `docs/PROJECT.md`: product specification. Covers intent, architecture, operating modes, CLI, visualisation configuration, the V2–V5 plan and non-goals. Read it before any task.
-- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria. Its "Clarification to PROJECT.md" section overrides `docs/PROJECT.md` on the local database access default: existing databases open read-write.
+- `phase0/PHASE0.md`: Phase 0 experiment plan, test IDs, fixtures, priorities and exit criteria.
 - `docs/WISHLIST.md`: feature inventory grouped by version. A feature listed under a later version is out of scope for the current one.
 - `phase0/RESULTS.md`: Phase 0 outcomes and the recommended V2 architecture, once it exists.
 - `docs/development-environment.md`: required and optional development tools, commit signing, and the development container.
@@ -58,15 +58,22 @@ Do not name individuals in documentation, comments, ADRs or PR descriptions. Whe
 
 ## Architecture decisions
 
-Before changing architecture, public behaviour, persistence, or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and link them in the PR.
+Before changing architecture, public behaviour, persistence, security, major dependencies or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and cite them in the PR.
 
-If the task introduces a new durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
+New durable decisions require an ADR before implementation. Use sequential four-digit identifiers, existing YAML frontmatter conventions, and Context, Decision, Alternatives, Consequences and Verification sections. Keep each ADR focused on one decision. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
 
-Use `proposed` while the decision is open; until it is accepted, change the decision by editing the ADR itself. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation.
+- **Proposed:** A decision under discussion. Revise the existing ADR as evidence emerges and discussions progress.
+- **Accepted:** A decision explicitly agreed by the maintainers. An ADR may be accepted independently or alongside implementation. Implementation must not merge before its governing ADR is accepted.
+- **Superseded:** A decision replaced by a subsequent accepted ADR.
+- **Withdrawn:** A proposal abandoned without replacement. Record why.
 
-An accepted ADR is a historical record. Do not edit it, even when the decision it records later changes. The one exception is superseding it: set its status to `superseded` and link the ADR that replaces it. If a task changes or conflicts with an accepted decision, tell the developer that a new ADR may be needed. Do not write one without their permission.
+Accepted ADRs are immutable. Changing an accepted decision requires a new ADR explaining what changed and why. Link the previous ADR from its replacement and update the original's `status` and `status_note` once the replacement is accepted. For partial supersession, identify the affected sections; the remainder stays authoritative.
 
-Routine implementation and maintenance go directly in the PR.
+Never delete, renumber or reuse ADR identifiers. Preserve historical reasoning rather than rewriting it to reflect current architecture.
+
+When implementation or experimentation reveals a conflict with an accepted decision, present the evidence and proposed alternative to the developer. Obtain agreement before deviating from the decision. Agents may propose decisions but must not approve their own proposals.
+
+Routine implementation, maintenance, reversible refactoring and exploratory experiments do not require ADRs. Experimental findings belong in experiment documentation; decisions arising from them belong in ADRs.
 
 ## Development environment
 
@@ -95,7 +102,7 @@ These rules come from `docs/PROJECT.md` and `phase0/PHASE0.md`; those files hold
 - Documented Relate behaviour is authoritative. When Relate behaves differently from its documentation, reproduce the difference with the smallest client or CLI example, record it, and raise it with the developer before writing a workaround.
 - Mutation and schema tests and experiments run only against disposable databases, never against a user's existing database.
 - A presentation change never silently creates a sidecar file or ontology metadata. The user chooses the destination.
-- Native listeners bind to loopback by default. Loopback binding does not protect a browser-reachable service, so hosted database access and native filesystem operations need session and request protection. The remote proxy must not become an open network proxy.
+- Native listeners bind to loopback by default. Loopback binding does not protect a browser-reachable service, so hosted database access and native filesystem operations need session and request protection.
 - The project is Apache-2.0. Check the licence of every dependency and of any copied code before adding it, and keep required licence and notice files.
 
 ## Branching and pull requests

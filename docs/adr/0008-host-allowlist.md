@@ -50,7 +50,7 @@ which the machine may be reached are not known.
 ## Alternatives
 
 - **Origin check alone.** Does not stop rebinding, as described above.
-- **Rely on database authentication for Bolt.** The generated password is
+- **Rely on database authentication for Bolt.** The session token is
   strong, but leaving the login reachable from any web page is an
   unnecessary exposure.
 - **Always require an explicit list of allowed names.** Safer when
@@ -80,9 +80,10 @@ is served only for a loopback origin or the hosted Neo4j Browser and
 Console (`https://browser.neo4j.io`, `https://console.neo4j.io`); a request
 without an `Origin` is served. The hosted Neo4j applications can therefore
 connect to these listeners with the printed database credentials.
-RelateViz sets no WebSocket session cap on them, so only the process-wide
+RelateViz sets no WebSocket session cap on them, so only their shared
 connection cap bounds them
-([issue #11](https://github.com/zafnz/relateviz/issues/11),
+([ADR-0003](0003-embedded-relate-servers.md);
+[issue #11](https://github.com/zafnz/relateviz/issues/11),
 [evidence](../../phase0/investigations/11-session-auth/README.md)).
 
 ## Verification

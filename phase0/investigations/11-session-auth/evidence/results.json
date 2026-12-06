@@ -1,0 +1,830 @@
+{
+  "environment": {
+    "relateRevision": "682272563ce1a125d546cf79f102530ffff7ea70",
+    "node": "v26.14.0",
+    "neo4jDriver": "5.28.3",
+    "os": "Linux 6.12.54-linuxkit"
+  },
+  "basic: http listener": {
+    "basicRelateviz": {
+      "status": 200
+    },
+    "basicAnyUser": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1002
+    },
+    "basicEmptyUser": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1005
+    },
+    "bearer": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1005
+    },
+    "basicWrong": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1004
+    },
+    "bearerWrong": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1007
+    },
+    "noCredential": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\""
+    },
+    "showCurrentUser": [
+      [
+        "relate",
+        [
+          "admin"
+        ],
+        []
+      ]
+    ]
+  },
+  "basic: http hand-off": {
+    "basicRelateviz": {
+      "status": 200
+    },
+    "basicAnyUser": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1007
+    },
+    "basicEmptyUser": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1004
+    },
+    "bearer": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1004
+    },
+    "basicWrong": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1003
+    },
+    "bearerWrong": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\"",
+      "ms": 1009
+    },
+    "noCredential": {
+      "status": 401,
+      "challenge": "Basic realm=\"relate\""
+    },
+    "showCurrentUser": [
+      [
+        "relate",
+        [
+          "admin"
+        ],
+        []
+      ]
+    ]
+  },
+  "basic: http transaction across credential forms": {
+    "begin": 201,
+    "txId": true,
+    "run": 200,
+    "commit": 200
+  },
+  "basic: bolt listener, raw over TCP": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1012
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1011
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1007
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1001
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1004
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1012
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1011
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1005
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1007
+    }
+  },
+  "basic: bolt listener, raw over WebSocket": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1012
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1012
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1008
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1009
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1011
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1006
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1005
+    }
+  },
+  "basic: bolt hand-off, raw over WebSocket": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1001
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1008
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relateviz"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1001
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1006
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1004
+    }
+  },
+  "basic: node driver over TCP": {
+    "basicRelateviz": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relateviz",
+      "showTransactionsUsernames": [
+        "relateviz"
+      ]
+    },
+    "basicEmptyUser": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "bearer": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    }
+  },
+  "basic: browser driver and fetch": {
+    "pageOrigin": "http://127.0.0.1:<port>",
+    "bolt listener basic('', token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "bolt listener basic('relateviz', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relateviz"
+    },
+    "bolt listener bearer(token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "bolt handoff basic('', token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "bolt handoff basic('relateviz', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relateviz"
+    },
+    "bolt handoff bearer(token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "http listener Bearer": 401,
+    "http listener Basic(':' + token)": 401,
+    "http handoff Bearer": 401,
+    "http handoff Basic(':' + token)": 401
+  },
+  "custom: http listener": {
+    "basicRelateviz": {
+      "status": 200
+    },
+    "basicAnyUser": {
+      "status": 200
+    },
+    "basicEmptyUser": {
+      "status": 200
+    },
+    "bearer": {
+      "status": 200
+    },
+    "basicWrong": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\"",
+      "ms": 1005
+    },
+    "bearerWrong": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\"",
+      "ms": 1004
+    },
+    "noCredential": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\""
+    },
+    "showCurrentUser": [
+      [
+        "relate",
+        [
+          "admin"
+        ],
+        []
+      ]
+    ]
+  },
+  "custom: http hand-off": {
+    "basicRelateviz": {
+      "status": 200
+    },
+    "basicAnyUser": {
+      "status": 200
+    },
+    "basicEmptyUser": {
+      "status": 200
+    },
+    "bearer": {
+      "status": 200
+    },
+    "basicWrong": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\"",
+      "ms": 1001
+    },
+    "bearerWrong": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\"",
+      "ms": 1008
+    },
+    "noCredential": {
+      "status": 401,
+      "challenge": "Bearer realm=\"relate\""
+    },
+    "showCurrentUser": [
+      [
+        "relate",
+        [
+          "admin"
+        ],
+        []
+      ]
+    ]
+  },
+  "custom: http transaction across credential forms": {
+    "begin": 201,
+    "txId": true,
+    "run": 200,
+    "commit": 200
+  },
+  "custom: bolt listener, raw over TCP": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1010
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1001
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1007
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    }
+  },
+  "custom: bolt listener, raw over WebSocket": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1005
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1010
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1010
+    }
+  },
+  "custom: bolt hand-off, raw over WebSocket": {
+    "4.4 basicRelateviz": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicAnyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 basicEmptyUser": {
+      "negotiated": "4.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "4.4 bearer": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "4.4 basicWrong": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1007
+    },
+    "4.4 none": {
+      "negotiated": "4.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1003
+    },
+    "5.4 basicRelateviz": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicAnyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 basicEmptyUser": {
+      "negotiated": "5.4",
+      "auth": "SUCCESS",
+      "username": "relate"
+    },
+    "5.4 bearer": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    },
+    "5.4 basicWrong": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1006
+    },
+    "5.4 none": {
+      "negotiated": "5.4",
+      "auth": "FAILURE",
+      "code": "Neo.ClientError.Security.Unauthorized",
+      "ms": 1002
+    }
+  },
+  "custom: node driver over TCP": {
+    "basicRelateviz": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate",
+      "showTransactionsUsernames": [
+        ""
+      ]
+    },
+    "basicEmptyUser": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate",
+      "showTransactionsUsernames": [
+        ""
+      ]
+    },
+    "bearer": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    }
+  },
+  "custom: browser driver and fetch": {
+    "pageOrigin": "http://127.0.0.1:<port>",
+    "bolt listener basic('', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate"
+    },
+    "bolt listener basic('relateviz', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate"
+    },
+    "bolt listener bearer(token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "bolt handoff basic('', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate"
+    },
+    "bolt handoff basic('relateviz', token)": {
+      "ok": true,
+      "protocol": 5.4,
+      "username": "relate"
+    },
+    "bolt handoff bearer(token)": {
+      "ok": false,
+      "code": "Neo.ClientError.Security.Unauthorized"
+    },
+    "http listener Bearer": 200,
+    "http listener Basic(':' + token)": 200,
+    "http handoff Bearer": 200,
+    "http handoff Basic(':' + token)": 200
+  },
+  "custom: optional listener origin policy (prototype configuration)": {
+    "httpPost": {
+      "none": 200,
+      "loopback": 200,
+      "neo4jBrowser": 200,
+      "neo4jConsole": 200,
+      "foreign": 403
+    },
+    "httpPreflight": {
+      "loopback": {
+        "status": 204,
+        "allowOrigin": "http://localhost:5555",
+        "allowHeaders": "Authorization, Content-Type, sentry-trace, baggage"
+      },
+      "neo4jBrowser": {
+        "status": 204,
+        "allowOrigin": "https://browser.neo4j.io",
+        "allowHeaders": "Authorization, Content-Type, sentry-trace, baggage"
+      },
+      "neo4jConsole": {
+        "status": 204,
+        "allowOrigin": "https://console.neo4j.io",
+        "allowHeaders": "Authorization, Content-Type, sentry-trace, baggage"
+      },
+      "foreign": {
+        "status": 204,
+        "allowOrigin": null,
+        "allowHeaders": "Authorization, Content-Type, sentry-trace, baggage"
+      }
+    },
+    "boltUpgrade": {
+      "none": "HTTP/1.1 101 Switching Protocols",
+      "loopback": "HTTP/1.1 101 Switching Protocols",
+      "neo4jBrowser": "HTTP/1.1 101 Switching Protocols",
+      "neo4jConsole": "HTTP/1.1 101 Switching Protocols",
+      "foreign": "HTTP/1.1 403 Forbidden"
+    },
+    "httpPostForeignHost": 200,
+    "boltUpgradeForeignHostAndOrigin": "HTTP/1.1 403 Forbidden",
+    "boltUpgradeForeignHostNoOrigin": "HTTP/1.1 101 Switching Protocols"
+  },
+  "custom: WebSocket sessions with the shared accept cap set to 8 and no WebSocket cap": {
+    "accepted": 8,
+    "refused": 5,
+    "httpListenerWhileBoltFull": "ECONNRESET"
+  },
+  "files beside the store": {
+    "basic dir": {
+      "write": 200,
+      "besideStore": [
+        "graph"
+      ],
+      "tokenFileMode": null,
+      "banner": []
+    },
+    "basic rl": {
+      "write": 200,
+      "besideStore": [
+        "graph.rl"
+      ],
+      "tokenFileMode": null,
+      "banner": []
+    },
+    "custom dir": {
+      "write": 200,
+      "besideStore": [
+        "graph"
+      ],
+      "tokenFileMode": null,
+      "banner": []
+    },
+    "custom rl": {
+      "write": 200,
+      "besideStore": [
+        "graph.rl"
+      ],
+      "tokenFileMode": null,
+      "banner": []
+    },
+    "resolve dir": {
+      "write": "skipped",
+      "besideStore": [
+        "graph",
+        "graph.auth-token"
+      ],
+      "tokenFileMode": "600",
+      "banner": [
+        "BANNER auth: generated token for user relate: <token>",
+        "BANNER auth: persisted at <dir>/graph.auth-token (reused on restart)"
+      ]
+    },
+    "resolve rl": {
+      "write": "skipped",
+      "besideStore": [
+        "graph.rl",
+        "graph.rl.auth-token"
+      ],
+      "tokenFileMode": "600",
+      "banner": [
+        "BANNER auth: generated token for user relate: <token>",
+        "BANNER auth: persisted at <dir>/graph.rl.auth-token (reused on restart)"
+      ]
+    },
+    "relate serve no --auth": {
+      "besideStore": [
+        "graph",
+        "graph.auth-token"
+      ],
+      "banner": [
+        "auth: generated token for user relate: <token>",
+        "auth: persisted at <dir>/graph.auth-token (reused on restart)"
+      ]
+    },
+    "relate serve --auth u:p": {
+      "besideStore": [
+        "graph"
+      ],
+      "banner": [
+        "auth: basic (from --auth)"
+      ]
+    }
+  }
+}

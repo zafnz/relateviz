@@ -35,6 +35,9 @@ The process exits when:
 change this: without `--keep-alive` the process exits after the last tab
 even if `--http` or `--bolt` listeners are in use.
 
+Every exit, including one on SIGINT or SIGTERM, ends the process without a
+final database checkpoint ([ADR-0003](0003-embedded-relate-servers.md)).
+
 A tab whose heartbeat ends first shows that the connection was interrupted
 and retries. If the host does not come back, it shows a disconnected state
 and stops presenting the database as available.
@@ -66,6 +69,10 @@ grace period covers reconnection.
 
 A tab left open keeps the process, and the store lock, alive indefinitely.
 
+Exit does not wait for the database. On a store of 1,000,000 nodes a final
+checkpoint after writes would have added about 2 seconds, with no gain at
+the next open ([issue #13](https://github.com/zafnz/relateviz/issues/13)).
+
 ## Verification
 
 Phase 0 L03 passed, and L02 showed the heartbeat working through VS Code
@@ -76,7 +83,7 @@ port forwarding. In V2:
    keeps it alive; closing the last exits after the disconnect grace period.
 3. An interruption shorter than the grace period recovers without exit.
 4. After Ctrl+C, an open tab shows the disconnected state, and the store
-   can be reopened.
+   can be reopened with every committed change.
 5. With `--keep-alive`, the process stays up with no tab and a new tab
    connects.
 6. Leave a tab in the background for longer than the disconnect grace

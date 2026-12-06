@@ -1,0 +1,9 @@
+{
+  "name": "relateviz-issue-13-server-limits",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Driver for the issue #13 checks",
+  "dependencies": {
+    "neo4j-driver": "5.28.3"
+  }
+}

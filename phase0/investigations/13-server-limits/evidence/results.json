@@ -1,0 +1,910 @@
+{
+  "environment": {
+    "relateRevision": "682272563ce1a125d546cf79f102530ffff7ea70",
+    "node": "v26.14.0",
+    "neo4jDriver": "5.28.3",
+    "os": "Linux 6.12.54-linuxkit",
+    "cpus": 12
+  },
+  "timeouts": {
+    "tcp": {
+      "httpRequestBudget": {
+        "status": 408,
+        "ms": 526,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "query timed out after 500ms"
+          }
+        ]
+      },
+      "httpServerDefault30s": {
+        "status": 408,
+        "ms": 30004,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "query timed out after 30s"
+          }
+        ]
+      },
+      "httpLongerBudget": {
+        "status": 200,
+        "ms": 5126,
+        "rows": 1
+      },
+      "boltRequestBudget": {
+        "code": "Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration",
+        "message": "query timed out after 500ms",
+        "ms": 514
+      },
+      "boltServerDefault30s": {
+        "code": "Neo.ClientError.Transaction.TransactionTimedOut",
+        "message": "query timed out after 30s",
+        "ms": 30003
+      },
+      "boltAfterTimeout": {
+        "rows": 1,
+        "ms": 1
+      }
+    },
+    "inproc": {
+      "httpRequestBudget": {
+        "status": 408,
+        "ms": 503,
+        "errors": [
+          {
+            "code": "42000",
+            "message": "query timed out after 500ms"
+          }
+        ]
+      },
+      "httpServerDefault30s": "not repeated",
+      "httpLongerBudget": {
+        "status": 200,
+        "ms": 5050,
+        "rows": 1
+      },
+      "boltRequestBudget": {
+        "code": "Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration",
+        "message": "query timed out after 500ms",
+        "ms": 503
+      },
+      "boltServerDefault30s": "not repeated",
+      "boltAfterTimeout": {
+        "rows": 1,
+        "ms": 0
+      }
+    }
+  },
+  "caps": {
+    "prototype_tcp_sharedCap": {
+      "before": {
+        "http": {
+          "status": 200,
+          "ms": 22,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 4
+        }
+      },
+      "idleHttp": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 502,
+            "ms": 1,
+            "proxyError": "upstream request failed: connection error"
+          },
+          "bolt": {
+            "ok": false,
+            "error": "error",
+            "ms": 2
+          }
+        }
+      },
+      "idleHttpAfter11s": {
+        "held": 0,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 2,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 1
+          }
+        }
+      },
+      "idleBolt": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 502,
+            "ms": 1,
+            "proxyError": "upstream request failed: connection error"
+          },
+          "bolt": {
+            "ok": false,
+            "error": "error",
+            "ms": 1
+          }
+        },
+        "extra129thOpen": 0
+      },
+      "idleBoltAfter11s": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 502,
+            "ms": 5,
+            "proxyError": "upstream request failed: connection error"
+          },
+          "bolt": {
+            "ok": false,
+            "error": "error",
+            "ms": 3
+          }
+        }
+      },
+      "after": {
+        "http": {
+          "status": 200,
+          "ms": 6,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 4
+        }
+      }
+    },
+    "tcp_separateCaps": {
+      "before": {
+        "http": {
+          "status": 200,
+          "ms": 3,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 2
+        }
+      },
+      "idleHttp": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 6,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 3
+          }
+        }
+      },
+      "idleHttpAfter11s": {
+        "held": 0,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 4,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 2
+          }
+        }
+      },
+      "idleBolt": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 3,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 2
+          }
+        },
+        "extra129thOpen": 0
+      },
+      "idleBoltAfter11s": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 3,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 1
+          }
+        }
+      },
+      "after": {
+        "http": {
+          "status": 200,
+          "ms": 4,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 4
+        }
+      }
+    },
+    "inproc_separateCaps": {
+      "before": {
+        "http": {
+          "status": 200,
+          "ms": 3,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 1
+        }
+      },
+      "idleHttp": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 2,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 2
+          }
+        }
+      },
+      "idleHttpAfter11s": {
+        "held": 0,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 3,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 1
+          }
+        }
+      },
+      "idleBolt": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 5,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 3
+          }
+        },
+        "extra129thOpen": 0
+      },
+      "idleBoltAfter11s": {
+        "held": 128,
+        "ui": {
+          "http": {
+            "status": 200,
+            "ms": 6,
+            "rows": 1
+          },
+          "bolt": {
+            "ok": true,
+            "version": "0.0.4.5",
+            "ms": 3
+          }
+        }
+      },
+      "after": {
+        "http": {
+          "status": 200,
+          "ms": 5,
+          "rows": 1
+        },
+        "bolt": {
+          "ok": true,
+          "version": "0.0.4.5",
+          "ms": 3
+        }
+      }
+    }
+  },
+  "queries": {
+    "fixture": "1,000,000 nodes, 3,880,000 relationships (server-limits gen STORE 1000000); directory store 81 MiB",
+    "statementTimeoutSecs": 30,
+    "results": {
+      "D01_labels": {
+        "http": {
+          "status": 200,
+          "ms": 21,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 8
+        }
+      },
+      "D02_relationshipTypes": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 1
+        }
+      },
+      "D03_propertyKeys": {
+        "http": {
+          "status": 200,
+          "ms": 735,
+          "rows": 13
+        },
+        "bolt": {
+          "rows": 13,
+          "ms": 732
+        }
+      },
+      "D04_nodeTypeProperties": {
+        "http": {
+          "status": 200,
+          "ms": 701,
+          "rows": 19
+        },
+        "bolt": {
+          "rows": 19,
+          "ms": 701
+        }
+      },
+      "D05_relTypeProperties": {
+        "http": {
+          "status": 200,
+          "ms": 504,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 536
+        }
+      },
+      "D06_visualization_false": {
+        "http": {
+          "status": 200,
+          "ms": 1728,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 1746
+        }
+      },
+      "D06_visualization_default": {
+        "http": {
+          "status": 200,
+          "ms": 1574,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 1542
+        }
+      },
+      "D09_indexes": {
+        "http": {
+          "status": 200,
+          "ms": 2,
+          "rows": 6
+        },
+        "bolt": {
+          "rows": 6,
+          "ms": 2
+        }
+      },
+      "D10_constraints": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 0
+        },
+        "bolt": {
+          "rows": 0,
+          "ms": 1
+        }
+      },
+      "nodeCount": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 0
+        }
+      },
+      "relationshipCount": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 1
+        }
+      },
+      "D12_labelSetCounts": {
+        "http": {
+          "status": 200,
+          "ms": 0,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 1
+        }
+      },
+      "labelCounts": {
+        "http": {
+          "status": 200,
+          "ms": 797,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 777
+        }
+      },
+      "D13_endpointCounts": {
+        "http": {
+          "status": 200,
+          "ms": 5096,
+          "rows": 9
+        },
+        "bolt": {
+          "rows": 9,
+          "ms": 5213
+        }
+      },
+      "propertySample": {
+        "http": {
+          "status": 200,
+          "ms": 31,
+          "rows": 3
+        },
+        "bolt": {
+          "rows": 3,
+          "ms": 29
+        }
+      },
+      "expandOneNode": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 8
+        },
+        "bolt": {
+          "rows": 8,
+          "ms": 1
+        }
+      },
+      "expandTwoHops": {
+        "http": {
+          "status": 200,
+          "ms": 12,
+          "rows": 131
+        },
+        "bolt": {
+          "rows": 131,
+          "ms": 6
+        }
+      },
+      "layoutSample": {
+        "http": {
+          "status": 200,
+          "ms": 50,
+          "rows": 1000
+        },
+        "bolt": {
+          "rows": 1000,
+          "ms": 14
+        }
+      },
+      "layoutLabel": {
+        "http": {
+          "status": 200,
+          "ms": 105,
+          "rows": 2000
+        },
+        "bolt": {
+          "rows": 2000,
+          "ms": 33
+        }
+      },
+      "unboundedNodes": {
+        "http": {
+          "status": 200,
+          "ms": 337,
+          "rows": 25000
+        },
+        "bolt": {
+          "rows": 25000,
+          "ms": 135
+        }
+      }
+    }
+  },
+  "exit": {
+    "commitsPerSession": 10000,
+    "results": {
+      "directory": {
+        "baselineReopen": {
+          "open_ms": "3916",
+          "first_query_ms": "0",
+          "count": "[[Int(1000000)]]",
+          "bytes_before": "84260705",
+          "wal_bytes_before": "27"
+        },
+        "noCheckpoint": {
+          "sessionSeconds": 6.779,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=3.0 wal_bytes=2338607 store_bytes=86599285",
+          "exitLine": "EXIT checkpoint=none ms=0",
+          "exitMs": 57,
+          "reopen": {
+            "open_ms": "3874",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "86599285",
+            "wal_bytes_before": "2338607"
+          }
+        },
+        "checkpointIfPending": {
+          "sessionSeconds": 6.654,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=2.8 wal_bytes=2338607 store_bytes=86599285",
+          "exitLine": "EXIT checkpoint=Ok(()) ms=2103 wal_bytes_after=27",
+          "exitMs": 2164,
+          "reopen": {
+            "open_ms": "4007",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "84497592",
+            "wal_bytes_before": "27"
+          }
+        },
+        "noCheckpointAfterTimedCheckpoint": {
+          "sessionSeconds": 21.961,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=3.1 wal_bytes=2338615 store_bytes=86599293",
+          "exitLine": "EXIT checkpoint=none ms=0",
+          "exitMs": 86,
+          "reopen": {
+            "open_ms": "3968",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "84497592",
+            "wal_bytes_before": "27"
+          }
+        },
+        "readOnlyCheckpointOnExit": {
+          "exitLine": "EXIT checkpoint=Ok(()) ms=0 wal_bytes_after=27",
+          "exitMs": 56
+        }
+      },
+      "rl": {
+        "baselineReopen": {
+          "open_ms": "3816",
+          "first_query_ms": "0",
+          "count": "[[Int(1000000)]]",
+          "bytes_before": "202797056",
+          "wal_bytes_before": "0"
+        },
+        "noCheckpoint": {
+          "sessionSeconds": 6.347,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=2.5 wal_bytes=0 store_bytes=202797056",
+          "exitLine": "EXIT checkpoint=none ms=0",
+          "exitMs": 57,
+          "reopen": {
+            "open_ms": "3882",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "202797056",
+            "wal_bytes_before": "0"
+          }
+        },
+        "checkpointIfPending": {
+          "sessionSeconds": 6.163,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=2.3 wal_bytes=0 store_bytes=202797056",
+          "exitLine": "EXIT checkpoint=Ok(()) ms=2143 wal_bytes_after=0",
+          "exitMs": 2200,
+          "reopen": {
+            "open_ms": "4046",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "202797056",
+            "wal_bytes_before": "0"
+          }
+        },
+        "noCheckpointAfterTimedCheckpoint": {
+          "sessionSeconds": 21.697,
+          "writeLoad": "WRITE_LOAD commits=10000 seconds=2.8 wal_bytes=0 store_bytes=202797056",
+          "exitLine": "EXIT checkpoint=none ms=0",
+          "exitMs": 99,
+          "reopen": {
+            "open_ms": "3992",
+            "first_query_ms": "0",
+            "count": "[[Int(1010000)]]",
+            "bytes_before": "202797056",
+            "wal_bytes_before": "0"
+          }
+        },
+        "readOnlyCheckpointOnExit": {
+          "exitLine": "EXIT checkpoint=Ok(()) ms=0 wal_bytes_after=0",
+          "exitMs": 59
+        }
+      }
+    }
+  },
+  "queries3m": {
+    "fixture": "3,000,000 nodes, 11,640,000 relationships (server-limits gen STORE 3000000); directory store 242 MiB",
+    "statementTimeoutSecs": 30,
+    "results": {
+      "D01_labels": {
+        "http": {
+          "status": 200,
+          "ms": 28,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 9
+        }
+      },
+      "D02_relationshipTypes": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 1
+        }
+      },
+      "D03_propertyKeys": {
+        "http": {
+          "status": 200,
+          "ms": 4193,
+          "rows": 13
+        },
+        "bolt": {
+          "rows": 13,
+          "ms": 3878
+        }
+      },
+      "D04_nodeTypeProperties": {
+        "http": {
+          "status": 200,
+          "ms": 2177,
+          "rows": 19
+        },
+        "bolt": {
+          "rows": 19,
+          "ms": 2178
+        }
+      },
+      "D05_relTypeProperties": {
+        "http": {
+          "status": 200,
+          "ms": 3488,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 3376
+        }
+      },
+      "D06_visualization_false": {
+        "http": {
+          "status": 200,
+          "ms": 8304,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 8327
+        }
+      },
+      "D06_visualization_default": {
+        "http": {
+          "status": 200,
+          "ms": 7779,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 7665
+        }
+      },
+      "D09_indexes": {
+        "http": {
+          "status": 200,
+          "ms": 3,
+          "rows": 6
+        },
+        "bolt": {
+          "rows": 6,
+          "ms": 2
+        }
+      },
+      "D10_constraints": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 0
+        },
+        "bolt": {
+          "rows": 0,
+          "ms": 1
+        }
+      },
+      "nodeCount": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 1
+        }
+      },
+      "relationshipCount": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 1
+        },
+        "bolt": {
+          "rows": 1,
+          "ms": 0
+        }
+      },
+      "D12_labelSetCounts": {
+        "http": {
+          "status": 200,
+          "ms": 1,
+          "rows": 5
+        },
+        "bolt": {
+          "rows": 5,
+          "ms": 0
+        }
+      },
+      "labelCounts": {
+        "http": {
+          "status": 507,
+          "ms": 877,
+          "errors": [
+            {
+              "code": "42000",
+              "message": "This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expression-memory-limit."
+            }
+          ]
+        },
+        "bolt": {
+          "code": "Neo.ClientError.General.TransactionOutOfMemoryError",
+          "message": "This statement tried to build a single value of 256 MB. This is a safety limit protecting against memory exhaustion (not a database limit) — build the value in smaller pieces, or raise it with --expre",
+          "ms": 834
+        }
+      },
+      "D13_endpointCounts": {
+        "http": {
+          "status": 200,
+          "ms": 19142,
+          "rows": 9
+        },
+        "bolt": {
+          "rows": 9,
+          "ms": 19409
+        }
+      },
+      "propertySample": {
+        "http": {
+          "status": 200,
+          "ms": 38,
+          "rows": 3
+        },
+        "bolt": {
+          "rows": 3,
+          "ms": 73
+        }
+      },
+      "expandOneNode": {
+        "http": {
+          "status": 200,
+          "ms": 2,
+          "rows": 8
+        },
+        "bolt": {
+          "rows": 8,
+          "ms": 1
+        }
+      },
+      "expandTwoHops": {
+        "http": {
+          "status": 200,
+          "ms": 12,
+          "rows": 131
+        },
+        "bolt": {
+          "rows": 131,
+          "ms": 6
+        }
+      },
+      "layoutSample": {
+        "http": {
+          "status": 200,
+          "ms": 57,
+          "rows": 1000
+        },
+        "bolt": {
+          "rows": 1000,
+          "ms": 19
+        }
+      },
+      "layoutLabel": {
+        "http": {
+          "status": 200,
+          "ms": 119,
+          "rows": 2000
+        },
+        "bolt": {
+          "rows": 2000,
+          "ms": 45
+        }
+      },
+      "unboundedNodes": {
+        "http": {
+          "status": 200,
+          "ms": 334,
+          "rows": 25000
+        },
+        "bolt": {
+          "rows": 25000,
+          "ms": 110
+        }
+      }
+    }
+  }
+}

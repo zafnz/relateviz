@@ -23,6 +23,8 @@ origin and rolls back correctly.
 
 - Relate v1.5.0 (`2e1b4ad81adb06a7d248f861cfc788a4fb9dfc68`), `relate-linux-arm64`
 - Chromium 159 (headless); any browser that enforces CORS is affected
+- Still present on Relate `main` at `682272563ce1a125d546cf79f102530ffff7ea70`
+  (version 1.5.1), for loopback and `--origin` allowlisted origins alike
 
 ### Steps to reproduce
 

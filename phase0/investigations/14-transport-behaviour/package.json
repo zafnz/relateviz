@@ -1,0 +1,9 @@
+{
+  "name": "relateviz-issue-14-transport-behaviour",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Driver for the issue #14 checks",
+  "dependencies": {
+    "neo4j-driver": "5.28.3"
+  }
+}

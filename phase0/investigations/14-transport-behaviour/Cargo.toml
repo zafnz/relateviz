@@ -1,0 +1,24 @@
+[package]
+name = "transport-behaviour"
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Issue #14 experiment: transport behaviour on the target Relate release"
+
+# Standalone experiment, not part of the prototype's build.
+[workspace]
+
+# Every Relate crate at one upstream revision (Relate main, version 1.5.1,
+# not yet tagged when this ran).
+[dependencies]
+relate = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-http = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-bolt = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-auth = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+relate-serve = { git = "https://github.com/relatedb/relate", rev = "682272563ce1a125d546cf79f102530ffff7ea70" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "signal", "time"] }
+hyper = { version = "1", features = ["server", "client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"

@@ -3,7 +3,7 @@ type: adr
 area: release
 date: 2026-12-05
 name: 0016-third-party-notices
-status: proposed
+status: accepted
 tags:
   - licensing
   - release
@@ -73,9 +73,8 @@ Adapting upstream's script would also require Python; a generator that
 needs only the two Cargo tools avoids that and is preferred if it is
 practical.
 
-How the JavaScript part is generated depends on the frontend toolchain,
-which is not yet decided. Until then it can be a short hand-maintained list
-that the generator includes, since the bundled libraries are few.
+The JavaScript part is generated from Vite's licence report of the bundled
+packages, as [ADR-0005](0005-browser-application-toolchain.md) decides.
 
 A dependency whose licence is not on the accepted list fails the check and
 needs a decision before it can be added.

@@ -3,7 +3,7 @@ type: adr
 area: native
 date: 2026-12-05
 name: 0003-embedded-relate-servers
-status: proposed
+status: accepted
 tags:
   - relate
   - dependencies

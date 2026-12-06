@@ -77,7 +77,7 @@ SUPERSEDES:
   - "[[adr/NNNN-slug]]"
 ---
 
-# NNNN: The decision in one line
+# ADR-NNNN — The decision in one line
 
 ## Context
 

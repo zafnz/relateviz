@@ -58,17 +58,22 @@ Do not name individuals in documentation, comments, ADRs or PR descriptions. Whe
 
 ## Architecture decisions
 
-Before changing architecture, public behaviour, persistence, or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and link them in the PR.
+Before changing architecture, public behaviour, persistence, security, major dependencies or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and cite them in the PR.
 
-If the task introduces a new durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
+New durable decisions require an ADR before implementation. Use sequential four-digit identifiers, existing YAML frontmatter conventions, and Context, Decision, Alternatives, Consequences and Verification sections. Keep each ADR focused on one decision. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
 
-Number ADRs consecutively. Never skip, reuse or delete a number: an ADR that is dropped before acceptance stays in place with status `withdrawn` and a short note saying what it was and where the topic went.
+- **Proposed:** A decision under discussion. Revise the existing ADR as evidence emerges and discussions progress.
+- **Accepted:** A decision explicitly agreed by the maintainers. An ADR may be accepted independently or alongside implementation. Implementation must not merge before its governing ADR is accepted.
+- **Superseded:** A decision replaced by a subsequent accepted ADR.
+- **Withdrawn:** A proposal abandoned without replacement. Record why.
 
-Use `proposed` while the decision is open; until it is accepted, change the decision by editing the ADR itself. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation.
+Accepted ADRs are immutable. Changing an accepted decision requires a new ADR explaining what changed and why. Link the previous ADR from its replacement and update the original's `status` and `status_note` once the replacement is accepted. For partial supersession, identify the affected sections; the remainder stays authoritative.
 
-An accepted ADR is a historical record. Do not edit it, even when the decision it records later changes. The one exception is superseding it: set its status to `superseded` and link the ADR that replaces it. If a task changes or conflicts with an accepted decision, tell the developer that a new ADR may be needed. Do not write one without their permission.
+Never delete, renumber or reuse ADR identifiers. Preserve historical reasoning rather than rewriting it to reflect current architecture.
 
-Routine implementation and maintenance go directly in the PR.
+When implementation or experimentation reveals a conflict with an accepted decision, present the evidence and proposed alternative to the developer. Obtain agreement before deviating from the decision. Agents may propose decisions but must not approve their own proposals.
+
+Routine implementation, maintenance, reversible refactoring and exploratory experiments do not require ADRs. Experimental findings belong in experiment documentation; decisions arising from them belong in ADRs.
 
 ## Development environment
 

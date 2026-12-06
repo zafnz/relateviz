@@ -1,0 +1,3 @@
+# GitHub requests these owners as reviewers on pull requests that touch
+# matching paths. The pull request author is never requested.
+* @zafnz

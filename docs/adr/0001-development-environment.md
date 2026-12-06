@@ -92,4 +92,4 @@ the host bind mount. Rebuilding the container discards that compiler cache.
    each environment can still run its own executable after the other builds.
 3. Run the Phase 0 reference checks separately with the documented CLI
    release and a disposable database. Record the tested revision and results
-   in `phase0/RESULTS.md`.
+   in `investigations/phase0/RESULTS.md`.

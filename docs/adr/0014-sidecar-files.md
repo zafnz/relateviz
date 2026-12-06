@@ -26,7 +26,7 @@ the one place where a browser request touches the local filesystem.
 Phase 0 built this and found one surprise: replacing a file atomically, by
 writing a temporary file and renaming it, needs only permission on the
 directory, so it silently replaces a file the user had marked read-only
-(S01 in [RESULTS.md](../../phase0/RESULTS.md)).
+(S01 in [RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 ## Decision
 

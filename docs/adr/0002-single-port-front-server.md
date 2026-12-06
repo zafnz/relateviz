@@ -24,7 +24,7 @@ Phase 0 found that the upstream HTTP extension API cannot serve the frontend,
 because its reply body is always a JSON object. It also found that the
 browser Bolt driver always opens its WebSocket at the root path of the host
 and port and has no option for another path (T02, N04 in
-[RESULTS.md](../../phase0/RESULTS.md)).
+[RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 The Phase 0 prototype forwarded database traffic to upstream listeners on
 private loopback ports. Upstream also exports entry points that serve one
@@ -33,7 +33,7 @@ supplies. Handing traffic to those in-process worked for both transports,
 with every upstream control except the connection caps still applied and no
 measurable cost
 ([issue #10](https://github.com/zafnz/relateviz/issues/10),
-[evidence](../../phase0/investigations/10-in-process-serving/README.md)).
+[evidence](../../investigations/10-in-process-serving/README.md)).
 
 ## Decision
 
@@ -146,4 +146,4 @@ Phase 0 N04, N05 and N08 passed. In V2:
 [Issue #10](https://github.com/zafnz/relateviz/issues/10) ran the in-process
 hand-off against Relate `main` at `6822725` (version 1.5.1, before its
 release); the harness and evidence are in
-[`phase0/investigations/10-in-process-serving/`](../../phase0/investigations/10-in-process-serving/).
+[`investigations/10-in-process-serving/`](../../investigations/10-in-process-serving/).

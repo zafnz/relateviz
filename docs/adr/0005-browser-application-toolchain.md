@@ -3,7 +3,7 @@ type: adr
 area: web
 date: 2026-12-06
 name: 0005-browser-application-toolchain
-status: proposed
+status: accepted
 tags:
   - frontend
   - build

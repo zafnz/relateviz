@@ -33,7 +33,7 @@ change, not in the tested revision, would change it again and calls
 element IDs opaque to clients
 ([ADR-0698](https://github.com/relatedb/relate/blob/main/docs/adr/0698-sortable-element-id.md)). Virtual
 entities use IDs in the same format that match no stored entity (G01, G02,
-G04 in [RESULTS.md](../../phase0/RESULTS.md)).
+G04 in [RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 Element IDs exist on Bolt only from protocol version 5.0. Relate also
 speaks Bolt 4.4, where the driver substitutes the numeric ID for the element

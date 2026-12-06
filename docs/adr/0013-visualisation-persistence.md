@@ -29,7 +29,7 @@ that a document holding only metadata and no node or relationship
 definitions is accepted; and that changing an extension leaves the graph
 type, constraints, indexes and data untouched. It also found that Relate
 stores the document in a canonical form that differs from what was sent
-(S01, S02, O01, O02 in [RESULTS.md](../../phase0/RESULTS.md)).
+(S01, S02, O01, O02 in [RESULTS.md](../../investigations/phase0/RESULTS.md)).
 
 ## Decision
 

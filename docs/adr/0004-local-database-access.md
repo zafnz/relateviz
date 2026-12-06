@@ -17,7 +17,7 @@ title: Open existing local databases read-write and never create one implicitly
 `docs/PROJECT.md` originally made read-only the default for a local database
 and required `--write` to change data. The Phase 0 plan reversed that
 default before the experiments ran, and the experiments were built on the
-reversed default (N02, M11 in [RESULTS.md](../../phase0/RESULTS.md)).
+reversed default (N02, M11 in [RESULTS.md](../../investigations/phase0/RESULTS.md)).
 RelateViz is an editor as well as an explorer, and a user who names a
 database on the command line expects to be able to run a mutating query
 against it.
@@ -107,7 +107,7 @@ authentication decides what is permitted.
 
 Phase 0 N02, M11 and M12 passed. The experiment for
 [#12](https://github.com/zafnz/relateviz/issues/12)
-(`phase0/investigations/12-store-access/`) confirmed the access rules and
+(`investigations/12-store-access/`) confirmed the access rules and
 side effects above on the Relate revision RelateViz will pin. In V2, against
 disposable stores only:
 

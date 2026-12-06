@@ -70,7 +70,14 @@ Do not name individuals in documentation, comments, ADRs or PR descriptions. Whe
 
 Before changing architecture, public behaviour, persistence, security, major dependencies or the supported development environment, search `docs/adr/` and read the relevant records. Follow accepted decisions and cite them in the PR.
 
-New durable decisions require an ADR before implementation. Use sequential four-digit identifiers, existing YAML frontmatter conventions, and Context, Decision, Alternatives, Consequences and Verification sections. Keep each ADR focused on one decision. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
+New durable decisions require an ADR before implementation. Write it as `docs/adr/DRAFT-<slug>.md`, without a number. Do not claim a number until the ADR is ready for review and you are putting it in a pull request; then ([ADR-0022](docs/adr/0022-adr-number-ledger.md)):
+
+1. Run `node scripts/adr-mint.mjs`. It prints the number and a claim commit.
+2. Rename the file to `docs/adr/<number>-<slug>.md`, put the number in its `name` and title, add `claim: <commit>` to its frontmatter, and update any links to the draft.
+
+Never pick a number by listing `docs/adr/`. CI rejects a new ADR without a valid claim, and rejects a `DRAFT-` file, so a draft cannot merge.
+
+Use the existing YAML frontmatter conventions, and Context, Decision, Alternatives, Consequences and Verification sections. Keep each ADR focused on one decision. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
 
 - **Proposed:** A decision under discussion. Revise the existing ADR as evidence emerges and discussions progress.
 - **Accepted:** A decision explicitly agreed by the maintainers. An ADR may be accepted independently or alongside implementation. Implementation must not merge before its governing ADR is accepted.

@@ -1,0 +1,23 @@
+{
+  "name": "relateviz-investigation-49-renderer-spike",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 4949 --strictPort"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.0",
+    "d3-force": "3.0.1",
+    "force-graph": "1.52.1",
+    "graphology": "0.26.0",
+    "graphology-layout-forceatlas2": "0.10.1",
+    "sigma": "4.0.6",
+    "vis-network": "10.1.5"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "vite": "8.4.1"
+  }
+}

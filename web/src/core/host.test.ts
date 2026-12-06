@@ -9,8 +9,8 @@ const json = (body: unknown) =>
 
 test('reads the local database and URL from the native session endpoint', async () => {
   const host = await detectHost(fakeFetch(json({ database: { name: 'my.rl', readOnly: true }, url: null })))
-  expect(host).toEqual({ kind: 'native', database: { name: 'my.rl', readOnly: true }, url: null })
-  expect(await detectHost(fakeFetch(json({ database: null, url: 'bolt://db:7687' })))).toEqual({
+  expect(host).toStrictEqual({ kind: 'native', database: { name: 'my.rl', readOnly: true }, url: null })
+  expect(await detectHost(fakeFetch(json({ database: null, url: 'bolt://db:7687' })))).toStrictEqual({
     kind: 'native',
     database: null,
     url: 'bolt://db:7687',
@@ -18,9 +18,9 @@ test('reads the local database and URL from the native session endpoint', async 
 })
 
 test('treats anything else as a static server', async () => {
-  expect(await detectHost(fakeFetch(new Response('not found', { status: 404 })))).toEqual({ kind: 'static' })
+  expect(await detectHost(fakeFetch(new Response('not found', { status: 404 })))).toStrictEqual({ kind: 'static' })
   // A static server that answers every path with the page itself.
   const html = new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } })
-  expect(await detectHost(fakeFetch(html))).toEqual({ kind: 'static' })
-  expect(await detectHost(fakeFetch(new TypeError('offline')))).toEqual({ kind: 'static' })
+  expect(await detectHost(fakeFetch(html))).toStrictEqual({ kind: 'static' })
+  expect(await detectHost(fakeFetch(new TypeError('offline')))).toStrictEqual({ kind: 'static' })
 })

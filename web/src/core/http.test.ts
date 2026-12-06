@@ -24,8 +24,8 @@ describe('fromHttp', () => {
       _end_node_element_id: '4:x:n0',
       _properties: {},
     })
-    expect(fromHttp(a)).toEqual(new Node('4:x:n0', ['T'], { x: 1n }))
-    expect(fromHttp(t('Path', [a, r, b]))).toEqual(
+    expect(fromHttp(a)).toStrictEqual(new Node('4:x:n0', ['T'], { x: 1n }))
+    expect(fromHttp(t('Path', [a, r, b]))).toStrictEqual(
       new Path(
         [new Node('4:x:n0', ['T'], { x: 1n }), new Node('4:x:n1', [], {})],
         [new Relationship('5:x:r0', 'R', '4:x:n1', '4:x:n0', {})],
@@ -34,21 +34,21 @@ describe('fromHttp', () => {
   })
 
   test('reads typed values as the issue #15 evidence shows them', () => {
-    expect(fromHttp(t('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'))).toEqual(
+    expect(fromHttp(t('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'))).toStrictEqual(
       new Temporal('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'),
     )
-    expect(fromHttp(t('Duration', 'PT0.000000001S'))).toEqual(new Duration(0n, 0n, 0n, 1n))
-    expect(fromHttp(t('Duration', 'P1Y2M3W4DT5H6M-7.5S'))).toEqual(
+    expect(fromHttp(t('Duration', 'PT0.000000001S'))).toStrictEqual(new Duration(0n, 0n, 0n, 1n))
+    expect(fromHttp(t('Duration', 'P1Y2M3W4DT5H6M-7.5S'))).toStrictEqual(
       new Duration(14n, 25n, 5n * 3600n + 6n * 60n - 8n, 500_000_000n),
     )
-    expect(fromHttp(t('Point', 'SRID=4979;POINT Z (1.5 -2.25 3)'))).toEqual(new Point(4979, [1.5, -2.25, 3]))
-    expect(fromHttp(t('UUID', '6f9619ff-8b86-d011-b42d-00cf4fc964ff'))).toEqual(
+    expect(fromHttp(t('Point', 'SRID=4979;POINT Z (1.5 -2.25 3)'))).toStrictEqual(new Point(4979, [1.5, -2.25, 3]))
+    expect(fromHttp(t('UUID', '6f9619ff-8b86-d011-b42d-00cf4fc964ff'))).toStrictEqual(
       new Uuid('6f9619ff-8b86-d011-b42d-00cf4fc964ff'),
     )
-    expect(fromHttp(t('Vector', { coordinatesType: 'FLOAT32', coordinates: ['1.5', '-2.0'] }))).toEqual(
+    expect(fromHttp(t('Vector', { coordinatesType: 'FLOAT32', coordinates: ['1.5', '-2.0'] }))).toStrictEqual(
       new Vector('FLOAT32', [1.5, -2]),
     )
-    expect(fromHttp(t('Vector', { coordinatesType: 'INT64', coordinates: ['9007199254740993'] }))).toEqual(
+    expect(fromHttp(t('Vector', { coordinatesType: 'INT64', coordinates: ['9007199254740993'] }))).toStrictEqual(
       new Vector('INT64', [9007199254740993n]),
     )
   })
@@ -61,18 +61,18 @@ describe('fromHttp', () => {
 
 describe('toHttp', () => {
   test('sends BigInt as Integer and Number as Float, as text', () => {
-    expect(toHttp(1n)).toEqual(t('Integer', '1'))
-    expect(toHttp(1)).toEqual(t('Float', '1.0'))
-    expect(toHttp(-0)).toEqual(t('Float', '-0.0'))
-    expect(toHttp(NaN)).toEqual(t('Float', 'NaN'))
-    expect(toHttp([1n, { a: 'x' }])).toEqual(t('List', [t('Integer', '1'), t('Map', { a: t('String', 'x') })]))
+    expect(toHttp(1n)).toStrictEqual(t('Integer', '1'))
+    expect(toHttp(1)).toStrictEqual(t('Float', '1.0'))
+    expect(toHttp(-0)).toStrictEqual(t('Float', '-0.0'))
+    expect(toHttp(NaN)).toStrictEqual(t('Float', 'NaN'))
+    expect(toHttp([1n, { a: 'x' }])).toStrictEqual(t('List', [t('Integer', '1'), t('Map', { a: t('String', 'x') })]))
   })
 
   test('sends typed values with their type', () => {
-    expect(toHttp(new Temporal('Date', '2024-01-02'))).toEqual(t('Date', '2024-01-02'))
-    expect(toHttp(new Duration(0n, 0n, -1n, 500_000_000n))).toEqual(t('Duration', 'P0M0DT-0.5S'))
-    expect(toHttp(new Point(7203, [1.5, -2.25]))).toEqual(t('Point', 'SRID=7203;POINT (1.5 -2.25)'))
-    expect(toHttp(new Bytes('AQI='))).toEqual(t('Base64', 'AQI='))
+    expect(toHttp(new Temporal('Date', '2024-01-02'))).toStrictEqual(t('Date', '2024-01-02'))
+    expect(toHttp(new Duration(0n, 0n, -1n, 500_000_000n))).toStrictEqual(t('Duration', 'P0M0DT-0.5S'))
+    expect(toHttp(new Point(7203, [1.5, -2.25]))).toStrictEqual(t('Point', 'SRID=7203;POINT (1.5 -2.25)'))
+    expect(toHttp(new Bytes('AQI='))).toStrictEqual(t('Base64', 'AQI='))
   })
 })
 
@@ -86,14 +86,14 @@ describe('connectHttp', () => {
   test('posts typed parameters with basic authentication', async () => {
     const fetchFn = reply(200, { data: { fields: ['v'], values: [[t('Integer', '2')]] } })
     const result = await connectHttp(settings, fetchFn).run('RETURN $v + 1 AS v', { v: 1n })
-    expect(result).toEqual({ fields: ['v'], rows: [[2n]] })
+    expect(result).toStrictEqual({ fields: ['v'], rows: [[2n]] })
     const [url, init] = fetchFn.mock.calls[0] ?? []
     expect(url).toBe('http://db.test:7474/db/neo4j/query/v2')
     expect(init?.headers).toMatchObject({
       'Content-Type': 'application/vnd.neo4j.query',
       Authorization: `Basic ${btoa('u:p')}`,
     })
-    expect(typeof init?.body === 'string' ? JSON.parse(init.body) : undefined).toEqual({ statement: 'RETURN $v + 1 AS v', parameters: { v: t('Integer', '1') } })
+    expect(typeof init?.body === 'string' ? JSON.parse(init.body) : undefined).toStrictEqual({ statement: 'RETURN $v + 1 AS v', parameters: { v: t('Integer', '1') } })
   })
 
   test('sends no credentials without a user', async () => {

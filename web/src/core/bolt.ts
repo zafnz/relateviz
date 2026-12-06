@@ -4,28 +4,7 @@
  * driver's managed transaction functions, which retry.
  */
 
-import neo4j, {
-  type AuthToken,
-  Duration as BoltDuration,
-  Date as BoltDate,
-  DateTime as BoltDateTime,
-  type Driver,
-  int,
-  isDate,
-  isDateTime,
-  isDuration,
-  isLocalDateTime,
-  isLocalTime,
-  isNode,
-  isPath,
-  isPoint,
-  isRelationship,
-  isTime,
-  LocalDateTime as BoltLocalDateTime,
-  LocalTime as BoltLocalTime,
-  Point as BoltPoint,
-  Time as BoltTime,
-} from 'neo4j-driver-lite'
+import neo4j, { type AuthToken, type Driver } from 'neo4j-driver-lite'
 import { type Connection, type ConnectionSettings, DatabaseError, type ErrorKind } from './connection.ts'
 import {
   Bytes,
@@ -42,6 +21,19 @@ import {
   type ValueMap,
   Vector,
 } from './values.ts'
+
+// The driver's browser module has only a default export (see vite.config.ts).
+const { int, isDate, isDateTime, isDuration, isLocalDateTime, isLocalTime, isNode, isPath, isPoint } = neo4j
+const { isRelationship, isTime } = neo4j
+const {
+  Date: BoltDate,
+  DateTime: BoltDateTime,
+  Duration: BoltDuration,
+  LocalDateTime: BoltLocalDateTime,
+  LocalTime: BoltLocalTime,
+  Point: BoltPoint,
+  Time: BoltTime,
+} = neo4j.types
 
 /** The lowest Bolt version with element IDs (ADR-0009, ADR-0011). */
 const MINIMUM_BOLT_VERSION = 5

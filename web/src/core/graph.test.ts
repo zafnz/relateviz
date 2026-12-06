@@ -1,4 +1,4 @@
-import neo4j, { int } from 'neo4j-driver-lite'
+import neo4j from 'neo4j-driver-lite'
 import { expect, test } from 'vitest'
 import { fromBolt } from './bolt.ts'
 import { collectEntities } from './graph.ts'
@@ -16,17 +16,17 @@ const httpRow = [
 ].map(fromHttp)
 const boltRow = [
   { $type: 'Node', id: 'ordinary-map' },
-  new neo4j.types.Node(int(0), ['T'], {}, '4:x:n0'),
+  new neo4j.types.Node(neo4j.int(0), ['T'], {}, '4:x:n0'),
 ].map(fromBolt)
 
 test.each([
   ['HTTP', httpRow],
   ['Bolt', boltRow],
 ])('an ordinary map with a $type key is not a node (%s)', (_, row: Value[]) => {
-  expect(row[0]).toEqual({ $type: 'Node', id: 'ordinary-map' })
+  expect(row[0]).toStrictEqual({ $type: 'Node', id: 'ordinary-map' })
   const { nodes, relationships } = collectEntities([row])
-  expect([...nodes.keys()]).toEqual(['4:x:n0'])
-  expect(nodes.get('4:x:n0')).toEqual(new Node('4:x:n0', ['T'], {}))
+  expect([...nodes.keys()]).toStrictEqual(['4:x:n0'])
+  expect(nodes.get('4:x:n0')).toStrictEqual(new Node('4:x:n0', ['T'], {}))
   expect(relationships.size).toBe(0)
 })
 

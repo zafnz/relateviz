@@ -1,9 +1,9 @@
-import neo4j, { int } from 'neo4j-driver-lite'
+import neo4j from 'neo4j-driver-lite'
 import { describe, expect, test } from 'vitest'
 import { fromBolt, toBolt } from './bolt.ts'
 import { Bytes, Duration, Node, Path, Point, Relationship, Temporal, Uuid, Vector } from './values.ts'
 
-const { types } = neo4j
+const { int, types } = neo4j
 
 const a = new types.Node(int(0), ['T'], { x: 1n }, '4:x:n0')
 const b = new types.Node(int(1), [], {}, '4:x:n1')
@@ -17,10 +17,10 @@ describe('fromBolt', () => {
   })
 
   test('reads nodes, relationships and paths by element ID', () => {
-    expect(fromBolt(a)).toEqual(new Node('4:x:n0', ['T'], { x: 1n }))
-    expect(fromBolt(r)).toEqual(new Relationship('5:x:r0', 'R', '4:x:n1', '4:x:n0', {}))
+    expect(fromBolt(a)).toStrictEqual(new Node('4:x:n0', ['T'], { x: 1n }))
+    expect(fromBolt(r)).toStrictEqual(new Relationship('5:x:r0', 'R', '4:x:n1', '4:x:n0', {}))
     const path = new types.Path(b, a, [new types.PathSegment(b, r, a)])
-    expect(fromBolt(path)).toEqual(
+    expect(fromBolt(path)).toStrictEqual(
       new Path([new Node('4:x:n1', [], {}), new Node('4:x:n0', ['T'], { x: 1n })], [
         new Relationship('5:x:r0', 'R', '4:x:n1', '4:x:n0', {}),
       ]),
@@ -28,16 +28,16 @@ describe('fromBolt', () => {
   })
 
   test('reads typed values in the same form as HTTP', () => {
-    expect(fromBolt(new types.Duration(0n, 0n, -1n, 500_000_000n))).toEqual(new Duration(0n, 0n, -1n, 500_000_000n))
-    expect(fromBolt(new types.Point(4979, 1.5, -2.25, 3))).toEqual(new Point(4979, [1.5, -2.25, 3]))
-    expect(fromBolt(new types.LocalTime(12, 0, 0, 500_000_000))).toEqual(new Temporal('LocalTime', '12:00:00.5'))
-    expect(fromBolt(new types.DateTime(2024, 3, 31, 3, 30, 0, 250_000_000, 7200, 'Europe/Paris'))).toEqual(
+    expect(fromBolt(new types.Duration(0n, 0n, -1n, 500_000_000n))).toStrictEqual(new Duration(0n, 0n, -1n, 500_000_000n))
+    expect(fromBolt(new types.Point(4979, 1.5, -2.25, 3))).toStrictEqual(new Point(4979, [1.5, -2.25, 3]))
+    expect(fromBolt(new types.LocalTime(12, 0, 0, 500_000_000))).toStrictEqual(new Temporal('LocalTime', '12:00:00.5'))
+    expect(fromBolt(new types.DateTime(2024, 3, 31, 3, 30, 0, 250_000_000, 7200, 'Europe/Paris'))).toStrictEqual(
       new Temporal('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'),
     )
-    expect(fromBolt(new types.DateTime(2024, 6, 1, 12, 0, 0, 500_000_000, -19800))).toEqual(
+    expect(fromBolt(new types.DateTime(2024, 6, 1, 12, 0, 0, 500_000_000, -19800))).toStrictEqual(
       new Temporal('OffsetDateTime', '2024-06-01T12:00:00.5-05:30'),
     )
-    expect(fromBolt(new Int8Array([1, 2, -1]))).toEqual(new Bytes('AQL/'))
+    expect(fromBolt(new Int8Array([1, 2, -1]))).toStrictEqual(new Bytes('AQL/'))
   })
 
   test('leaves UUIDs and vectors as the strings Relate sends over Bolt', () => {
@@ -59,11 +59,11 @@ describe('toBolt', () => {
       new Bytes('AQL/'),
       [1n, 1.5, { nested: 'map' }],
     ]
-    for (const value of values) expect(fromBolt(toBolt(value))).toEqual(value)
+    for (const value of values) expect(fromBolt(toBolt(value))).toStrictEqual(value)
   })
 
   test('sends UUIDs and vectors as text and lists', () => {
     expect(toBolt(new Uuid('6f9619ff-8b86-d011-b42d-00cf4fc964ff'))).toBe('6f9619ff-8b86-d011-b42d-00cf4fc964ff')
-    expect(toBolt(new Vector('INT64', [1n]))).toEqual([1n])
+    expect(toBolt(new Vector('INT64', [1n]))).toStrictEqual([1n])
   })
 })

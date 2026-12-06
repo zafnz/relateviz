@@ -11,11 +11,11 @@ test('transportFor reads the URL scheme', () => {
 })
 
 test('embeddedUrls uses the page origin and always names the Bolt port', () => {
-  expect(embeddedUrls({ protocol: 'http:', host: '127.0.0.1:8080', hostname: '127.0.0.1', port: '8080' })).toEqual({
+  expect(embeddedUrls({ protocol: 'http:', host: '127.0.0.1:8080', hostname: '127.0.0.1', port: '8080' })).toStrictEqual({
     http: 'http://127.0.0.1:8080',
     bolt: 'bolt://127.0.0.1:8080',
   })
-  expect(embeddedUrls({ protocol: 'https:', host: 'example.test', hostname: 'example.test', port: '' })).toEqual({
+  expect(embeddedUrls({ protocol: 'https:', host: 'example.test', hostname: 'example.test', port: '' })).toStrictEqual({
     http: 'https://example.test',
     bolt: 'bolt+s://example.test:443',
   })

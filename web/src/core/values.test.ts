@@ -27,7 +27,7 @@ describe('checkParameters', () => {
 })
 
 test('floatText keeps Floats distinct from Integers and spells special values', () => {
-  expect([1, 0.5, -0, NaN, Infinity, -Infinity, 1e300].map(floatText)).toEqual([
+  expect([1, 0.5, -0, NaN, Infinity, -Infinity, 1e300].map(floatText)).toStrictEqual([
     '1.0',
     '0.5',
     '-0.0',

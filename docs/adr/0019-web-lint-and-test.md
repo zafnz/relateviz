@@ -78,9 +78,10 @@ do not apply to the toolchain, such as the old requirement for `React` to
 be in scope for JSX.
 
 **Test runner.** Tests of the browser application run with Vitest. A test
-sits beside the module it tests, named `*.test.ts`. Product logic in
-`src/core/` is tested without a browser. How components and the running
-application are tested in a browser is not decided here.
+sits beside the module it tests, named `*.test.ts`, and runs in Node.js.
+Which tests need a real browser, such as those of components, the
+transport adapters and the running application, and how they run, is not
+decided here.
 
 **CI.** CI runs the linter, the tests and the build for every change.
 

@@ -28,6 +28,11 @@ promise. Upstream does document embedding as an intended use: the HTTP and
 Bolt crates export their listener entry points so that another process can
 serve an embedded database, and `relate serve` itself uses those entry
 points. The upstream serve loops never return and offer no shutdown handle.
+Upstream also exports entry points that serve one HTTP connection or one
+Bolt WebSocket session on a stream the caller supplies; they apply the same
+controls as the listeners, except the connection caps, which only the
+listeners' accept loops apply
+([issue #10](https://github.com/zafnz/relateviz/issues/10)).
 
 In this record, "embed" means running the upstream servers inside the
 RelateViz process. Cargo fetches and builds the upstream source at the
@@ -40,9 +45,18 @@ Git dependencies, all pinned to the same release commit. Take the engine
 from Git as well, so the dependency graph contains exactly one `relate`
 crate. Use no patches, forks or vendored copies.
 
-Open the store once and share that one database instance between every
-enabled listener, using the same public entry points that `relate serve`
-uses. Each upstream server runs on its own thread.
+Open the store once and share that one database instance between the UI's
+database connections and every enabled optional listener. The UI's
+connections are handed to upstream's per-connection entry points by the
+front server ([ADR-0002](0002-single-port-front-server.md)); every hand-off
+shares one HTTP configuration, so an HTTP explicit transaction can span
+requests. The optional `--http` and `--bolt` listeners use the same listener
+entry points as `relate serve`, each on its own thread.
+
+For each hand-off, RelateViz supplies what upstream's accept loops otherwise
+provide: a blocking stream that honours the read and write timeouts upstream
+sets on it, the HTTP read and write timeouts themselves, and the thread
+stack sizes upstream's accept loops use.
 
 Keep upstream's served limits on every listener, except the connection
 caps:
@@ -52,11 +66,10 @@ caps:
   `tx_timeout`).
 - **Connection caps:** the UI's database connections and the optional
   `--http` and `--bolt` listeners have separate caps of 128 each, upstream's
-  default, so external clients cannot use up the UI's connections. With
-  private listeners ([ADR-0002](0002-single-port-front-server.md)) the two
-  private listeners share one cap and the optional listeners share the
-  other. Upstream applies caps in its accept loops, so connections that
-  RelateViz hands to upstream itself need RelateViz to apply the UI cap.
+  default, so external clients cannot use up the UI's connections. The
+  optional listeners share one cap. Upstream applies caps only in its
+  accept loops, so RelateViz applies the UI cap to its hand-offs itself,
+  with upstream's `ConnectionCap` type.
 - **Idle and transaction limits:** upstream's defaults. A Bolt connection
   closes after 300 seconds idle; an HTTP explicit transaction expires after
   60 seconds idle, with at most 128 open. A Bolt WebSocket session counts
@@ -116,8 +129,9 @@ HTTP answers 408 with code `42000`; Bolt answers
 The explorer's discovery queries have to fit the default budget on large
 stores; counting relationship endpoint combinations is the slowest of them.
 
-A connection over a cap is accepted and closed with no response. Through the
-front server, the page sees a proxy error.
+A connection over an optional listener's cap is accepted and closed with no
+response. A UI request over the UI cap is refused by the front server with
+an error response.
 
 Engine settings belong to the database, not to a listener: the checkpoint
 interval, durability mode and memory limits. Those RelateViz does not set
@@ -135,7 +149,9 @@ Phase 0 N01 and N03 passed on Linux aarch64. In V2:
 
 1. `cargo tree` shows one `relate` crate, and every Relate crate at the same
    revision.
-2. A value written through one listener is read through the other.
+2. A value written over the UI's HTTP connection is read over its Bolt
+   connection and through `--http` and `--bolt`, and a value written
+   through `--bolt` is read over the UI's HTTP connection.
 3. While RelateViz holds a store, the reference CLI is refused with a lock
    error. After SIGINT, SIGTERM and a lifecycle exit, the reference CLI
    reopens the store with the expected contents.
@@ -146,6 +162,8 @@ Phase 0 N01 and N03 passed on Linux aarch64. In V2:
    fails with the timeout error on each transport, and the next statement on
    the same session succeeds.
 6. After writes, SIGTERM and a reopen, every committed change is present.
+7. With 128 UI database connections held open, a 129th is refused with an
+   error response, and the optional listeners still accept connections.
 
 [Issue #13](https://github.com/zafnz/relateviz/issues/13) ran items 4 to 6 against Relate `main` at `6822725`
 (version 1.5.1, before its release); the harness and evidence are in

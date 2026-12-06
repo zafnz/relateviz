@@ -127,6 +127,18 @@ or the appropriate base branch for a stacked change. Make changes and commits in
 
 Create worktrees under the gitignored `.worktrees/` directory so the container can see them. If the same linked worktree will be used on the host and in the container, see [Sharing a worktree](docs/development-environment.md#sharing-a-worktree).
 
+### Issue references
+
+GitHub closes an issue when a PR description or a commit message that reaches `main` contains a closing keyword (`close`, `fix`, `resolve` and their other forms, in any case) followed directly by the issue reference. Negation before the keyword is ignored, so "doesn't close #12", "won't fix #12" and "does not resolve #12" all close #12.
+
+To say a change relates to an issue but leaves it open, put the issue number before the verb, or use no closing keyword:
+
+- "Part of #12; the issue stays open for the remaining work."
+- "#12 remains open: this covers only the store-open checks."
+- "Leaves #12 open." / "Issue #12 is not closed by this change."
+
+Use "Closes #12" only when the change completes the issue. Before requesting review, check `gh pr view <PR> --json closingIssuesReferences` lists only the issues the PR should close.
+
 ### Commit signing
 
 Every commit must be signed with the committing developer's GPG or SSH key, configured through `commit.gpgsign`, `user.signingkey` and, for SSH keys, `gpg.format=ssh`. GitHub rejects pushes of unsigned or unverified commits to any branch of this repository. Unsigned commits are rejected:

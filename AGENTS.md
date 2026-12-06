@@ -62,6 +62,8 @@ Before changing architecture, public behaviour, persistence, or the supported de
 
 If the task introduces a new durable decision, draft an ADR before implementing it. Use Context, Decision, Alternatives, Consequences, and Verification. Keep it to one decision and link related ADRs. See [ADR-0001](docs/adr/0001-development-environment.md) for an example.
 
+Number ADRs consecutively. Never skip, reuse or delete a number: an ADR that is dropped before acceptance stays in place with status `withdrawn` and a short note saying what it was and where the topic went.
+
 Use `proposed` while the decision is open; until it is accepted, change the decision by editing the ADR itself. Mark it `accepted` once the maintainers agree, either in an ADR-only PR or alongside implementation.
 
 An accepted ADR is a historical record. Do not edit it, even when the decision it records later changes. The one exception is superseding it: set its status to `superseded` and link the ADR that replaces it. If a task changes or conflicts with an accepted decision, tell the developer that a new ADR may be needed. Do not write one without their permission.

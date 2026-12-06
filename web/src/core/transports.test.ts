@@ -123,12 +123,51 @@ describe.skipIf(hostUrl === null)('HTTP and Bolt against the embedded Relate', (
     new Temporal('LocalDateTime', '1969-12-31T23:59:59.000000001'),
     new Temporal('OffsetDateTime', '2024-06-01T12:00:00.5-05:30'),
     new Temporal('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'),
+    new Temporal('OffsetDateTime', '2024-01-01T12:00:00+01:00:30'),
+    new Temporal('Time', '12:00:00+01:00:30'),
+    new Temporal('Date', '-0001-01-01'),
+    new Temporal('Date', '+12345-01-01'),
     new Duration(0n, 0n, 0n, 1n),
     new Point(4326, [1.5, 2.5]),
   ])('a typed %o parameter keeps its type', async (value) => {
     const { rows } = await both('RETURN $v AS v, valueType($v) AS type', { v: value })
     expect(rows[0]?.[0]).toStrictEqual(value)
     expect(rows[0]?.[1]).not.toMatch(/^STRING/)
+  })
+
+  test('temporal text is the same on both transports, and reusable as a parameter', async () => {
+    const { rows } = await both(`RETURN
+      time('12:00') AS t,
+      localtime('12:00') AS lt,
+      localdatetime('2024-01-01T12:00') AS ldt,
+      datetime({year: 2024, month: 1, day: 1, hour: 12, timezone: '+01:00:30'}) AS odt,
+      date('-0001-01-01') AS bc,
+      date('+12345-01-01') AS far`)
+    expect(rows[0]).toStrictEqual([
+      new Temporal('Time', '12:00:00Z'),
+      new Temporal('LocalTime', '12:00:00'),
+      new Temporal('LocalDateTime', '2024-01-01T12:00:00'),
+      new Temporal('OffsetDateTime', '2024-01-01T12:00:00+01:00:30'),
+      new Temporal('Date', '-0001-01-01'),
+      new Temporal('Date', '+12345-01-01'),
+    ])
+    const values = rows[0] ?? []
+    const parameters = Object.fromEntries(values.map((v, i) => [`p${i}`, v]))
+    const statement = `RETURN ${values.map((_, i) => `$p${i}`).join(', ')}`
+    const back = await both(statement, parameters)
+    expect(back.rows[0]).toStrictEqual(values)
+  })
+
+  test('maps with driver marker keys stay maps', async () => {
+    const { rows } = await both('RETURN {__isNode__: true} AS a, {__isDate__: true, x: 1} AS b')
+    expect(rows[0]).toStrictEqual([{ __isNode__: true }, { __isDate__: true, x: 1n }])
+  })
+
+  test('a column named __proto__ keeps its value', async () => {
+    expect(await both('RETURN 42 AS `__proto__`, 1 AS other')).toStrictEqual({
+      fields: ['__proto__', 'other'],
+      rows: [[42n, 1n]],
+    })
   })
 
   test('UUIDs and vectors are typed over HTTP and strings over Bolt', async () => {

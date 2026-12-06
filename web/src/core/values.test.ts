@@ -44,6 +44,17 @@ test('durationText writes seconds and nanoseconds together', () => {
   expect(durationText(new Duration(0n, 0n, 0n, 1n))).toBe('P0M0DT0.000000001S')
 })
 
+test('Temporal writes seconds and years in one form, whichever transport it came from', () => {
+  expect(new Temporal('Time', '12:00Z').text).toBe('12:00:00Z')
+  expect(new Temporal('Time', '12:00+01:00:30').text).toBe('12:00:00+01:00:30')
+  expect(new Temporal('LocalTime', '12:00').text).toBe('12:00:00')
+  expect(new Temporal('LocalDateTime', '2024-01-01T12:00').text).toBe('2024-01-01T12:00:00')
+  expect(new Temporal('ZonedDateTime', '2024-01-01T12:00[UTC]').text).toBe('2024-01-01T12:00:00[UTC]')
+  expect(new Temporal('Date', '-000001-01-01').text).toBe('-0001-01-01')
+  expect(new Temporal('Date', '+012345-01-01').text).toBe('+12345-01-01')
+  expect(new Temporal('Date', '2024-01-01').text).toBe('2024-01-01')
+})
+
 test('Temporal removes trailing zeros of fractional seconds', () => {
   expect(new Temporal('LocalTime', '12:00:00.500000000').text).toBe('12:00:00.5')
   expect(new Temporal('OffsetDateTime', '2024-06-01T12:00:00.000-05:30').text).toBe('2024-06-01T12:00:00-05:30')

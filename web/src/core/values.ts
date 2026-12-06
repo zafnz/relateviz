@@ -89,13 +89,18 @@ export const TEMPORAL_TYPES: readonly TemporalType[] = [
   'ZonedDateTime',
 ]
 
-/** A date or time as canonical text, without trailing fractional zeros. */
+/**
+ * A date or time as canonical text. The transports format some values
+ * differently, so the text is normalised: seconds always present, no trailing
+ * fractional zeros, and a year outside 0000 to 9999 written with its sign and
+ * no leading zeros beyond four digits.
+ */
 export class Temporal {
   readonly type: TemporalType
   readonly text: string
   constructor(type: TemporalType, text: string) {
     this.type = type
-    this.text = trimFraction(text)
+    this.text = canonicalTemporal(type, text)
   }
 }
 
@@ -160,8 +165,16 @@ export function isMap(value: Value): value is ValueMap {
   )
 }
 
-function trimFraction(text: string): string {
-  return text.replace(/\.(\d*?)0+(?=$|\D)/, (_, digits: string) => (digits ? `.${digits}` : ''))
+function canonicalTemporal(type: TemporalType, text: string): string {
+  let canonical = text.replace(/\.(\d*?)0+(?=$|\D)/, (_, digits: string) => (digits ? `.${digits}` : ''))
+  if (type === 'Time' || type === 'LocalTime') {
+    canonical = canonical.replace(/^(\d{2}:\d{2})(?=$|[Z+-])/, '$1:00')
+  } else {
+    canonical = canonical
+      .replace(/T(\d{2}:\d{2})(?=$|[Z+\-[])/, 'T$1:00')
+      .replace(/^([+-])0*(\d+)(?=-)/, (_, sign: string, digits: string) => sign + digits.padStart(4, '0'))
+  }
+  return canonical
 }
 
 const INT64_MIN = -(2n ** 63n)

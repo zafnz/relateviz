@@ -81,7 +81,9 @@ export async function connectBolt(settings: ConnectionSettings): Promise<Connect
         const { records } = await result
         return {
           fields: [...fields],
-          rows: records.map((record) => fields.map((key) => fromBolt(record.get(key)))),
+          // By position: the driver's lookup by name fails for a column
+          // named `__proto__`.
+          rows: records.map((record) => fields.map((_, i) => fromBolt(record.get(i)))),
         }
       } catch (error) {
         throw failure(error)
@@ -143,6 +145,12 @@ export function fromBolt(v: unknown): Value {
   }
   if (neo4j.isInt(v)) return big(v)
   if (Array.isArray(v)) return v.map(fromBolt)
+  // A Cypher map is a plain object. It is checked before the driver's type
+  // tests, which look for marker keys such as `__isNode__` that a map may
+  // also have.
+  if (typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    return Object.fromEntries(Object.entries(v).map(([k, item]) => [k, fromBolt(item)]))
+  }
   // The driver hydrates PackStream bytes as Int8Array.
   if (v instanceof Int8Array || v instanceof Uint8Array) return new Bytes(toBase64(v))
   if (isNode(v)) return node(v)
@@ -164,22 +172,22 @@ export function fromBolt(v: unknown): Value {
   if (isDateTime(v)) {
     return new Temporal(v.timeZoneId != null ? 'ZonedDateTime' : 'OffsetDateTime', v.toString())
   }
-  if (typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
-    return Object.fromEntries(Object.entries(v).map(([k, item]) => [k, fromBolt(item)]))
-  }
   throw new DatabaseError('transport', `Unsupported ${typeof v} value in the result`)
 }
 
-const DATE_TIME =
-  /^(-?\d{4,})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?(Z|[+-]\d{2}:\d{2})?(?:\[(.+)\])?$/
-const TIME = /^(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(Z|[+-]\d{2}:\d{2})?$/
+const OFFSET = '(Z|[+-]\\d{2}:\\d{2}(?::\\d{2})?)'
+const DATE_TIME = new RegExp(
+  `^([+-]?\\d{4,})-(\\d{2})-(\\d{2})(?:T(\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.(\\d+))?)?)?${OFFSET}?(?:\\[(.+)\\])?$`,
+)
+const TIME = new RegExp(`^(\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.(\\d+))?)?${OFFSET}?$`)
 
 const offsetSeconds = (offset: string | undefined): number | undefined =>
   offset === undefined
     ? undefined
     : offset === 'Z'
       ? 0
-      : (offset.startsWith('-') ? -1 : 1) * (Number(offset.slice(1, 3)) * 3600 + Number(offset.slice(4, 6)) * 60)
+      : (offset.startsWith('-') ? -1 : 1) *
+        (Number(offset.slice(1, 3)) * 3600 + Number(offset.slice(4, 6)) * 60 + Number(offset.slice(7, 9)))
 
 const nanos = (fraction: string | undefined): number => Number((fraction ?? '').padEnd(9, '0'))
 

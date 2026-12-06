@@ -40,6 +40,11 @@ describe('fromBolt', () => {
     expect(fromBolt(new Int8Array([1, 2, -1]))).toStrictEqual(new Bytes('AQL/'))
   })
 
+  test('reads a map with a driver marker key as a map', () => {
+    expect(fromBolt({ __isNode__: true })).toStrictEqual({ __isNode__: true })
+    expect(fromBolt({ __isDate__: true, x: 1n })).toStrictEqual({ __isDate__: true, x: 1n })
+  })
+
   test('leaves UUIDs and vectors as the strings Relate sends over Bolt', () => {
     expect(fromBolt('vector([0.1, 0.2], 2, FLOAT)')).toBe('vector([0.1, 0.2], 2, FLOAT)')
   })
@@ -54,6 +59,10 @@ describe('toBolt', () => {
       new Temporal('LocalDateTime', '1969-12-31T23:59:59.000000001'),
       new Temporal('OffsetDateTime', '2024-06-01T12:00:00.5-05:30'),
       new Temporal('ZonedDateTime', '2024-03-31T03:30:00.25+02:00[Europe/Paris]'),
+      new Temporal('OffsetDateTime', '2024-01-01T12:00:00+01:00:30'),
+      new Temporal('Time', '12:00:00-00:00:30'),
+      new Temporal('Date', '-0001-01-01'),
+      new Temporal('Date', '+12345-01-01'),
       new Duration(14n, 3n, -1n, 500_000_000n),
       new Point(7203, [1.5, -2.25]),
       new Bytes('AQL/'),

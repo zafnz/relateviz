@@ -81,3 +81,21 @@ body {
   vertical-align: top;
   white-space: pre-wrap;
 }
+
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.tabs button[aria-selected='true'] {
+  font-weight: bold;
+}
+
+.graph {
+  height: 70vh;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  overflow: hidden;
+}

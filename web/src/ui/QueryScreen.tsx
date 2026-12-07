@@ -1,7 +1,9 @@
-import { type KeyboardEvent, useState } from 'react'
+import { type KeyboardEvent, useMemo, useState } from 'react'
 import { describeError, type QueryResult } from '../core/connection.ts'
+import { Graph, type GraphChange, isSchemaQuery, lookupNodes } from '../core/graph.ts'
 import { formatValue } from '../core/values.ts'
 import type { Session } from './App.tsx'
+import { GraphView } from './GraphView.tsx'
 
 interface Props {
   session: Session
@@ -9,14 +11,19 @@ interface Props {
 }
 
 type Outcome =
-  | { kind: 'result'; result: QueryResult; elapsedMs: number }
+  | { kind: 'result'; result: QueryResult; elapsedMs: number; change: GraphChange }
   | { kind: 'error'; message: string }
+
+type ResultView = 'graph' | 'table'
 
 export function QueryScreen({ session, onDisconnect }: Props) {
   const { connection, readOnly } = session
   const [statement, setStatement] = useState('MATCH (n) RETURN n LIMIT 25')
   const [running, setRunning] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | undefined>()
+  const [resultView, setResultView] = useState<ResultView>('graph')
+  const graph = useMemo(() => new Graph(), [])
+  const lookup = useMemo(() => lookupNodes(connection), [connection])
 
   async function run() {
     if (running || statement.trim() === '') return
@@ -25,7 +32,12 @@ export function QueryScreen({ session, onDisconnect }: Props) {
     const started = performance.now()
     try {
       const result = await connection.run(statement)
-      setOutcome({ kind: 'result', result, elapsedMs: performance.now() - started })
+      const elapsedMs = performance.now() - started
+      // Each statement's result replaces the graph on show.
+      const cleared = graph.clear()
+      const added = await graph.add(result.rows, { virtual: isSchemaQuery(statement), lookup })
+      const change = { ...added, removedNodes: cleared.removedNodes, removedRelationships: cleared.removedRelationships }
+      setOutcome({ kind: 'result', result, elapsedMs, change })
     } catch (e) {
       setOutcome({ kind: 'error', message: describeError(e) })
     } finally {
@@ -71,18 +83,73 @@ export function QueryScreen({ session, onDisconnect }: Props) {
           {outcome.message}
         </p>
       )}
-      {outcome?.kind === 'result' && <ResultTable {...outcome} />}
+      {outcome?.kind === 'result' && (
+        <Results
+          {...outcome}
+          graph={graph}
+          view={graph.nodes.size > 0 ? resultView : 'table'}
+          onView={setResultView}
+        />
+      )}
     </main>
   )
 }
 
-function ResultTable({ result, elapsedMs }: { result: QueryResult; elapsedMs: number }) {
+interface ResultsProps {
+  result: QueryResult
+  elapsedMs: number
+  change: GraphChange
+  graph: Graph
+  view: ResultView
+  onView: (view: ResultView) => void
+}
+
+function Results({ result, elapsedMs, change, graph, view, onView }: ResultsProps) {
   const rows = result.rows.length
+  const hasGraph = graph.nodes.size > 0
   return (
     <section className="results">
-      <p className="hint">
-        {rows} {rows === 1 ? 'row' : 'rows'} in {elapsedMs.toFixed(0)} ms
-      </p>
+      <div className="result-bar">
+        <span className="hint">
+          {rows} {rows === 1 ? 'row' : 'rows'} in {elapsedMs.toFixed(0)} ms
+          {hasGraph && (
+            <>
+              {' '}
+              · {graph.nodes.size} {graph.nodes.size === 1 ? 'node' : 'nodes'}, {graph.relationships.size}{' '}
+              {graph.relationships.size === 1 ? 'relationship' : 'relationships'}
+            </>
+          )}
+          {change.unresolved > 0 && (
+            <>
+              {' '}
+              · {change.unresolved} not shown: an endpoint no longer exists
+            </>
+          )}
+        </span>
+        {hasGraph && (
+          <span role="tablist" className="tabs">
+            {(['graph', 'table'] as const).map((v) => (
+              <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => onView(v)}>
+                {v === 'graph' ? 'Graph' : 'Table'}
+              </button>
+            ))}
+          </span>
+        )}
+      </div>
+      {/* Kept mounted while the table shows, so the layout is not lost. */}
+      {hasGraph && (
+        <div hidden={view !== 'graph'}>
+          <GraphView graph={graph} change={change} />
+        </div>
+      )}
+      {view === 'table' && <ResultTable result={result} />}
+    </section>
+  )
+}
+
+function ResultTable({ result }: { result: QueryResult }) {
+  return (
+    <>
       {result.fields.length > 0 && (
         <table>
           <thead>
@@ -103,6 +170,6 @@ function ResultTable({ result, elapsedMs }: { result: QueryResult; elapsedMs: nu
           </tbody>
         </table>
       )}
-    </section>
+    </>
   )
 }

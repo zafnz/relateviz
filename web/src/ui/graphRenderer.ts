@@ -18,6 +18,8 @@ const LOOP_SIZE = 0.45
 const LOOP_STEP = 0.2
 /** Layout steps after a change at which `fit` takes effect: early, and settled. */
 const FIT_AT_TICKS = [40, 160]
+/** The closest zoom, so fitting a few nodes does not blow them up. */
+const MAX_ZOOM = 4
 /** Below this zoom, captions and relationship types are not drawn. */
 const TEXT_MIN_SCALE = 0.7
 
@@ -44,8 +46,18 @@ type Point = { x: number; y: number }
 /** Where force-graph leaves the curve it drew for a link. */
 const controlPoints = (l: ViewLink) => l['__controlPoints']
 
+export interface RendererEvents {
+  /** A node or relationship was clicked, or the background (`undefined`). */
+  onSelect(key: string | undefined): void
+  /** The set of pinned nodes may have changed. */
+  onPinChange(pinned: ReadonlySet<string>): void
+}
+
 export interface GraphRenderer {
   apply(change: GraphChange): void
+  /** Highlight a node or relationship, or nothing. */
+  select(key: string | undefined): void
+  unpin(nodeKey: string): void
   /** Zoom to show the whole graph once the layout has spread it out. */
   fit(): void
   destroy(): void
@@ -83,7 +95,7 @@ function withAlpha(rgb: string, alpha: number): string {
 const isPlaced = (n: string | ViewNode): n is ViewNode & Point =>
   typeof n !== 'string' && n.x !== undefined && n.y !== undefined
 
-export function createGraphRenderer(container: HTMLElement, graph: Graph): GraphRenderer {
+export function createGraphRenderer(container: HTMLElement, graph: Graph, events: RendererEvents): GraphRenderer {
   const nodes = new Map<string, ViewNode>()
   const links = new Map<string, ViewLink>()
   let curve = new Map<string, number>()
@@ -92,6 +104,7 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
   let neighbours = new Map<string, string[]>()
   /** Layout steps since `fit` was asked for, or `undefined` when it was not. */
   let ticksSinceFit: number | undefined
+  let selected: string | undefined
   const textColour = cssColour(container, 'CanvasText')
   const background = cssColour(container, 'Canvas')
   const lineColour = withAlpha(textColour, 0.4)
@@ -102,6 +115,7 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
     .nodeId('id')
     .cooldownTime(Infinity)
     .nodeRelSize(NODE_RADIUS)
+    .maxZoom(MAX_ZOOM)
     .nodeLabel(() => '')
     .nodeCanvasObject((n, ctx, scale) => drawNode(n, ctx, scale))
     .nodePointerAreaPaint((n, colour, ctx) => {
@@ -117,7 +131,8 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
         : (curve.get(l.id) ?? 0),
     )
     .linkSelfCurveRotation((l) => loopRotation(l))
-    .linkColor(() => lineColour)
+    .linkColor((l) => (l.id === selected ? textColour : lineColour))
+    .linkWidth((l) => (l.id === selected ? 2 : 1))
     .linkLineDash((l) => (l.entry.virtual ? [4, 3] : null))
     .linkDirectionalArrowLength(5)
     .linkDirectionalArrowRelPos(1)
@@ -135,8 +150,13 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
       if (n.x !== undefined && n.y !== undefined) {
         n.fx = n.x
         n.fy = n.y
+        reportPins()
       }
     })
+    .onNodeClick((n) => events.onSelect(n.id))
+    .onLinkClick((l) => events.onSelect(l.id))
+    .onBackgroundClick(() => events.onSelect(undefined))
+    .onNodeRightClick((n) => unpin(n.id))
   view.d3Force('link')?.['distance']?.(LINK_DISTANCE)
   view.d3Force('charge')?.['strength']?.(CHARGE)
 
@@ -168,6 +188,13 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
       ctx.lineWidth = 2
       ctx.stroke()
     })
+    if (n.id === selected) {
+      ctx.beginPath()
+      ctx.arc(n.x, n.y, NODE_RADIUS + 4 + rest.length * 2.5, 0, 2 * Math.PI)
+      ctx.strokeStyle = textColour
+      ctx.lineWidth = 1.5
+      ctx.stroke()
+    }
     if (virtual) {
       ctx.beginPath()
       ctx.arc(n.x, n.y, NODE_RADIUS, 0, 2 * Math.PI)
@@ -241,6 +268,20 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
       neighbours.set(r.end, [...(neighbours.get(r.end) ?? []), r.start])
     }
     view.graphData({ nodes: [...nodes.values()], links: [...links.values()] })
+    reportPins()
+  }
+
+  function reportPins() {
+    events.onPinChange(new Set([...nodes.values()].filter((n) => n.fx !== undefined).map((n) => n.id)))
+  }
+
+  function unpin(key: string) {
+    const n = nodes.get(key)
+    if (n === undefined) return
+    delete n.fx
+    delete n.fy
+    view.d3ReheatSimulation()
+    reportPins()
   }
 
   function apply(change: GraphChange) {
@@ -276,6 +317,10 @@ export function createGraphRenderer(container: HTMLElement, graph: Graph): Graph
 
   return {
     apply,
+    select(key) {
+      selected = key
+    },
+    unpin,
     fit() {
       ticksSinceFit = 0
     },

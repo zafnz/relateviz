@@ -31,12 +31,16 @@ timeout 1800 node scripts/run.js [adapter ...]
 ```
 
 `scripts/run.js` serves the build on port 4949 and writes
-`evidence/<adapter>.json` and screenshots. It needs Playwright's Chromium
+`evidence/<adapter>.json` and screenshots. `timeout 900 node
+scripts/touch.js [adapter ...]` runs the touch checks under phone emulation
+and writes `evidence/touch.json`. It needs Playwright's Chromium
 (`npx playwright install chromium`).
 
 To try an adapter by hand in a real browser, run `npm run preview` and open
 `http://127.0.0.1:4949/?r=<adapter>&n=500&m=1000` (or `&fixture`). The
-corner shows the frame rate; `g` adds 20 nodes and `x` removes 20.
+corner shows the frame rate; `g` or the + button adds 20 nodes, and `x` or
+the − button removes 20. To open it from another device by host name, start
+the preview with that name in `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`.
 
 ## What the checks do
 
@@ -161,4 +165,14 @@ For an interim renderer that RelateViz will later replace:
   incremental layout needs internals, and its speed was not shown here.
 - **vis-network** is complete but slowest.
 
-Not measured: real GPUs, touch input, memory, and accessibility.
+### Touch
+
+Under phone emulation (412×915 CSS pixels, pixel ratio 2.625), every
+library selected nodes and relationships by tap, dragged and pinned a node
+with one finger, and zoomed with a two-finger pinch, with no extra code.
+Tap selection matched the mouse results: `force-graph` missed the same
+self-loop, and `cytoscape` missed one self-loop by selecting its node. At
+500/1000 with the layout running, frame rates were 55 (`force-graph`), 30
+(`sigma`), 20 (`cytoscape`) and 6 (`vis-network`).
+
+Not measured: real GPUs, real phones, memory, and accessibility.

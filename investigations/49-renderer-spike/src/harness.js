@@ -70,20 +70,31 @@ document.body.dataset.ready = '1'
 
 // Manual mode for trying an adapter in a real browser:
 //   ?r=<adapter>&n=<nodes>&m=<relationships>, or ?r=<adapter>&fixture
-// loads a graph and shows the frame rate. `g` adds 20 nodes; `x` removes 20.
+// loads a graph and shows the frame rate. `g` or the + button adds 20 nodes;
+// `x` or the − button removes 20.
 const params = new URLSearchParams(location.search)
 if (params.has('fixture') || params.has('n')) {
   const graph = params.has('fixture') ? data.fixture() : data.random(+params.get('n'), +(params.get('m') ?? params.get('n') * 2), 3)
   await spike.adapter.add(graph)
   const ids = graph.nodes.map((n) => n.id)
   let round = 0
+  const grow = () => {
+    const more = data.growth(ids, 20, 10 + round, `g${round++}_`)
+    ids.push(...more.nodes.map((n) => n.id))
+    spike.adapter.add(more)
+  }
+  const shrink = () => spike.adapter.remove(ids.splice(-20))
   addEventListener('keydown', (e) => {
-    if (e.key === 'g') {
-      const more = data.growth(ids, 20, 10 + round, `g${round++}_`)
-      ids.push(...more.nodes.map((n) => n.id))
-      spike.adapter.add(more)
-    } else if (e.key === 'x') spike.adapter.remove(ids.splice(-20))
+    if (e.key === 'g') grow()
+    else if (e.key === 'x') shrink()
   })
+  for (const [text, action, left] of [['+', grow, 8], ['−', shrink, 56]]) {
+    const button = document.createElement('button')
+    button.textContent = text
+    button.style.cssText = `position:absolute;left:${left}px;top:8px;width:40px;height:40px;font-size:20px`
+    button.onclick = action
+    document.body.append(button)
+  }
   setTimeout(() => spike.adapter.fit(), 2000)
   const meter = document.createElement('div')
   meter.style.cssText = 'position:absolute;right:8px;top:8px;font:12px monospace;background:#fffc;padding:2px 4px'

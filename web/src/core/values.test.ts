@@ -103,7 +103,7 @@ describe('formatValue', () => {
   })
 })
 
-test.each([
+const typeNames: [Value, string][] = [
   [null, 'NULL'],
   [9007199254740993n, 'INTEGER'],
   [1, 'FLOAT'],
@@ -114,6 +114,8 @@ test.each([
   [new Temporal('Time', '12:00:00+01:00'), 'ZONED TIME'],
   [new Vector('FLOAT32', [1, 2]), 'VECTOR<FLOAT32>(2)'],
   [new Uuid('00000000-0000-0000-0000-000000000000'), 'UUID'],
-])('typeName of value %# is %s', (value: Value, expected) => {
+]
+
+test.each(typeNames)('typeName of value %# is %s', (value, expected) => {
   expect(typeName(value)).toBe(expected)
 })

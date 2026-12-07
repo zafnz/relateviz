@@ -268,3 +268,61 @@ export function formatValue(value: Value, nested = false): string {
 function formatProperties(properties: ValueMap): string {
   return Object.keys(properties).length === 0 ? '' : ` ${formatValue(properties, true)}`
 }
+
+const TEMPORAL_TYPE_NAMES: Record<TemporalType, string> = {
+  Date: 'DATE',
+  Time: 'ZONED TIME',
+  LocalTime: 'LOCAL TIME',
+  LocalDateTime: 'LOCAL DATETIME',
+  OffsetDateTime: 'ZONED DATETIME',
+  ZonedDateTime: 'ZONED DATETIME',
+}
+
+/** The order in which Cypher lists the members of a union type. */
+const TYPE_ORDER = [
+  'NULL',
+  'BOOLEAN',
+  'STRING',
+  'INTEGER',
+  'FLOAT',
+  'DATE',
+  'LOCAL TIME',
+  'ZONED TIME',
+  'LOCAL DATETIME',
+  'ZONED DATETIME',
+  'DURATION',
+  'POINT',
+  'NODE',
+  'RELATIONSHIP',
+]
+
+const typeRank = (name: string) => {
+  const rank = TYPE_ORDER.indexOf(name)
+  return rank === -1 ? TYPE_ORDER.length : rank
+}
+
+/**
+ * A value's Cypher type name, as `valueType()` spells it without `NOT
+ * NULL`. A list's element type is the union of its elements' types.
+ */
+export function typeName(value: Value): string {
+  if (value === null) return 'NULL'
+  if (typeof value === 'boolean') return 'BOOLEAN'
+  if (typeof value === 'bigint') return 'INTEGER'
+  if (typeof value === 'number') return 'FLOAT'
+  if (typeof value === 'string') return 'STRING'
+  if (Array.isArray(value)) {
+    const types = [...new Set(value.map(typeName))].sort((a, b) => typeRank(a) - typeRank(b) || a.localeCompare(b))
+    return `LIST<${types.length === 0 ? 'NOTHING' : types.join(' | ')}>`
+  }
+  if (value instanceof Node) return 'NODE'
+  if (value instanceof Relationship) return 'RELATIONSHIP'
+  if (value instanceof Path) return 'PATH'
+  if (value instanceof Temporal) return TEMPORAL_TYPE_NAMES[value.type]
+  if (value instanceof Duration) return 'DURATION'
+  if (value instanceof Point) return 'POINT'
+  if (value instanceof Bytes) return 'BYTES'
+  if (value instanceof Uuid) return 'UUID'
+  if (value instanceof Vector) return `VECTOR<${value.coordinateType}>(${value.coordinates.length})`
+  return 'MAP'
+}

@@ -11,7 +11,9 @@ import {
   Point,
   Relationship,
   Temporal,
+  typeName,
   Uuid,
+  type Value,
   Vector,
 } from './values.ts'
 
@@ -99,4 +101,19 @@ describe('formatValue', () => {
     expect(formatValue(new Vector('INT64', [1n, 2n]))).toBe('vector([1, 2], 2, INT64)')
     expect(formatValue({ when: new Temporal('Date', '2024-01-02') })).toBe('{when: Date(2024-01-02)}')
   })
+})
+
+test.each([
+  [null, 'NULL'],
+  [9007199254740993n, 'INTEGER'],
+  [1, 'FLOAT'],
+  [[], 'LIST<NOTHING>'],
+  [[1n, 'a', true, 1n], 'LIST<BOOLEAN | STRING | INTEGER>'],
+  [[[1n]], 'LIST<LIST<INTEGER>>'],
+  [{ a: 1n }, 'MAP'],
+  [new Temporal('Time', '12:00:00+01:00'), 'ZONED TIME'],
+  [new Vector('FLOAT32', [1, 2]), 'VECTOR<FLOAT32>(2)'],
+  [new Uuid('00000000-0000-0000-0000-000000000000'), 'UUID'],
+])('typeName of value %# is %s', (value: Value, expected) => {
+  expect(typeName(value)).toBe(expected)
 })

@@ -9,7 +9,19 @@ import { afterAll, beforeAll, describe, expect, inject, test } from 'vitest'
 import { connect } from './connect.ts'
 import { type Connection, DatabaseError, embeddedUrls, type QueryResult } from './connection.ts'
 import { collectEntities, Graph, isSchemaQuery, lookupNodes } from './graph.ts'
-import { Duration, Node, Path, Point, Relationship, Temporal, Uuid, type Value, type ValueMap, Vector } from './values.ts'
+import {
+  Duration,
+  Node,
+  Path,
+  Point,
+  Relationship,
+  Temporal,
+  typeName,
+  Uuid,
+  type Value,
+  type ValueMap,
+  Vector,
+} from './values.ts'
 
 declare module 'vitest' {
   interface ProvidedContext {
@@ -248,6 +260,34 @@ describe.skipIf(hostUrl === null)('HTTP and Bolt against the embedded Relate', (
     expect(rows[0]?.[0]).toStrictEqual({ $type: 'Node', id: 'ordinary-map' })
     expect(rows[0]?.[1]).toBeInstanceOf(Node)
     expect(collectEntities(rows).nodes.size).toBe(1)
+  })
+
+  test('typeName matches valueType()', async () => {
+    const literals = [
+      'true',
+      '1',
+      '1.5',
+      "'text'",
+      '[1, 2]',
+      "[1, 'a']",
+      "[1.5, true, 'a', 2]",
+      '[]',
+      '{a: 1}',
+      "date('2026-12-07')",
+      "time('12:00+01:00')",
+      "localtime('12:00')",
+      "localdatetime('2026-12-07T12:00')",
+      "datetime('2026-12-07T12:00+01:00')",
+      "duration('P1D')",
+      'point({x: 1, y: 2})',
+    ]
+    for (const connection of [http, bolt]) {
+      for (const literal of literals) {
+        const { rows } = await connection.run(`RETURN ${literal} AS v, valueType(${literal}) AS t`)
+        const [value = null, type = null] = rows[0] ?? []
+        expect([literal, typeName(value)]).toStrictEqual([literal, typeof type === 'string' ? type.replaceAll(' NOT NULL', '') : type])
+      }
+    }
   })
 
   test('an empty result keeps its fields', async () => {

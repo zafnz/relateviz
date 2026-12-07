@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, inject, test } from 'vitest'
 import { connect } from './connect.ts'
 import { type Connection, DatabaseError, embeddedUrls, type QueryResult } from './connection.ts'
-import { collectEntities } from './graph.ts'
+import { collectEntities, Graph, isSchemaQuery, lookupNodes } from './graph.ts'
 import { Duration, Node, Path, Point, Relationship, Temporal, Uuid, type Value, type ValueMap, Vector } from './values.ts'
 
 declare module 'vitest' {
@@ -202,6 +202,44 @@ describe.skipIf(hostUrl === null)('HTTP and Bolt against the embedded Relate', (
     // Each returned entity is found again by its element ID.
     for (const node of nodes.values()) {
       expect(await single('MATCH (n) WHERE elementId(n) = $id RETURN n', { id: node.elementId })).toStrictEqual(node)
+    }
+  })
+
+  test('a relationship-only result resolves its endpoints with one lookup', async () => {
+    for (const connection of [http, bolt]) {
+      const { rows } = await connection.run("MATCH (:Shape {name: 'a'})-[r:LINK]->() RETURN r")
+      const lookups: string[][] = []
+      const lookup = lookupNodes(connection)
+      const graph = new Graph()
+      const change = await graph.add(rows, {
+        virtual: false,
+        lookup: (ids) => {
+          lookups.push([...ids])
+          return lookup(ids)
+        },
+      })
+      expect(lookups).toHaveLength(1)
+      expect(change.unresolved).toBe(0)
+      expect(change.addedRelationships).toHaveLength(2)
+      expect(change.addedNodes.map((n) => n.node.properties['name'])).toStrictEqual(expect.arrayContaining(['a', 'b']))
+      expect(change.addedNodes).toHaveLength(2)
+    }
+  })
+
+  test('schema visualisation entities are virtual and never merged', async () => {
+    const statement = 'CALL db.schema.visualization(false)'
+    expect(isSchemaQuery(statement)).toBe(true)
+    for (const connection of [http, bolt]) {
+      const graph = new Graph()
+      const lookup = lookupNodes(connection)
+      const add = async () => graph.add((await connection.run(statement)).rows, { virtual: true, lookup })
+      const first = await add()
+      const second = await add()
+      expect(first.addedNodes.length).toBeGreaterThan(0)
+      expect(first.addedRelationships.length).toBeGreaterThan(0)
+      expect(first.unresolved).toBe(0)
+      expect([...first.addedNodes, ...first.addedRelationships].every((e) => e.virtual)).toBe(true)
+      expect(second.addedNodes).toHaveLength(first.addedNodes.length)
     }
   })
 

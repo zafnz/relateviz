@@ -1,9 +1,13 @@
 ---
 type: adr
 area: web
-date: 2026-12-06
-name: DRAFT-interim-graph-renderer
-status: proposed
+claim: 6883c9d1e91edde0c0b6ff8383c6f47fe7e1d4d7
+date: 2026-12-07
+name: 0023-interim-graph-renderer
+status: accepted
+status_note: >-
+  Accepted as an interim decision, agreed with the maintainers, December
+  2026. A follow-on ADR for RelateViz's own renderer will supersede it.
 tags:
   - frontend
   - rendering
@@ -14,7 +18,7 @@ REFERENCES:
   - "[[adr/0011-graph-identity]]"
 ---
 
-# ADR-DRAFT — Render the V2 graph with force-graph behind a replaceable adapter, as an interim choice
+# ADR-0023 — Render the V2 graph with force-graph behind a replaceable adapter, as an interim choice
 
 ## Context
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="130 95 960 680" role="img" aria-label="Parallel directed curves and self-loops">
+<title>Curved edges and multigraph routing</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 L2 3.5Z" fill="#999"/></marker></defs>
+<rect x="130" y="95" width="960" height="680" rx="12" fill="#fcfcfc"/>
+<g fill="none" stroke="#999" stroke-width="3" marker-end="url(#arrow)">
+<path d="M252 240 Q180 564 507 653"/>
+<path d="M274 239 Q339 464 515 640"/>
+<path d="M292 228 Q470 395 534 626"/>
+<path d="M554 625 Q630 315 300 212"/>
+<path d="M583 652 L831 575"/>
+<path d="M851 513 L680 273"/>
+<path d="M890 505 C915 450 998 506 936 550"/>
+<path d="M936 563 C1044 594 931 713 888 610"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#505050" text-anchor="middle" letter-spacing=".4" stroke="#fcfcfc" stroke-width="4" paint-order="stroke">
+<text x="263" y="510">KNOWS</text><text x="361" y="458">KNOWS</text><text x="435" y="408">WORKS_WITH</text><text x="530" y="358">KNOWS</text><text x="713" y="612">KNOWS</text><text x="773" y="398">WORKS_AT</text><text x="951" y="484">LIKES</text><text x="985" y="645">MANAGES</text>
+</g>
+<g fill="#488cd3"><circle cx="262" cy="201" r="40"/><circle cx="545" cy="665" r="40"/><circle cx="883" cy="557" r="40"/></g>
+<circle cx="656" cy="240" r="40" fill="#f8976a"/><circle cx="883" cy="557" r="48" fill="none" stroke="#f25c62" stroke-width="9"/>
+<g font-family="system-ui,sans-serif" font-size="34" fill="#222" text-anchor="middle" stroke="#fcfcfc" stroke-width="5" paint-order="stroke"><text x="262" y="294">Alice</text><text x="545" y="758">Bob</text><text x="656" y="333">Acme</text><text x="883" y="663">Carol</text></g>
+</svg>

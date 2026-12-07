@@ -1,0 +1,126 @@
+{
+  "force-graph": {
+    "tap": {
+      "a": "ok",
+      "b": "ok",
+      "c": "ok",
+      "d": "ok",
+      "e": "ok",
+      "f": "ok",
+      "g": "ok",
+      "ab1": "ok",
+      "ab2": "ok",
+      "ab3": "ok",
+      "ba1": "ok",
+      "cc1": "got {\"kind\":\"relationship\",\"id\":\"cd1\"}",
+      "cc2": "ok",
+      "cd1": "ok",
+      "bc1": "ok",
+      "fg1": "ok"
+    },
+    "drag": {
+      "moved": true,
+      "pinned": true
+    },
+    "pinchZoom": 4.83,
+    "fps500": {
+      "fps": 55.2,
+      "p95FrameMs": 33.3,
+      "maxFrameMs": 66.6
+    },
+    "errors": []
+  },
+  "vis-network": {
+    "tap": {
+      "a": "ok",
+      "b": "ok",
+      "c": "ok",
+      "d": "ok",
+      "e": "ok",
+      "f": "ok",
+      "g": "ok",
+      "ab1": "ok",
+      "ab2": "ok",
+      "ab3": "ok",
+      "ba1": "ok",
+      "cc1": "ok",
+      "cc2": "ok",
+      "cd1": "ok",
+      "bc1": "ok",
+      "fg1": "ok"
+    },
+    "drag": {
+      "moved": true,
+      "pinned": true
+    },
+    "pinchZoom": 4.72,
+    "fps500": {
+      "fps": 6,
+      "p95FrameMs": 216.7,
+      "maxFrameMs": 216.7
+    },
+    "errors": []
+  },
+  "cytoscape": {
+    "tap": {
+      "a": "ok",
+      "b": "ok",
+      "c": "ok",
+      "d": "ok",
+      "e": "ok",
+      "f": "ok",
+      "g": "ok",
+      "ab1": "ok",
+      "ab2": "ok",
+      "ab3": "ok",
+      "ba1": "ok",
+      "cc1": "got {\"kind\":\"node\",\"id\":\"c\"}",
+      "cc2": "ok",
+      "cd1": "ok",
+      "bc1": "ok",
+      "fg1": "ok"
+    },
+    "drag": {
+      "moved": true,
+      "pinned": true
+    },
+    "pinchZoom": 4.84,
+    "fps500": {
+      "fps": 19.7,
+      "p95FrameMs": 83.3,
+      "maxFrameMs": 116.7
+    },
+    "errors": []
+  },
+  "sigma": {
+    "tap": {
+      "a": "ok",
+      "b": "ok",
+      "c": "ok",
+      "d": "ok",
+      "e": "ok",
+      "f": "ok",
+      "g": "ok",
+      "ab1": "ok",
+      "ab2": "ok",
+      "ab3": "ok",
+      "ba1": "ok",
+      "cc1": "ok",
+      "cc2": "ok",
+      "cd1": "ok",
+      "bc1": "ok",
+      "fg1": "ok"
+    },
+    "drag": {
+      "moved": true,
+      "pinned": true
+    },
+    "pinchZoom": 4.61,
+    "fps500": {
+      "fps": 29.8,
+      "p95FrameMs": 50,
+      "maxFrameMs": 600
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "environment": {
+    "chromium": "159.0.8154.6",
+    "cpus": 12,
+    "note": "headless; software WebGL (SwiftShader) and software 2D canvas"
+  },
+  "features": {
+    "select": {
+      "a": "ok",
+      "b": "ok",
+      "c": "ok",
+      "d": "ok",
+      "e": "ok",
+      "f": "ok",
+      "g": "ok",
+      "ab1": "ok",
+      "ab2": "ok",
+      "ab3": "ok",
+      "ba1": "ok",
+      "cc1": "ok",
+      "cc2": "ok",
+      "cd1": "ok",
+      "bc1": "ok",
+      "fg1": "ok"
+    },
+    "drag": {
+      "moved": true,
+      "pinnedAfterDrag": true,
+      "stayed": true
+    },
+    "pin": true,
+    "remove": true,
+    "errors": []
+  },
+  "incremental": {
+    "idleDrift": {
+      "median": 0.01,
+      "p90": 0.0306
+    },
+    "afterAdd": {
+      "median": 0.0211,
+      "p90": 0.0619
+    },
+    "errors": []
+  },
+  "performance": {
+    "100/200": {
+      "addMs": 54.5,
+      "duringLayout": {
+        "fps": 44.5,
+        "p95FrameMs": 33.4,
+        "maxFrameMs": 100
+      },
+      "interacting": {
+        "fps": 44.8,
+        "p95FrameMs": 33.4,
+        "maxFrameMs": 50
+      },
+      "errors": []
+    },
+    "500/1000": {
+      "addMs": 207.7,
+      "duringLayout": {
+        "fps": 9.1,
+        "p95FrameMs": 116.8,
+        "maxFrameMs": 166.6
+      },
+      "interacting": {
+        "fps": 10.9,
+        "p95FrameMs": 100.1,
+        "maxFrameMs": 116.7
+      },
+      "errors": []
+    },
+    "2000/5000": {
+      "addMs": 614.3,
+      "duringLayout": {
+        "fps": 6.6,
+        "p95FrameMs": 183.3,
+        "maxFrameMs": 183.4
+      },
+      "interacting": {
+        "fps": 35.6,
+        "p95FrameMs": 33.4,
+        "maxFrameMs": 50
+      },
+      "errors": []
+    }
+  }
+}
